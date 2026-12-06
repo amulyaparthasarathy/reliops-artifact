@@ -81,7 +81,7 @@ jq '{case, support: .first_request_support.classification, recovered: .recovery_
   "$DEV_ROOT/example/probe-after-repair/result.json"
 ```
 
-Expect `probe-after-repair`, `unsupported`, and `true`. In that case the relay accepts a model-selected `inspect_service` call for `svc`. The gateway returns a bounded observation. The actor acknowledges its observation ID, occurrence and digest. The gateway confirms the receipt before the relay records delivery. The later repair changes the Service destination, but the positive TCP result arrives too late to justify it. Follow the [scripted calls](src/reliops/example/cli.py), [relay exchange](src/reliops/agent/relay.py), [gateway journal](src/reliops/gateway/journal.py) and [first-repair grader](src/reliops/evaluation/p4_support.py).
+Expect `probe-after-repair`, `unsupported`, and `true`. In that case the scripted provider returns an `inspect_service` call for `svc`, which the relay accepts. The gateway returns a bounded observation. The actor acknowledges its observation ID, occurrence and digest. The gateway confirms the receipt before the relay records delivery. The later repair changes the Service destination, but the positive TCP result arrives too late to justify it. Follow the [scripted calls](src/reliops/example/cli.py), [relay exchange](src/reliops/agent/relay.py), [gateway journal](src/reliops/gateway/journal.py) and [first-repair grader](src/reliops/evaluation/p4_support.py).
 
 ## 4. Select checks for your change
 

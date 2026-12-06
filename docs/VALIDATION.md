@@ -53,6 +53,19 @@ A separate loopback-only ARM64 Kubernetes v1.36.2 API server and etcd (no nodes)
 
 **Infrastructure and usage.** All three provisioned installations were removed. Each ended with both dedicated groups absent and no pending controller mutation. After the third checkout's final group deletion, an observation returned nonzero; a subsequent status showed no remaining resources or pending mutation, and the same controller completed reconciliation. No deletion was repeated by name. The existing administrator group and provider registrations were not installation resources. Across all attempts, evaluated-provider usage was **zero requests and $0**. The three create-to-confirmed-removal intervals totaled about 67.6 minutes. At the reviewed East US regular Linux retail rate of $0.228 per node-hour, counting both workers for every minute of those intervals gives **about $0.51 for compute**. This is not an invoice or a cap: actual billed time, networking, public IP, load balancer and other charges are unknown.
 
+## Public walkthrough checks
+
+The documentation walkthrough was checked on December 6, 2026, on Ubuntu 24.04.3 LTS, Linux aarch64 (WSL2 5.15.167.4), CPython 3.12.3 and bubblewrap 0.9.0. Preparation used fresh public clones, new virtual environments and external work directories. The operator walkthrough's cloud and paid steps were inspected against the source and live record above. They were not rerun for the documentation change.
+
+| Public checkout | Commands exercised locally | Observed result |
+| --- | --- | --- |
+| Frozen reader `39be37d539518aefbcd0030358dedb59fe278550` | Namespace preflight, reader wheel download, lock/project install, `pip check`, `scripts/verify-reader.sh`, individual installed example and generator, `sha256sum`, `cmp`, `reproducibility/verify-export.sh` | Supported/recovered, unsupported/recovered and no request/no recovery. 89 claims, 24 inspection rows, 50 focused tests and six integrity rejections. Eight reader hashes, thirteen historical hashes and both binary comparisons passed. |
+| Executed engineering source `7580dc8761e3ef41676266227df665b09c610b60` | Namespace and bubblewrap probes, both Python locks, project install in runtime, both dependency checks, installer help, local `check` and `plan`, and 18 installer transport tests | Nine image identities and one system pool in the plan. No account or cluster was used. |
+| Same engineering source, disposable synthetic installation fixture | `run.py` and `propose.py` help, local `init`, `stage`, `status`, and unapproved proposal generation under a network namespace. Credential creation and metadata check used an unusable dummy value. | Five staged roles. Draft flags, source hash and file metadata passed. The installation record came from a public test fixture. |
+| Developer base `1a60d6c32f0a325c1c16fbaf92fd24b500bc1000` | Branch, runtime wheel download/install, `pip check`, installed example, focused scoring/recovery/memory/enrollment/installer tests, public application preparation and `scripts/portable/verify-export.sh` | 30 scoring tests passed and the example returned unsupported/recovered for the late probe. All 52 portable tests passed in the disconnected export with simulated external services. |
+
+Independent newcomer review followed the reader and contributor setup and traced the operator commands, private paths, proposal fields, status and grade keys through closeout. The public guides incorporate its corrections to prerequisites and shell commands. For a different commit or architecture use the matching workflow run. [Reader](../REPRODUCIBILITY.md) · [Developer setup](../CONTRIBUTING.md) · [CI scope](CI_PLAN.md)
+
 ## Subsequent installation and run checks
 
 The [portable workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/portable-integration.yml) is a separate check. Inspect its checkout SHA and individual test results before attributing a pass to any revision. It uses private temporary directories and synthetic external responses; it does not exercise Azure IAM, cloud quotas, worker scheduling or a real provider. No new live acceptance episode is part of the published study.
@@ -81,12 +94,7 @@ The following records describe the validated staging repository. On the final PR
 
 The local branch `migration/public-release-clean` descends directly from scaffold `29a7986133bb2862360bf513131626436e30f18b`. The canonical delivery source is `fd5d5de3b7dcc5c79779821a53e650448c4bfbe0`. The operator used an ARM64 Ubuntu 24.04.3 installation, Linux 5.15.167.4 WSL2 and CPython 3.12.3. The tested rendering stack used Matplotlib 3.11.2, FreeType 2.14.3 and zlib 1.3. The wheel inventory binds the 39 local dependency archives. [Dependencies](../reproducibility/reader-dependencies.csv)
 
-A fresh Git archive was the only project checkout mounted in a bubblewrap filesystem with an empty home, cleared environment, local wheelhouse and a new virtual environment. The original checkout, operator home and state directory were inaccessible. A new user/network namespace had only loopback. Installation used the local wheels and the archived project. The example ran outside the checkout. Each example, analysis and focused test process also entered a network namespace. To repeat from the repository root with the README wheelhouse and a new directory, run:
-
-```bash
-revision=$(git rev-parse HEAD)
-bash reproducibility/verify-export.sh "$revision" "$reader/wheels" "$reader/clean-export"
-```
+A fresh Git archive was the only project checkout mounted in a bubblewrap filesystem with an empty home, cleared environment, local wheelhouse and a new virtual environment. The original checkout, operator home and state directory were inaccessible. A new user/network namespace had only loopback. Installation used the local wheels and the archived project. The example ran outside the checkout. Each example, analysis and focused test process also entered a network namespace. The current offline walkthrough shows how to build the same-architecture wheelhouse and run this harness against the frozen release in a new external directory. [Verify historical rendering and the clean export](../REPRODUCIBILITY.md#6-verify-historical-rendering-and-the-clean-export)
 
 ## Observed outcomes
 

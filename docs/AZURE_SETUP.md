@@ -1,92 +1,313 @@
-# Install one dedicated AKS environment
+# Install the application on a fresh AKS cluster
 
-The [installation CLI](../scripts/portable/installation.py) provisions **new** resources in an operator-selected Azure public-cloud account. Two commands work offline. The other steps require current authorization. A [separate live engineering run](VALIDATION.md#live-engineering-validation) verified one dedicated East US deployment of the locked application. This is not a qualification of other subscriptions, versions or prices. The [offline reader](../README.md) does not need any of these resources.
+## Overview
 
-## Plan without an Azure account
+Build a dedicated Azure Kubernetes Service (AKS) installation for one engineering acceptance. You will have two ready workers, the pinned SocialNetwork application and an installation record that the run controller can verify. Continue to the incident tutorial while the cluster is running, then return here to remove it.
 
-From the public source root, with Python 3.12 on Linux:
-
-```bash
-sample=configs/examples/azure-installation.example.json
-python3.12 scripts/portable/installation.py check --config "$sample"
-python3.12 scripts/portable/installation.py plan --config "$sample"
+```mermaid
+flowchart LR
+    Operator["Operator host · Linux ARM64"] -->|Azure CLI| RG["Dedicated resource group<br/>VNet, subnet, identity and AKS"]
+    Operator -->|"kubectl + Entra group, API /32"| App["SocialNetwork · 27 deployments"]
+    RG --> Nodes["AKS-managed node group<br/>2 Linux AMD64 workers"]
+    Nodes --- App
+    Operator --- Record["Private installation record<br/>source, ownership and receipts"]
 ```
 
-Neither command reads Azure credentials, starts a subprocess, resolves network addresses, nor creates an output directory. `check` validates fields, address relationships, limits and the nine locked Linux/AMD64 image identities. `plan` adds the selected profile, CIDRs and an ARM resource-ID preview. `ALLOCATION` is a placeholder: preflight assigns a random suffix to avoid collisions across installations. Planning is not an Azure availability, permissions, or price quote.
+## Before you begin
 
-## Set private inputs
-
-Use a clean checkout at the selected release revision or its verified Git archive. Keep the config, CLI profile, output and any model credentials **outside** source trees. Use a private Linux directory on a local filesystem with reliable `flock`, `fsync` and atomic rename. Use one trusted operator with exclusive write access to the dedicated Azure resource groups. Do not use a shared subscription administration session concurrently with these commands.
-
-```bash
-umask 077
-work="$HOME/reliops-operator"
-mkdir -m 700 "$work"                 # new private operator directory
-config="$work/installation-config.json"
-install -m 600 configs/examples/azure-installation.example.json "$config"
-```
-
-Edit the JSON as data, not shell code. Set `private_root` to an **absolute** new path such as the `acceptance` subdirectory of `work`; create its parent first. Do not put the config inside `private_root`. Replace the example IDs and TEST-NET address. Do not edit the file after preflight: its exact bytes, including whitespace, bind the private record.
-
-| Choices | Required values and checks |
+| Prepare once | What you need |
 | --- | --- |
-| `installation_id`, `location` | A short lowercase installation name and a concrete Azure region, not a display name. |
-| `tenant_id`, `subscription_id`, `admin_group_id` | Three distinct UUIDs. The operator must already be a member of the Entra administrator group. No user, group, policy, provider registration or subscription selection is created/changed by the CLI. |
-| `architecture`, `node_vm_size`, `node_count`, `kubernetes_version` | This first route deliberately accepts **only Linux/AMD64, 2 × Standard_D4ads_v6, Kubernetes 1.36.5**. This is the available historical capacity evidence, not proof that a smaller SKU is inadequate or that this patch is available now. A different region must separately offer the exact profile. Do not substitute an unsupported version to get past preflight. |
-| `operator_ipv4_cidr` | The operator's stable public egress IPv4 `/32`; verify it through the operator's trusted network channel. The documentation range is rejected by operational CLI calls. No `0.0.0.0/0`, automatic IP-discovery service or connectivity fallback. |
-| `network` | Explicit RFC1918 VNet, contained node subnet, separate pod and service CIDRs, and usable service DNS IP. Review VPN/peering/on-premises ranges yourself; local validation cannot see them. No shared VNet, NSG, NAT gateway, peering, subnet, or role assignment is adopted. |
-| `operation_seconds`, `session_seconds`, `cleanup_seconds` | Per-command timeout, total admission window, and protected closeout reserve in seconds. Example: 1,800 / 7,200 / 1,200. Choose the actual authorized bounds before preflight. No rate, dollar, session renewal or scheduling authority is inferred. |
+| Operator host | Ubuntu 24.04 on **Linux aarch64**, Bash, CPython 3.12 with venv and working user, mount, PID, IPC, UTS and network namespaces. The provider wheel hashes are specific to this platform. The x86_64 reader result covers the offline study only. Use an operator-owned local Linux filesystem supporting `flock`, atomic rename and `fsync`. |
+| Account | An enabled Azure public-cloud subscription, an interactive Entra user and an existing Entra administrator group that includes that user. Obtain the subscription ID and tenant ID from **Subscriptions → Overview** and the group object ID from **Microsoft Entra ID → Groups**. Keep them private. |
+| Permissions | The account owner must authorize reads for preflight and ownership checks, creation and deletion of the dedicated resource group, VNet/subnet, managed identity and AKS, cluster-user credential retrieval, stopping AKS, and creating, listing and deleting a subnet-scoped Network Contributor assignment. The group's Kubernetes RBAC access must permit application deployment and the full acceptance/cleanup. Check policy, deny assignments and locks with the owner. Use an exclusive scope with one writer throughout. |
+| Network and capacity | Obtain a stable public egress IPv4 `/32` and unused RFC 1918 private CIDRs from your network administrator (within `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`). Require reachable package repositories, GitHub, Helm downloads, Azure/Entra APIs, the AKS API and locked image registries. Confirm current, non-preview **1.36.5** availability, two regular **Standard_D4ads_v6** AMD64 workers with ephemeral disks, plus surge quota. East US was exercised. Other locations and future availability require their own validation. |
+| Per installation | Agree on the account, region, operation window, cleanup owner and cost limit. Estimate both workers for the entire window plus load balancer, IP, storage and transfer. Local deadlines and estimates cannot cap a bill. The later model run requires separate, current provider terms, key and spending authority. Neither resource creation nor inference is part of local planning. [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/) · [AKS quotas and regional limits](https://learn.microsoft.com/en-us/azure/aks/quotas-skus-regions) |
 
-## Preconditions for operational commands
+The installer creates its own Azure resources. Account selection, group membership, provider registration and quota changes belong to the operator and account administrator. Reserve time for run closeout and infrastructure removal even if the incident stops early.
 
-- Use an isolated operator Azure CLI sign-in with the selected subscription **already active**. The CLI compares tenant, subscription, cloud, account state and a private operator fingerprint; it passes the selected subscription to scoped commands. It never calls `az login`, `az account set`, or provider registration. Use a CLI supporting the documented `az aks create` flags, including node-group lockdown, node-pool tags, Ubuntu2404 and `--skip-subnet-role-assignment`. Install `kubectl` compatible with the selected server and Microsoft `kubelogin` on a trusted PATH.
-- Verify explicit rights to create/read/delete the dedicated RG, VNet/subnet and managed identity; assign and delete the **Network Contributor** role at that subnet; create/delete/stop AKS and retrieve cluster-user credentials. Access to the Kubernetes API requires the Entra group / Kubernetes RBAC path. Do not use local AKS admin credentials. Check organizational policies, deny assignments and inherited locks before reserving resources. Preflight is a read-only account/quota/availability check, **not** an exhaustive authorization or admission-policy simulation.
-- Install application dependencies as described by the [pinned fixture](../infra/socialnetwork/README.md): Python with PyYAML, Git, Bash, curl and standard Linux archive/hash utilities. The install phase acquires the exact upstream revision, pinned Helm and chart dependencies through the existing preparer; registries must be reachable for the locked image digests. Never use a floating replacement tag when a dependency is unavailable.
-- Obtain approval for a specific region/account, window and budget. Estimate two regular D4ads_v6 workers for the entire window plus Standard Load Balancer, public IPv4, applicable storage, transfer and tax using the [Azure calculator](https://azure.microsoft.com/pricing/calculator/). A stopped cluster can retain billable resources. No current account pricing, reserved capacity, credits or provider pricing is asserted here. A spend alert and an operator on call for cleanup are separate safeguards; the local controller cannot enforce an Azure billing cap.
+## 1. Prepare the host and pin the source
 
-## Create, verify and install
-
-Run each phase separately. The sample commands assume `config` points to the private copy and a Python 3.12 environment with the required application dependencies is active. Printed plans and operational output are private by default.
+Use a fresh Bash shell in your home directory to install the Ubuntu tools and clone the exact public engineering source. No Python environment is active yet. Use new sibling paths on the local filesystem. The first holds the checkout and the second holds private files. Keep this guide open on GitHub while running the pinned checkout.
 
 ```bash
-python scripts/portable/installation.py preflight --config "$config"
-python scripts/portable/installation.py create    --config "$config"
-python scripts/portable/installation.py status    --config "$config"
-python scripts/portable/installation.py ready     --config "$config"
-python scripts/portable/installation.py install   --config "$config"
-python scripts/portable/installation.py export    --config "$config"
+cd "$HOME"
+set -euo pipefail
+umask 077
+test "$(uname -sm)" = 'Linux aarch64'
+sudo apt-get update
+sudo apt-get install -y git bash python3.12 python3.12-venv bubblewrap util-linux \
+  libc-bin coreutils tar gzip unzip curl jq openssl iproute2 ca-certificates nano
+export REPO="$HOME/reliops-engineering"
+export OPERATOR_ROOT="$HOME/reliops-operator"
+test ! -e "$REPO" && test ! -e "$OPERATOR_ROOT"
+mkdir -m 700 "$OPERATOR_ROOT"
+git clone https://github.com/amulyaparthasarathy/reliops-artifact "$REPO"
+cd "$REPO"
+git switch --detach 7580dc8761e3ef41676266227df665b09c610b60
+test "$(git rev-parse HEAD)" = 7580dc8761e3ef41676266227df665b09c610b60
+test "$(git rev-parse HEAD^{tree})" = 40b34e1e79135f8a12dba86112b43f242de28d12
+test -z "$(git status --porcelain --untracked-files=all)"
+export CONFIG="$OPERATOR_ROOT/installation-config.json"
+export INSTALL_ROOT="$OPERATOR_ROOT/installation"
+export AZURE_CONFIG_DIR="$OPERATOR_ROOT/azure-cli"
+export RUNTIME_PY="$OPERATOR_ROOT/runtime/bin/python"
+export PROVIDER_PY="$OPERATOR_ROOT/provider/bin/python"
+mkdir -m 700 "$AZURE_CONFIG_DIR"
 ```
 
-1. **Preflight** reserves a private allocation nonce and checks the active account, both target-group names, provider registration, the exact non-preview AKS patch, the SKU's AMD64/ephemeral disk capabilities, and regional + SKU-family quota for two nodes plus one surge. No new Azure resources are created. Start creation within 30 minutes of preflight or repeat preflight on the same unused allocation. Capacity, role propagation and actual availability can still change.
-2. **Create** writes an intent *before* each dispatch. It builds the dedicated RG, single-subnet VNet, cluster identity, deterministic subnet-only Network Contributor assignment and AKS cluster on the Free control-plane tier. The initial system pool uses Ubuntu2404 ephemeral OS disks, Azure CNI Overlay/Cilium, no SSH key or local accounts, and one outbound IPv4 via a Standard Load Balancer. The operator API route is a public `/32` behind Entra + Kubernetes RBAC. AKS owns the separate, `ReadOnly`-locked node group. Both cluster and pool receive the private allocation tags. Do not attach shared resources or apply unrelated workloads in either group.
-3. **Ready** checks ARM bindings, cluster UID/profile/power, managed node-group ownership, network and subnet role. It fetches *user* credentials into a fresh private temporary directory. It requires the ARM FQDN over HTTPS, explicit CA, selected context, AKS public-cloud audience and Entra exec flow. It writes a minimal private kubeconfig with a fixed `kubelogin` invocation, not arbitrary downloaded hooks. After verifying `kube-system` UID, it requires two schedulable Ready Linux/AMD64 nodes on the selected patch and ready system deployments/daemonsets. Unready is a failure, not a passed readiness receipt; inspect, then rerun within the original session.
-4. **Install** repeats scoped readiness under the installation lock before calling the [application installer](../scripts/portable/application.py). The application journal binds rendered resources and UIDs and supports reconciliation after a failed rollout. Once `installed`, repeating the command checks the current application against the original receipt. If verification fails, the command reports failure; it does not reinstall, repair resources or replace the receipt. This check does not prove incident behavior: use the [fresh run guide](LIVE_RUN.md) for deterministic fixture and reset checks. No model call is part of installation.
+The two identity checks select the source executed on December 6. PR #3 subsequently published its results on main at `1a60d6c`. The frozen study release `v1.0.0` at `39be37d` predates the installer. Keep the same clean checkout, Python environments and config through final removal. [Live validation record](VALIDATION.md#corrected-gateway-on-dedicated-aks)
 
-## Records, partial failure and closeout
+## 2. Verify local isolation and install the clients
 
-`<private_root>/installation.json` records the selected account, exact public source, raw config hash, application pin hashes, ownership nonce, planned ARM IDs, observed created resources, requests in flight, limits, last verified API identity and phase outcomes. Reused-resource inventory must be empty for this route. `<private_root>/kubeconfig`, the application work/journal and `<private_root>/runs/<run_id>/` never belong to an actor or public export. `export` writes `installation-evidence.json` beside the record, using an allowlist; it omits credentials, account IDs and API address. Review even this private summary before disclosure. Keep a secure backup; loss of the unique ownership record is **not** grounds for adoption by name.
-
-One local installation lock serializes state-changing operations. A wall-clock and boot-bound monotonic deadline limits new work starting with `create`; a reboot blocks new work, not cleanup. No operation replenishes the session. Subprocess timeouts kill the local process group but **cannot cancel an Azure long-running operation**. If a request may have landed, its pending entry remains. Inspect `status` and Azure operation state without changing anything. Re-running `create` may reconcile an observed, uniquely owned resource; if an uncertain create is still absent, it refuses to repeat it or declare cleanup successful. A timed-out delete can reconcile observed absence; a still-present pending delete is not blindly reissued. An ambiguous or failed provisioning result can require manual review under a separate bounded operational decision. Never clear pending state or retag a resource to force cleanup.
-
-Before any delete, `remove` automatically saves a private, write-once `before-removal.json` with the original scope, source, pins, observed IDs, power, pending requests and disposition. Its SHA-256 is bound to the installation record. Resuming cleanup verifies, rather than overwrites, this snapshot. This is **local evidence**, not tamper-proof external custody; keep it with the detailed incident evidence. A snapshot failure blocks deletes, not emergency `stop`. Resource absence is infrastructure evidence only: it cannot certify scientific fixture reset, old-access denial, recovery or an agent outcome.
-
-The [AKS CLI](https://learn.microsoft.com/cli/azure/aks#az-aks-create) documents an initial pool named `nodepool1` and a default VM set type of `VirtualMachineScaleSets`. This installation explicitly requests `--nodepool-name system --vm-set-type VirtualMachineScaleSets` and verifies one pool with that name, type and `System` mode. It does not guess the Azure-generated scale set name. In the [pinned Machines List API](https://learn.microsoft.com/rest/api/aks/machines/list?view=rest-aks-2026-03-01), `id` identifies the AKS machine and `properties.resourceId` identifies the underlying **VM instance**, not its parent scale set. The controller needs two distinct instances of one inventoried scale set in the dedicated node group. It accepts bounded pagination only at the same HTTPS ARM endpoint, pool path and API version. Standalone VMs, bare scale set IDs, duplicates, missing machines and unverifiable continuations block initial binding.
-
-Microsoft [documents tag propagation for specific resources](https://learn.microsoft.com/azure/aks/use-tags), not every possible item in a node group. Cluster tags cover the node group, relevant network resources and AKS-managed kubelet/add-on identities; `--nodepool-tags` separately covers the scale set and its instances. A matching tag is necessary for each inventoried top-level resource on this path, but never sufficient proof of origin. The controller also checks the group's ARM [`managedBy`](https://learn.microsoft.com/azure/azure-resource-manager/templates/template-functions-scope#resourcegroup) and binds the exact IDs reached from the machine records, [scale set NIC security groups](https://learn.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-networking), AKS identities, outbound IP and its load balancer frontend. Later cleanup compares the live inventory with the saved IDs. It never deletes node-group members or the node group directly.
-
-If propagation is incomplete, an extra item appears (even with copied tags), or a partial build lacks verifiable relationships, automatic removal refuses to proceed. Preserve the record and reconcile under separate scoped authority; do not apply missing tags, edit the allowlist or delete the group to bypass the check. Retained resources may continue to cost money.
+Check that this host can start the isolated child processes used during acceptance. From `$REPO`, use the system tools before creating either Python environment.
 
 ```bash
-python scripts/portable/installation.py export --config "$config"
-python scripts/portable/installation.py stop   --config "$config"  # verify Succeeded / Stopped
-python scripts/portable/installation.py status --config "$config"
-python scripts/portable/installation.py remove --config "$config"
-python scripts/portable/installation.py status --config "$config"  # removed, present: [], pending: {}
-python scripts/portable/installation.py export --config "$config"
+cd "$REPO"
+/usr/bin/python3.12 --version
+unshare -Urn true
+/usr/bin/bwrap --unshare-user --unshare-pid --unshare-ipc --unshare-uts --unshare-net \
+  --ro-bind /usr /usr --symlink usr/lib /lib --proc /proc --dev /dev \
+  --size 16777216 --tmpfs /scratch --chmod 0700 /scratch --info-fd 1 /usr/bin/true |
+  jq -e '."child-pid" > 1 and ."pid-namespace" > 1'
 ```
 
-Finish incident evidence and revoke old access **before** stop/removal. The deadline controls admission; it is not a background watchdog, forced stop or provider-side cost ceiling. Someone must explicitly run closeout even if a terminal dies. `stop` is terminal for this engineering session; it does not remove the VNet, managed resources, IP or load balancer. `remove` also works directly on safely identifiable partial allocations. It rechecks the account, intent, IDs/tags, network children, direct subnet assignment, managed group relationship/lockdown and node-group inventory. It deletes the verified cluster (never deletes the AKS-managed RG directly), removes the owned assignment, identity and VNet individually, and requests RG deletion **only after finding it empty**. It confirms both groups absent and retains the local record; inspect the provider bill separately. Refuse rather than delete unexpected, shared, untagged or reused resources. Inventory checks are not an atomic Azure-wide lock: a dedicated scope with no concurrent writers is mandatory.
+Expect Python 3.12.x, exit zero and `true`. If the namespace or bubblewrap probe fails, use a host whose administrator permits these features. The release workflow includes an Ubuntu runner-specific namespace setup. [Portable CI](../.github/workflows/portable-integration.yml) · [Bubblewrap](https://github.com/containers/bubblewrap)
 
-## Verification and primary references
+On a fresh host, follow steps 1–3 of Microsoft’s **Option 2: Step-by-step installation instructions** for Ubuntu apt to install the repository prerequisites, signing key and ARM64 package feed. Then run the versioned installation below. Azure CLI **2.91.0** was observed in the December 6 engineering work. On Ubuntu Noble with the Microsoft repo enabled, select that package if available. [Azure CLI installation and version selection](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt)
 
-Run `python -B -m unittest discover -s tests/portable -p 'test_install*.py'` for the Azure CLI/Kubernetes transport tests. They exercise controller decisions, not Azure APIs or billing. The [historical profile](../infra/azure/README.md) is not a portability certification. Consult Microsoft's [AKS CLI reference](https://learn.microsoft.com/cli/azure/aks), [AKS tags](https://learn.microsoft.com/azure/aks/use-tags), [managed identity and subnet permissions](https://learn.microsoft.com/azure/aks/use-managed-identity), [node resource group lockdown](https://learn.microsoft.com/azure/aks/node-resource-group-lockdown), [authorized IP ranges](https://learn.microsoft.com/azure/aks/api-server-authorized-ip-ranges), [kubelogin](https://learn.microsoft.com/azure/aks/kubelogin-authentication), [cluster resource UID](https://learn.microsoft.com/rest/api/aks/managed-clusters/get), and [stop/start semantics](https://learn.microsoft.com/azure/aks/start-stop-cluster). Kubernetes describes [kubeconfig trust](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) and [node conditions](https://kubernetes.io/docs/reference/node/node-status/).
+```bash
+cd "$REPO"
+sudo apt-get update
+apt-cache policy azure-cli
+sudo apt-get install -y azure-cli=2.91.0-1~noble
+az version --query '"azure-cli"' --output tsv
+```
+
+For a new host, the following installs matching-minor kubectl and the Azure kubelogin exec plugin from versioned upstream releases. Run from the repository root with system tools. The installer checks for kubectl 1.35, 1.36 or 1.37, the required Azure CLI switches and a responsive kubelogin client. The public live record leaves the kubelogin patch unspecified. The ARM64 downloads below were checksum- and version-checked locally. [Kubernetes Linux client and checksum instructions](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) · [Azure kubelogin installation](https://azure.github.io/kubelogin/install.html)
+
+```bash
+cd "$REPO"
+mkdir -m 700 "$OPERATOR_ROOT/client-downloads"
+(
+  cd "$OPERATOR_ROOT/client-downloads"
+  kubectl_url=https://dl.k8s.io/release/v1.36.5/bin/linux/arm64/kubectl
+  curl -fsSLo kubectl "$kubectl_url"
+  curl -fsSLo kubectl.sha256 "$kubectl_url.sha256"
+  printf '%s  kubectl\n' "$(cat kubectl.sha256)" | sha256sum -c -
+  plugin_url=https://github.com/Azure/kubelogin/releases/download/v0.2.10
+  curl -fsSLO "$plugin_url/kubelogin-linux-arm64.zip"
+  curl -fsSLO "$plugin_url/kubelogin-linux-arm64.zip.sha256"
+  sha256sum -c kubelogin-linux-arm64.zip.sha256
+  unzip -q kubelogin-linux-arm64.zip bin/linux_arm64/kubelogin
+  sudo install -m 0755 kubectl bin/linux_arm64/kubelogin /usr/local/bin/
+)
+command -v az kubectl kubelogin
+kubectl version --client --output json | jq -er '.clientVersion.gitVersion'
+kubelogin --version
+```
+
+Both downloads must pass checksum verification. Confirm the installed versions on a trusted PATH. These version commands require no cluster login.
+
+## 3. Create the runtime and provider environments
+
+Install both dependency sets before provisioning, so application installation can import PyYAML and staging can use its separate provider Python. From `$REPO`, use the Ubuntu system interpreter to create the two venvs and their absolute interpreters for every install command.
+
+```bash
+cd "$REPO"
+/usr/bin/python3.12 -m venv "$OPERATOR_ROOT/runtime"
+/usr/bin/python3.12 -m venv "$OPERATOR_ROOT/provider"
+"$RUNTIME_PY" -m pip install --only-binary=:all: -r requirements-p3.lock
+"$PROVIDER_PY" -m pip install --only-binary=:all: --require-hashes -r requirements-p6-provider.lock
+"$RUNTIME_PY" -m pip install --no-index --no-deps --no-build-isolation .
+"$RUNTIME_PY" -m pip check
+"$PROVIDER_PY" -m pip check
+"$RUNTIME_PY" -IB -c 'import yaml, kubernetes, reliops.gateway'
+test -z "$(git status --porcelain --untracked-files=all)"
+```
+
+Both dependency checks should report `No broken requirements found.` The runtime hosts trusted controllers and the Kubernetes client. The project wheel depends on Kubernetes and belongs in that environment. Staging copies only the provider role's required modules from source into its locked provider runtime. Keep the whole project wheel out of the provider venv.
+
+## 4. Check the example, then select your account
+
+First see what the installer would create using only the example on disk. Run these local commands in `$REPO` with the runtime Python. No account, credentials, output directory or network access is needed for either command.
+
+```bash
+cd "$REPO"
+sample="$REPO/configs/examples/azure-installation.example.json"
+"$RUNTIME_PY" -IB scripts/portable/installation.py check --config "$sample"
+"$RUNTIME_PY" -IB scripts/portable/installation.py plan --config "$sample"
+```
+
+Look for nine image pins, one `system` VM scale set pool and planned names containing `ALLOCATION`. Preflight supplies the unique suffix later. Only local configuration and pins have been checked.
+
+For an authorized installation, sign in as your Entra user with the isolated CLI profile prepared in step 1. In `$REPO`, use the host CLI and enter the three IDs obtained from the account administrator. The sign-in and membership lookup contact Microsoft. The selection updates the local CLI profile. Complete any browser/MFA prompts. [Interactive Azure CLI sign-in](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli-interactively) · [Group membership check](https://learn.microsoft.com/en-us/cli/azure/ad/group/member#az-ad-group-member-check)
+
+```bash
+cd "$REPO"
+read -r -p 'Tenant ID: ' tenant_id
+read -r -p 'Subscription ID: ' subscription_id
+read -r -p 'Existing Entra admin group object ID: ' admin_group_id
+az login --tenant "$tenant_id" --output none
+az account set --subscription "$subscription_id"
+az account show --output json | jq -e --arg tenant "$tenant_id" --arg sub "$subscription_id" \
+  '.tenantId == $tenant and .id == $sub and .environmentName == "AzureCloud"
+   and .state == "Enabled" and .user.type == "user"'
+member_id=$(az ad signed-in-user show --query id --output tsv)
+az ad group member check --group "$admin_group_id" --member-id "$member_id" --output json |
+  jq -e '.value == true'
+```
+
+Both checks must print `true`. If directory reads are restricted, obtain the group and membership confirmation through your directory administrator. Before creating anything, ensure each of the following resource providers is registered or registration-free. An authorized subscription administrator handles missing registrations separately. [Azure resource providers](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types)
+
+```bash
+for namespace in Microsoft.ContainerService Microsoft.Compute Microsoft.Network \
+                 Microsoft.ManagedIdentity Microsoft.Authorization; do
+  az provider show --namespace "$namespace" --subscription "$subscription_id" --output json |
+    jq -e '.registrationState == "Registered" or .registrationPolicy == "RegistrationFree"'
+done
+```
+
+## 5. Prepare the private installation config
+
+Build an operator-owned JSON file from the public example using the selected account, stable egress address and private installation path. From `$REPO`, use host jq to write the file and the runtime Python to validate it. Read the table first and review the network and time limits with the relevant owners.
+
+| Field | Meaning and illustrative inputs |
+| --- | --- |
+| `installation_id` | Operator-chosen label, e.g. `acceptance`. Use 2–20 lowercase letters, digits or hyphens, beginning with a letter and ending with a letter or digit. |
+| `private_root` | Absolute new `$INSTALL_ROOT` on the private filesystem. Its parent exists. Keep the config, both venvs, Azure profile and later provider credential outside this root and outside Git. Paths must contain no symlinks. |
+| `tenant_id`, `subscription_id`, `admin_group_id` | The three distinct nonzero lowercase UUIDs verified in step 4. |
+| `location` | Azure region name. `eastus` is the exercised region. Confirm current capability and pricing for your account before authorizing creation. |
+| `architecture`, `node_vm_size`, `node_count`, `kubernetes_version` | Keep the implemented worker profile exactly `amd64`, `Standard_D4ads_v6`, integer `2`, and `1.36.5`. |
+| `operator_ipv4_cidr` | Your stable public source IPv4 with suffix `/32`, as confirmed by the network administrator. The example `192.0.2.1/32` is for local planning only. |
+| `network.vnet_cidr`, `network.node_cidr` | A new private VNet (example `10.80.0.0/16`) containing the node subnet (example `10.80.0.0/24`, prefix length at most 27). |
+| `network.pod_cidr`, `network.service_cidr` | Private pod range (example `10.81.0.0/16`, prefix length at most 22) and service range (example `10.82.0.0/24`, prefix length 16–24). VNet, pod and service ranges must be mutually disjoint. Avoid `172.30.0.0/16`, `172.31.0.0/16` and conflicts with VPN, peering or on-premises routes. |
+| `network.dns_service_ip` | A usable address inside the service range, after the first host address, e.g. `10.82.0.10`. |
+| `operation_seconds`, `session_seconds`, `cleanup_seconds` | Integer limits for a command (60–3,600), the session from first create (900–14,400) and protected closeout time (300–3,600). The example uses 1,800, 7,200 and 1,200 respectively. The session must exceed operation plus cleanup. Choose times sufficient for the installation, both resets and removal. |
+
+```bash
+cd "$REPO"
+read -r -p 'Stable public egress IPv4 including /32: ' egress_cidr
+jq --arg root "$INSTALL_ROOT" --arg tenant "$tenant_id" --arg sub "$subscription_id" \
+   --arg group "$admin_group_id" --arg ip "$egress_cidr" \
+   '.private_root=$root | .tenant_id=$tenant | .subscription_id=$sub |
+    .admin_group_id=$group | .operator_ipv4_cidr=$ip' "$sample" > "$CONFIG"
+chmod 0600 "$CONFIG"
+nano "$CONFIG"
+test "$(stat -c %a "$CONFIG")" = 600
+test "$(jq -r .private_root "$CONFIG")" = "$INSTALL_ROOT"
+"$RUNTIME_PY" -IB scripts/portable/installation.py check --config "$CONFIG"
+"$RUNTIME_PY" -IB scripts/portable/installation.py plan --config "$CONFIG" > "$OPERATOR_ROOT/plan.json"
+jq '{worker:.config.node_vm_size,count:.config.node_count,region:.config.location,
+     node_pool,network:.config.network,creation:.create_order}' "$OPERATOR_ROOT/plan.json"
+```
+
+Use your editor to enter the approved private ranges and limits from the table. Review the full private plan with the account owner. Confirm the new dedicated scope and subnet assignment match authorization. Preserve the exact config bytes from preflight through cleanup.
+
+## 6. Preflight and create the installation
+
+Run each phase individually from `$REPO` with `$RUNTIME_PY` in the authorized window. Preflight makes **read-only remote checks** and writes `$INSTALL_ROOT/installation.json` locally. It checks both group names are unused, client features, regional patch, unrestricted SKU and enough regional and SKU-family vCPU quota for two workers plus one surge (12 vCPUs).
+
+```bash
+cd "$REPO"
+"$RUNTIME_PY" -IB scripts/portable/installation.py preflight --config "$CONFIG"
+jq -e '.state == "preflight" and (.intents | length == 0)' "$INSTALL_ROOT/installation.json"
+```
+
+A successful preflight permits review. It cannot guarantee capacity, every permission or workload admission. With explicit creation authority, start within 30 minutes of preflight. The following **creates billable infrastructure**, records private ownership and starts the session deadline. `status` reads the remote inventory.
+
+```bash
+cd "$REPO"
+"$RUNTIME_PY" -IB scripts/portable/installation.py create --config "$CONFIG"
+"$RUNTIME_PY" -IB scripts/portable/installation.py status --config "$CONFIG"
+```
+
+Expect `state: created`, `power: Running`, `provisioning: Succeeded` and an empty `pending` object. The controller creates the RG, VNet/subnet, identity, subnet-scoped role assignment and AKS cluster. AKS creates its own ReadOnly-locked node resource group. The cluster uses Azure CNI Overlay/Cilium, a Standard Load Balancer, one outbound IPv4 and a public API restricted to the operator's /32. Keep these groups dedicated.
+
+## 7. Verify the workers and install the pinned application
+
+Verify the cluster and its system workloads before deploying ReliOps' application fixture. Use the same private account context, config, checkout root and runtime Python. `ready` performs remote reads, retrieves scoped **user** access into private local storage, validates the API identity and saves a private kubeconfig. `install` acquires the pinned Helm client, upstream chart and packaged dependencies, verifies the render and **creates Kubernetes objects**. Workers download the locked AMD64 images.
+
+```bash
+cd "$REPO"
+"$RUNTIME_PY" -IB scripts/portable/installation.py ready --config "$CONFIG"
+jq -e '.state == "ready" and .ready_at != null' "$INSTALL_ROOT/installation.json"
+"$RUNTIME_PY" -IB scripts/portable/installation.py install --config "$CONFIG"
+"$RUNTIME_PY" -IB scripts/portable/installation.py export --config "$CONFIG"
+jq -e '.state == "installed" and .application.ready_deployments == 27' "$INSTALL_ROOT/installation.json"
+jq -e '.phase == "ready" and (.uids | length == 82) and .pending == null' "$INSTALL_ROOT/application-journal.json"
+test -s "$INSTALL_ROOT/installation-evidence.json"
+```
+
+The readiness check requires two schedulable Ready workers at the exact patch and ready system Deployments and DaemonSets. After installation the journal binds the namespace and 81 application objects to their UIDs. `export` writes an allowlisted summary locally. Keep the detailed record, journal, kubeconfig, acquired application and evidence private. Installation proves rollout. Incident grades come from separate observations.
+
+**Continue now to [run and inspect one acceptance](LIVE_RUN.md)**. Use the same operator and account context, complete the run's explicit closeout, then return below. If you provisioned only the application, proceed directly to removal.
+
+<a id="remove-the-installation"></a>
+
+## 8. Remove the installation and verify absence
+
+Finish any admitted run's [scientific closeout](LIVE_RUN.md#close-the-run) while the cluster still runs. Preserve its recorded outcome even if reset was incomplete. From `$REPO`, use the runtime Python and the original config to export the installation summary locally.
+
+```bash
+cd "$REPO"
+"$RUNTIME_PY" -IB scripts/portable/installation.py export --config "$CONFIG"
+cp "$INSTALL_ROOT/installation-evidence.json" "$OPERATOR_ROOT/pre-removal-summary.json"
+```
+
+If you must stop a stable installed cluster before removal, use the following **Azure mutation**, then the read-only status check. Stopping is terminal for this session. The network, IP and other resources can still incur charges. For immediate removal, continue directly to `remove`.
+
+```bash
+"$RUNTIME_PY" -IB scripts/portable/installation.py stop --config "$CONFIG"
+"$RUNTIME_PY" -IB scripts/portable/installation.py status --config "$CONFIG"
+```
+
+A confirmed stop reports `stopped`, `Stopped` and `Succeeded`. The following **deletes** the dedicated owned resources, snapshots `before-removal.json` before deletion and retains the local evidence. Run the separate **remote read** and **local export** afterwards.
+
+```bash
+cd "$REPO"
+"$RUNTIME_PY" -IB scripts/portable/installation.py remove --config "$CONFIG"
+"$RUNTIME_PY" -IB scripts/portable/installation.py status --config "$CONFIG" |
+  jq -e '.state == "removed" and .present == [] and .pending == {}'
+"$RUNTIME_PY" -IB scripts/portable/installation.py export --config "$CONFIG"
+jq -e '.state == "removed" and .pending == {}' "$INSTALL_ROOT/installation-evidence.json"
+```
+
+Both checks must print `true`. To confirm the two group names independently against Azure, use the saved IDs in the private record for **read-only** existence checks.
+
+```bash
+cd "$REPO"
+for kind in group nodes; do
+  group_name=$(jq -er --arg kind "$kind" '.resource_ids[$kind] | split("/") | last' "$INSTALL_ROOT/installation.json")
+  az group exists --name "$group_name" --subscription "$(jq -er .subscription_id "$CONFIG")" \
+    --output json | jq -e '. == false'
+done
+```
+
+Expect `true` for each absence check. After independent confirmation and final export, sign out of the isolated Azure CLI profile if your work on this account is finished.
+
+```bash
+cd "$REPO"
+test "$AZURE_CONFIG_DIR" = "$OPERATOR_ROOT/azure-cli"
+az logout
+```
+
+The pre-existing Entra group and registrations belong to the account. Store the private records securely and review the actual Azure bill. A removed cluster says nothing about a lane's scientific reset or grades. Continue with [local development](../CONTRIBUTING.md) for future work.
+
+<a id="reconciliation"></a>
+
+## If a phase stops
+
+Preserve the original config, installation record and pending intents. Read `status` before further action. A preflight can be repeated on the same unused allocation. During creation an observed, uniquely owned object can be reconciled by `create`. A missing object after uncertain dispatch cannot be retried blindly. `ready` can recheck converging workers and `install` can resume its journal or verify an installed receipt. The original deadline and cleanup reserve still apply. A reboot ends admission of new work.
+
+Removal verifies the saved ownership, managed group relationships and inventory. It snapshots the private state, deletes the verified cluster and owned assignment, identity and VNet, and deletes the primary group only when empty. AKS removes its own node group. After a timeout inspect Azure operation state and the controller's pending record. A request may still be active after the CLI exits. Never clear a pending entry, retag a resource or delete a group by name to force progress. Retained resources remain the operator's cleanup responsibility. [Installation controller](../scripts/portable/installation.py) · [Application installer](../scripts/portable/application.py) · [Dated examples of incomplete phases and reconciliation](VALIDATION.md#earlier-engineering-window)
+
+<details>
+<summary>Ownership records used during reconciliation</summary>
+
+The local installation lock serializes controller operations. The saved configuration hash binds even whitespace. `installation.json` binds the source revision, application pins, operator identity, allocation nonce, intended and observed resource IDs, API binding and phase history. Preserve a secure backup. Losing this record prevents automatic adoption by name.
+
+The installer binds the named `system` pool, the cluster UID and its managed node group to the underlying Azure objects. The AKS Machines API returns machine and VM instance IDs. The controller requires two distinct instances of one inventoried scale set. Only same-endpoint and same-pool pagination at the pinned API version is accepted. It also checks resource tags, the group's `managedBy`, scale set network interfaces, identities, outbound IP and load balancer frontend. Later removal compares the live inventory with the saved IDs. Extra, drifted or unverified resources block automatic removal. [AKS Machines API](https://learn.microsoft.com/rest/api/aks/machines/list?view=rest-aks-2026-03-01) · [AKS tags](https://learn.microsoft.com/azure/aks/use-tags) · [Node resource group lockdown](https://learn.microsoft.com/azure/aks/node-resource-group-lockdown)
+
+`before-removal.json` is a private write-once snapshot whose digest is bound to the installation record. Resuming removal verifies that file. If a timed-out delete is later observed absent, the controller can reconcile it. A still-present pending delete requires inspection. A local timeout cannot cancel an Azure long-running operation. No background worker enforces the cleanup deadline.
+
+</details>

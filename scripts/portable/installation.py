@@ -3,11 +3,13 @@
 import argparse
 import base64
 import contextlib
+from functools import partial
 import json
 import os
 from pathlib import Path
 import re
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -33,7 +35,7 @@ def source_commit():
     return identify(REPO)
 
 
-def run_cli(argv, deadline):
+def run_cli(argv, deadline, *, private_root):
     remaining = deadline - time.monotonic()
     require(remaining > 0, 'operation deadline expired')
     env = {key: os.environ[key] for key in ('PATH', 'HOME', 'AZURE_CONFIG_DIR', 'LANG', 'LC_ALL', 'TMPDIR',
@@ -41,6 +43,16 @@ def run_cli(argv, deadline):
            if key in os.environ}
     env.update(AZURE_EXTENSION_USE_DYNAMIC_INSTALL='no', AZURE_CORE_COLLECT_TELEMETRY='no',
                AZURE_CORE_ONLY_SHOW_ERRORS='yes', PYTHONDONTWRITEBYTECODE='1')
+    if argv[:3] == ['az', 'aks', 'get-credentials']:
+        require(argv.count('--file') == 1 and argv[-1] != '--file', 'expected one credential destination')
+        destination = Path(argv[argv.index('--file') + 1])
+        require(destination.name == 'user-config' and destination.parent.parent == private_root and
+                destination == destination.resolve() and os.pathsep not in str(destination) and
+                not os.path.lexists(destination), 'expected a fresh private credential destination')
+        info = destination.parent.lstat()
+        require(stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid() and not info.st_mode & 0o077,
+                'credential destination directory must be private')
+        env['KUBECONFIG'] = str(destination)
     with subprocess.Popen(argv, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                           start_new_session=True) as process:
         try:
@@ -60,6 +72,12 @@ def run_cli(argv, deadline):
 
 def same(left, right):
     return isinstance(left, str) and isinstance(right, str) and left.casefold() == right.casefold()
+
+
+def quota_count(value):
+    require((type(value) is int and value >= 0) or (isinstance(value, str) and re.fullmatch('[0-9]+', value)),
+            'invalid VM quota count; expected a nonnegative integer')
+    return int(value)
 
 
 def tail(resource):
@@ -208,9 +226,13 @@ class Installation:
             require(sep and re.fullmatch(r'[0-9]+', instance), 'machine lacks a scale-set instance ID')
             expected.add(member(vmss, 'microsoft.compute/virtualmachinescalesets'))
         require(len(expected) == 1, 'expected exactly one scale set')
-        security_groups = self.az('vmss', 'show', '--ids', next(iter(expected)), '--query',
-                    'virtualMachineProfile.networkProfile.networkInterfaceConfigurations[].networkSecurityGroup.id')
-        for security_group in security_groups:
+        scale_set_id = next(iter(expected))
+        scale_set = self.az('vmss', 'show', '--resource-group', tail(self.ids['nodes']), '--name', tail(scale_set_id),
+                            '--query', '{id:id,securityGroups:virtualMachineProfile.networkProfile.'
+                            'networkInterfaceConfigurations[].networkSecurityGroup.id}')
+        require(isinstance(scale_set, dict) and same(scale_set.get('id'), scale_set_id), 'managed scale set ID mismatch')
+        require(isinstance(scale_set.get('securityGroups'), list), 'invalid scale set NIC security groups')
+        for security_group in scale_set['securityGroups']:
             expected.add(member(security_group, 'microsoft.network/networksecuritygroups'))
         identities = list((cluster.get('identityProfile') or {}).values()) + [addon['identity'] for addon in
                      (cluster.get('addonProfiles') or {}).values() if addon.get('enabled') and addon.get('identity')]
@@ -313,10 +335,21 @@ class Installation:
         require(caps.get('CpuArchitectureType', '').lower() in ('x64', 'amd64') and
                 caps.get('EphemeralOSDiskSupported', '').lower() == 'true', 'worker architecture/disk unsupported')
         usage = self.az('vm', 'list-usage', '--location', location)
-        available = {row['name']['value'].lower(): row['limit'] - row['currentValue'] for row in usage}
+        require(isinstance(usage, list), 'invalid VM quota response')
+        required = {'cores', matches[0]['family'].lower()}
+        available = {}
+        for row in usage:
+            name = row.get('name') if isinstance(row, dict) else None
+            key = name.get('value') if isinstance(name, dict) else None
+            require(isinstance(key, str) and key, 'invalid VM quota row name')
+            key = key.lower()
+            if key not in required:
+                continue
+            require(key not in available, 'duplicate required VM quota row')
+            available[key] = quota_count(row.get('limit')) - quota_count(row.get('currentValue'))
+        require(available.keys() == required, 'missing required VM quota row')
         cores = int(caps['vCPUs']) * (self.config['node_count'] + 1)
-        require(min(available.get(key, -1) for key in ('cores', matches[0]['family'].lower())) >= cores,
-                'regional/family quota insufficient for two workers and one surge')
+        require(min(available.values()) >= cores, 'regional/family quota insufficient for two workers and one surge')
         self.record.update(state='preflight', versions={'azure_cli': self.az('version', account=True)['azure-cli'],
                            'kubectl': kubectl['gitVersion'], 'kubelogin': kubelogin.splitlines()[0],
                            'requested_kubernetes': self.config['kubernetes_version']}, preflight_at=time.time())
@@ -647,7 +680,8 @@ def controller(command, config_path, transport):
                     'operator rebooted or wall clock moved before preflight; inspect or close out only')
             budget = min(budget, min(end - time.time(), record['session_monotonic_end'] - time.monotonic()) - config['cleanup_seconds'])
         require(budget > 0, 'session cleanup reserve reached; only inspection and cleanup remain')
-        client = Installation(config, digest, root, record, transport or run_cli, time.monotonic() + budget)
+        client = Installation(config, digest, root, record, transport or partial(run_cli, private_root=root),
+                              time.monotonic() + budget)
         try:
             if command != 'export':
                 client.account()

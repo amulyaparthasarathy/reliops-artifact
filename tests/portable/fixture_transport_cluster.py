@@ -47,6 +47,8 @@ class ClusterAPI:
 
     def pod_status(self, row):
         spec = row['spec']
+        account = spec.setdefault('serviceAccountName', 'default')
+        assert account == 'default' or (row['metadata']['namespace'], 'ServiceAccount', account) in self.rows
         spec.setdefault('terminationGracePeriodSeconds', 30)
         row['status'] = {'phase': 'Running', 'podIP': '10.1.0.' + str(1 + len(self.list(row['metadata']['namespace'], ['Pod']))),
                          'containerStatuses': [{'name': c['name'], 'ready': True, 'restartCount': 0,
@@ -209,6 +211,10 @@ class ClusterAPI:
         elif args[:2] == ['create', 'token']:
             account, bound, uid = args[2], args[-2].split('=')[1], args[-1].split('=')[1]
             assert args[3:5] == ['--duration=15m', '--bound-object-kind=Pod'] and self.rows[ns, 'Pod', bound]['metadata']['uid'] == uid
+            if self.rows[ns, 'Pod', bound]['spec']['serviceAccountName'] != account:
+                if kwargs.get('check'):
+                    raise subprocess.CalledProcessError(1, argv, stderr=b'bound Pod service account differs')
+                return subprocess.CompletedProcess(argv, 1, b'', b'bound Pod service account differs')
             now = int(time.time())
             payload = base64.urlsafe_b64encode(encoded(dict(iat=now, exp=now+900, nonce=uuid.uuid4().hex))).rstrip(b'=')
             output = b'test.' + payload + b'.test'

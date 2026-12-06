@@ -1,7 +1,8 @@
-"""Namespace creation uncertainty and admitted fixture image regression checks."""
+"""Native receipts, namespace creation uncertainty and admitted fixture image checks."""
 
 import copy
 import fcntl
+import os
 import subprocess
 import sys
 import tempfile
@@ -19,6 +20,9 @@ sys.path[:0] = [str(ROOT / 'scripts/portable'), str(ROOT / 'src')]
 from application import persist
 from fixture_adapter import Fixture, destroy
 from fixture_cycle import verify_workload_images
+from fixture_gateway import bound_token
+from fixture_scope import KINDS
+from fixture_transport_cluster import ClusterAPI
 from reliops.agent.accounting import Ledger
 from reliops.gateway.contract import decode, encode
 from run import close_lane
@@ -43,6 +47,96 @@ def installation():
         with (root / '.installation.lock').open('xb') as lock, patch('fixture_adapter.Cluster', return_value=authority):
             fcntl.flock(lock, fcntl.LOCK_EX)
             yield Fixture(record, run, 'baseline'), authority
+
+
+class BoundTokens(unittest.TestCase):
+    def test_main_and_witness_require_live_account_uid_and_no_projection(self):
+        with installation() as (fixture, authority):
+            record = dict(fixture.installation, kubeconfig='synthetic-path')
+            api = ClusterAPI(record, {}, fixture.run_dir)
+            authority.kbase = ['kubectl', '--kubeconfig', 'synthetic-path', '--context', 'test-context', '--request-timeout=20s']
+            authority.namespace.side_effect = lambda name: api.rows.get((None, 'Namespace', name))
+            for witness, name in ((False, 'p4-tcp'), (True, 'p4-fixture')):
+                with self.subTest(witness=witness), fixture.cycle(fresh=True, cleanup=True, witness=witness) as cycle, \
+                        patch('subprocess.run', side_effect=api.kubectl) as run:
+                    cycle.create_owned(namespace_doc(cycle.namespace))
+                    cycle.create_gateway_account()
+                    document = yaml.safe_load((ROOT / 'infra/socialnetwork/probe.yaml').read_bytes())
+                    document['metadata'] = {'name': name, 'namespace': cycle.namespace}
+                    cycle.create_owned(document)
+                    pod = api.rows[cycle.namespace, 'Pod', name]
+                    uid = cycle.state['roots']['Pod/' + name]
+                    token = bound_token(cycle)
+                    self.assertEqual(api.tokens[token.decode()][:5], (cycle.namespace, cycle.account,
+                                     cycle.state['roots']['ServiceAccount/' + cycle.account], name, uid))
+                    request = run.call_args.args[0]
+                    for change in ({'serviceAccountName':'default'}, {'automountServiceAccountToken':True},
+                                   {'volumes':[{'name':'credential','projected':{'sources':[{'serviceAccountToken':
+                                       {'path':'token'}}]}}]}):
+                        with patch.dict(pod['spec'], change), self.assertRaises(ValueError):
+                            bound_token(cycle)
+                    with patch.dict(pod['metadata'], uid='replacement'), self.assertRaises(ValueError):
+                        bound_token(cycle)
+                    with patch.dict(pod['spec'], serviceAccountName='default'), self.assertRaises(subprocess.CalledProcessError):
+                        api.kubectl(request, check=True)
+                    self.assertEqual(sum(call.args[0] == request for call in run.call_args_list), 1)
+
+
+class NativeReceipts(unittest.TestCase):
+    def test_inventory_get_preserves_success_failure_and_timeout(self):
+        inventory = ','.join((*KINDS, 'ciliumendpoints.cilium.io'))
+        with installation() as (fixture, _), fixture.cycle(fresh=True, cleanup=True) as cycle:
+            cycle.step = 116
+            labels = []
+            for step, resource, status in [(117, inventory, 0), (118, inventory, 1),
+                                           (119, inventory.replace(',', '-', 1), None)]:
+                argv = cycle.k + ['get', resource, '-o', 'json']
+                stdout = b'{"items": []}\n' if status == 0 else b'partial output'
+                stderr = b'diagnostic\n'
+                with patch('subprocess.run') as run:
+                    if status is None:
+                        run.side_effect = subprocess.TimeoutExpired(argv, 1, output=stdout, stderr=stderr)
+                        with self.assertRaises(subprocess.TimeoutExpired):
+                            cycle.get(resource)
+                    else:
+                        run.return_value = subprocess.CompletedProcess(argv, status, stdout, stderr)
+                        if status:
+                            with self.assertRaisesRegex(RuntimeError, 'command failed'):
+                                cycle.get(resource)
+                        else:
+                            self.assertEqual(cycle.get(resource), {'items': []})
+                    self.assertEqual(run.call_args.args, (argv,))
+                command, = cycle.root.glob(f'{step}-*.command.json')
+                stem = command.name.removesuffix('.command.json')
+                labels.append(stem.split('-', 1)[1])
+                self.assertEqual(decode(command.read_bytes()), argv)
+                def read(suffix):
+                    return (cycle.root / (stem + '.' + suffix)).read_bytes()
+                self.assertEqual((read('stdout'), read('stderr')), (stdout, stderr))
+                result = decode(read('result.json'))
+                if status is None:
+                    self.assertEqual(result, {'timeout': True})
+                else:
+                    self.assertEqual(result['returncode'], status)
+                self.assertGreater(decode(read('start.json'))['timeout'], 0)
+                self.assertLessEqual(decode(read('native-start.json'))['monotonic'],
+                                     decode(read('native-end.json'))['monotonic'])
+            self.assertEqual(labels[0], labels[1])
+            self.assertNotEqual(labels[0], labels[2])
+
+    def test_last_fitting_label_is_unchanged_at_step_rollover(self):
+        with installation() as (fixture, _), fixture.cycle(fresh=True, cleanup=True) as cycle:
+            limit = os.pathconf(cycle.root, 'PC_NAME_MAX')
+            label = 'a' * (limit - len(b'999-.native-start.json') - 2) + 'é'
+            argv = ['test-command']
+            cycle.step = 998
+            with patch('subprocess.run', return_value=subprocess.CompletedProcess(argv, 0, b'', b'')):
+                cycle.command(label, argv, input=b'first')
+                cycle.command(label, argv, input=b'second')
+            self.assertEqual((cycle.root / f'999-{label}.stdin').read_bytes(), b'first')
+            shortened, = cycle.root.glob('1000-*.stdin')
+            self.assertNotEqual(shortened.name, f'1000-{label}.stdin')
+            self.assertEqual(shortened.read_bytes(), b'second')
 
 
 class NamespaceCreation(unittest.TestCase):

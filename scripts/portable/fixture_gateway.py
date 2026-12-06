@@ -35,6 +35,15 @@ def reset_binding(binding, expires):
     return Binding.model_validate(binding.model_dump() | {'resources':resources, 'expires_at':expires, 'request_limit':None})
 
 
+def bound_token(cycle):
+    cycle.assert_target('ServiceAccount', cycle.account)
+    pod = cycle.assert_target('Pod', cycle.token_pod)
+    cycle.check_token_pod(pod)
+    return subprocess.run(cycle.k + ['create', 'token', cycle.account, '--duration=15m', '--bound-object-kind=Pod',
+        '--bound-object-name=' + cycle.token_pod, '--bound-object-uid=' + pod['metadata']['uid']],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20, check=True).stdout.strip()
+
+
 def stage(cycle, *, witness=False):
     cycle.transition('agent_diagnostic', 120)
     namespace = cycle.assert_namespace()
@@ -58,27 +67,22 @@ def stage(cycle, *, witness=False):
     cycle.report['eligible_services'] = {r.name: r.uid for r in binding.resources.values() if r.mutable}
     resources = {ref: {'uid': r.uid, 'address': r.address, 'ports': r.ports}
                  for ref, r in binding.resources.items() if r.kind == 'Pod' and r.role == 'stateless' and r.address and r.ports}
-    docs = [{'apiVersion': 'v1', 'kind': 'ServiceAccount', 'metadata': {'name': cycle.account,
-            'namespace': cycle.namespace}, 'automountServiceAccountToken': False}]
     grants = p4.manifests.rbac(binding, cycle.owner, cycle.account)
     if witness:
         role, role_binding = [grant for grant in grants if grant['metadata']['name'] == cycle.account + '-read']
         role['rules'] = [{'apiGroups':[''], 'verbs':['get'], 'resources':['services'], 'resourceNames':['nginx-thrift']}]
-        docs.extend([role, role_binding])
+        docs = [role, role_binding]
     else:
-        docs.extend([*grants, *p4.manifests.diagnostic(binding, cycle.owner, resources)])
+        cycle.create_gateway_account()
+        docs = [*grants, *p4.manifests.diagnostic(binding, cycle.owner, resources)]
     for doc in docs:
         cycle.create_owned(doc)
-    bound_pod = cycle.helper if witness else cycle.gateway_helper
+    bound_pod = cycle.token_pod
     cycle.command('tcp-ready', cycle.k + ['wait', '--for=condition=Ready', 'pod/' + bound_pod, '--timeout=60s'], timeout=65)
     mounts = paths(cycle)
     for directory in mounts.values():
         directory.mkdir(mode=0o700)
-    cycle.assert_target('ServiceAccount', cycle.account)
-    cycle.assert_target('Pod', bound_pod)
-    token = subprocess.run(cycle.k + ['create', 'token', cycle.account, '--duration=15m', '--bound-object-kind=Pod',
-        '--bound-object-name=' + bound_pod, '--bound-object-uid=' + cycle.state['roots']['Pod/' + bound_pod]],
-        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20, check=True).stdout.strip()
+    token = bound_token(cycle)
     token_deadline(token, expires)
     for name, value in [('binding.json', binding.model_dump()), ('token', token), ('ca.crt', cycle.control.ca),
                         ('connection.json', {'endpoint': cycle.control.endpoint, 'ca_file': '/config/ca.crt',

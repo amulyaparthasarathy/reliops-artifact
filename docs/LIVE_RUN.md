@@ -6,7 +6,7 @@ The selection is fixed before execution: development scenario `p4-dev-routing-00
 
 ## Initialize and stage without operational access
 
-Use the **same clean public checkout or verified Git archive** used for the [dedicated installation](AZURE_SETUP.md), from its root. Use a private Linux operator machine with CPython 3.12, working unprivileged user/PID/network namespaces, `bwrap` with `--info-fd`, `ldd` and a local filesystem supporting `flock`, atomic rename and `fsync`. The provider wheel lock targets Linux **aarch64**; this is distinct from the AMD64 AKS worker profile. Do not bypass missing sandbox support, edit locks or stage the user's home directory. Keep the checkout and staged files under trusted operator control.
+Use the **same clean public checkout or verified Git archive** used for the [dedicated installation](AZURE_SETUP.md), from its root. Use a private Linux operator machine with CPython 3.12, working unprivileged user/PID/network namespaces, `bwrap` with `--info-fd`, `ldd` and a local filesystem supporting `flock`, atomic rename and `fsync`. The provider wheel lock targets Linux **aarch64**; this is distinct from the AMD64 AKS worker profile. Do not bypass missing sandbox support, edit locks or stage the user's home directory. Keep the checkout and staged files under trusted operator control. The [live engineering record](VALIDATION.md#live-engineering-validation) identifies which phases were reached; a healthy fixture or successful fault injection alone does not authorize advancing to the provider.
 
 ```bash
 umask 077

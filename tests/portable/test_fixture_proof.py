@@ -2,15 +2,17 @@
 
 import copy
 import fcntl
-from contextlib import closing
+from contextlib import closing, ExitStack
 import importlib.util
 import json
 import os
 from pathlib import Path
+import select
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 
@@ -223,24 +225,36 @@ class Retirement(unittest.TestCase):
     @unittest.skipUnless(shutil.which('bwrap'), 'requires local bubblewrap')
     def test_real_reaped_pid_namespaces_not_just_wrapper_status(self):
         children = []
-        for role in ('client','gateway'):
-            process = subprocess.Popen(['bwrap','--unshare-all','--die-with-parent','--ro-bind','/usr','/usr',
-                '--symlink','usr/lib','/lib','--symlink','usr/lib64','/lib64','--proc','/proc','--info-fd','1',
-                '--','/usr/bin/true'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            output, error = process.communicate(timeout=5)
-            if process.returncode and (b'permitted' in error or b'namespace' in error):
-                self.skipTest('user/PID namespaces unavailable on this host')
-            self.assertEqual(process.returncode, 0, error)
-            info = json.loads(output)
-            children.append({'role':role,'pid':process.pid,'wait_status':process.returncode,
-                             'child_pid':info['child-pid'],'pid_namespace':info['pid-namespace']})
+        with ExitStack() as stack:
+            peers = {}
+            for role in ('client','gateway'):
+                process = stack.enter_context(subprocess.Popen(['bwrap','--unshare-all','--die-with-parent',
+                    '--ro-bind','/usr','/usr','--symlink','usr/lib','/lib','--symlink','usr/lib64','/lib64',
+                    '--proc','/proc','--info-fd','1','--','/usr/bin/sh','-c','while read -r line; do :; done'],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE))
+                stack.callback(process.kill)
+                peers[role] = process
+                self.assertTrue(select.select([process.stdout], [], [], 5)[0], f'{role}: no namespace info')
+            for role, process in peers.items():
+                output, error = process.communicate(timeout=5)
+                if process.returncode and (b'permitted' in error or b'namespace' in error):
+                    self.skipTest('user/PID namespaces unavailable on this host')
+                self.assertEqual(process.returncode, 0, error)
+                info = json.loads(output)
+                children.append({'role':role,'pid':process.pid,'wait_status':process.returncode,
+                                 'child_pid':info['child-pid'],'pid_namespace':info['pid-namespace']})
+        proc_paths = [Path('/proc', str(row[key])) for row in children for key in ('pid','child_pid')]
+        deadline = time.monotonic() + 5
+        while remaining := [path for path in proc_paths if path.exists()]:
+            self.assertLess(time.monotonic(), deadline, f'not reaped: {remaining}')
+            time.sleep(0.01)
         native, run = Path('/private/fixture-baseline'), Path('/private')
         observed = {'children':children,'processes_gone':True}
         proof = checked_isolation(observed,'baseline',native,run)
-        self.assertTrue(proof['processes_gone'])
+        self.assertTrue(proof['processes_gone'], children)
         self.assertFalse(proof['history_roots_inaccessible'])
         for override in ({'child_pid':os.getpid()}, {'pid_namespace':Path('/proc/self/ns/pid').stat().st_ino},
-                         {'wait_status':-9},{'pid_namespace':None}):
+                         {'pid_namespace':children[1]['pid_namespace']}, {'wait_status':-9},{'pid_namespace':None}):
             wrong = observed | {'children':[children[0] | override,children[1]]}
             self.assertFalse(checked_isolation(wrong,'baseline',native,run)['processes_gone'])
         self.assertFalse(checked_isolation({},'baseline',native,run)['processes_gone'])

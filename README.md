@@ -37,7 +37,7 @@ Each model cohort covered the same two development targets and six memory/eviden
 
 - [Actor and relay](src/reliops/agent/README.md), [gateway](src/reliops/gateway/README.md), [graders](src/reliops/evaluation/README.md) and [memory assignment](src/reliops/memory/README.md).
 - [Evidence and figures](docs/final/README.md), [export inventory](reproducibility/export-inventory.csv) and [historical source identities](PROVENANCE.md).
-- [Install the locked application on dedicated AKS](docs/AZURE_SETUP.md) and [initialize one fresh acceptance run](docs/LIVE_RUN.md). Start offline with `python3.12 scripts/portable/installation.py plan --config configs/examples/azure-installation.example.json`. No Azure deployment or provider-backed episode has been validated by this release. Historical regrading requires sealed private inputs.
+- [Install the locked application on dedicated AKS](docs/AZURE_SETUP.md) and [initialize one fresh acceptance run](docs/LIVE_RUN.md). Start offline with `python3.12 scripts/portable/installation.py plan --config configs/examples/azure-installation.example.json`. The [live engineering record](docs/VALIDATION.md#live-engineering-validation) distinguishes the observed application rollout from baseline, provider and reset results. Historical regrading requires sealed private inputs.
 - [Contributions](docs/CONTRIBUTIONS.md), [AI assistance](AI_USAGE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Original software and synthetic fixtures use Apache-2.0. Eligible original documentation, figures and dataset curation use CC BY 4.0. Component exceptions and attribution accompany the [license scope](docs/LICENSING.md). [Publication validation](docs/VALIDATION.md)

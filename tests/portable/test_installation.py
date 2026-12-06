@@ -3,6 +3,7 @@
 import base64
 import copy
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -35,6 +36,7 @@ class InstallationTransport:
         self.resources = {}
         self.managed = []
         self.assignments = []
+        self.usage = [{'name': {'value': name}, 'limit': 12, 'currentValue': 0} for name in ('cores', 'testFamily')]
         self.calls = []
         self.mutations = []
         self.ready = True
@@ -62,6 +64,9 @@ class InstallationTransport:
         if url == start:
             response['nextLink'] = continuation
         return response
+
+    def vmss_view(self):
+        return {'id': self.managed[0]['id'], 'securityGroups': [self.managed[3]['id']]}
 
     def __call__(self, argv, deadline):
         if deadline <= time.monotonic():
@@ -100,7 +105,7 @@ class InstallationTransport:
                     [{'name': name, 'value': value} for name, value in [('CpuArchitectureType', 'x64'),
                      ('EphemeralOSDiskSupported', 'True'), ('vCPUs', '4')]]}]
         if has('vm', 'list-usage'):
-            return [{'name': {'value': name}, 'limit': 12, 'currentValue': 0} for name in ('cores', 'testFamily')]
+            return self.usage
         if has('group', 'exists') or has('group', 'show'):
             matches = [row for key, row in self.resources.items() if key in ('group', 'nodes') and
                        row['id'].rsplit('/', 1)[-1] == flag('--name')]
@@ -112,8 +117,12 @@ class InstallationTransport:
         if has('rest'):
             return self.machine_page(flag('--url'))
         if has('vmss', 'show'):
-            assert flag('--ids') == self.managed[0]['id'].lower()
-            return [self.managed[3]['id']]
+            assert '--ids' not in argv
+            assert flag('--resource-group') == installation.tail(self.resources['nodes']['id'])
+            assert flag('--name') == installation.tail(self.managed[0]['id'])
+            assert flag('--query') == ('{id:id,securityGroups:virtualMachineProfile.networkProfile.'
+                                       'networkInterfaceConfigurations[].networkSecurityGroup.id}')
+            return self.vmss_view()
         if has('network', 'public-ip', 'show'):
             assert flag('--ids') == self.managed[1]['id'].lower()
             return self.managed[2]['id'] + '/frontendIPConfigurations/test'
@@ -211,6 +220,39 @@ class InstallationTransport:
                            'desiredNumberScheduled':2, 'availableReplicas':2, 'numberReady':2}}]}
 
 
+class CredentialEnvironmentTests(unittest.TestCase):
+    def test_only_get_credentials_and_its_child_receive_the_private_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            root = home / 'installation'
+            root.mkdir(mode=0o700)
+            probe = home / 'az'
+            probe.write_text(f'#!{sys.executable}\nimport json, os, subprocess, sys\n'
+                             'value = os.environ.get("KUBECONFIG")\n'
+                             'if sys.argv[1:3] == ["aks", "get-credentials"]:\n'
+                             '    args = ["kubelogin", "convert-kubeconfig", "-l", "azurecli"]\n'
+                             '    child = subprocess.check_output(args, cwd=os.path.dirname(value))\n'
+                             '    value = [value, json.loads(child)]\n'
+                             'print(json.dumps(value))\n')
+            probe.chmod(0o700)
+            for name in ('kubelogin', 'kubectl'):
+                (home / name).symlink_to(probe)
+            inherited = str(home / 'unrelated')
+            with tempfile.TemporaryDirectory(dir=root) as directory, patch.dict(os.environ, {
+                    'HOME': str(home), 'PATH': str(home), 'KUBECONFIG': inherited}, clear=True):
+                destination = str(Path(directory) / 'user-config')
+                def run(*argv):
+                    return installation.run_cli(list(argv), time.monotonic() + 10, private_root=root)
+                self.assertEqual(run('az', 'aks', 'get-credentials', '--file', destination),
+                                 [destination, destination])
+                self.assertIsNone(run('az', 'aks', 'show'))
+                self.assertIsNone(run('kubectl', '--kubeconfig', destination, 'config', 'view'))
+                for invalid in (home / 'outside' / 'user-config', '-', root / 'one:two' / 'user-config'):
+                    with self.subTest(invalid=invalid), self.assertRaises(installation.Refused):
+                        run('az', 'aks', 'get-credentials', '--file', str(invalid))
+                self.assertEqual(os.environ['KUBECONFIG'], inherited)
+
+
 class LifecycleTests(unittest.TestCase):
     def setUp(self):
         self.work = tempfile.TemporaryDirectory()
@@ -252,6 +294,54 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(len(self.cloud.calls), 1)
         self.assertEqual(self.cloud.mutations, [])
         self.assertEqual(self.record()['state'], 'new')
+
+    def test_preflight_quota_accepts_exact_counts_and_ignores_unrelated_rows(self):
+        self.cloud.usage = [
+            {'name': {'value': 'CoReS'}, 'limit': '0015', 'currentValue': '3'},
+            {'name': {'value': 'other'}},
+            {'name': {'value': 'TESTFAMILY'}, 'limit': 14, 'currentValue': '2'},
+            {'name': {'value': 'other'}, 'limit': 'unknown', 'currentValue': None},
+        ]
+        self.assertEqual(self.run_command('preflight')['state'], 'preflight')
+        self.assertFalse(self.cloud.mutations)
+
+    def test_preflight_quota_requires_two_unambiguous_sufficient_rows(self):
+        rows = self.cloud.usage
+        for index, row in enumerate(rows):
+            duplicate = dict(row, name={'value': row['name']['value'].upper()})
+            short = dict(row, limit=str(2**53 + 12), currentValue=str(2**53 + 1))
+            for usage, reason in (([rows[1 - index]], 'missing'), ([*rows, duplicate], 'duplicate'),
+                                  ([rows[1 - index], short], 'insufficient')):
+                with self.subTest(index=index, reason=reason):
+                    self.cloud.usage = usage
+                    with self.assertRaisesRegex(installation.Refused, reason):
+                        self.run_command('preflight')
+                    self.assertEqual(self.record()['state'], 'new')
+                    self.assertFalse(self.cloud.mutations)
+
+    def test_preflight_quota_refuses_missing_or_inexact_counts(self):
+        row = self.cloud.usage[0]
+        for field in ('limit', 'currentValue'):
+            missing = row.copy()
+            del missing[field]
+            malformed = (None, True, -1, 12.0, '', '-1', '+12', ' 12', '12.0', '1e2', '1_2', '１２')
+            for invalid in [missing, *(dict(row, **{field: value}) for value in malformed)]:
+                with self.subTest(field=field, row=invalid):
+                    self.cloud.usage[0] = invalid
+                    with self.assertRaisesRegex(installation.Refused, 'quota count'):
+                        self.run_command('preflight')
+                    self.assertEqual(self.record()['state'], 'new')
+                    self.assertFalse(self.cloud.mutations)
+
+    def test_preflight_quota_refuses_malformed_response_or_unidentifiable_rows(self):
+        rows = self.cloud.usage
+        for usage in (None, {}, [*rows, None], [*rows, {}], [*rows, {'name': 'cores'}], [*rows, {'name': {}}]):
+            with self.subTest(usage=usage):
+                self.cloud.usage = usage
+                with self.assertRaisesRegex(installation.Refused, 'invalid VM quota'):
+                    self.run_command('preflight')
+                self.assertEqual(self.record()['state'], 'new')
+                self.assertFalse(self.cloud.mutations)
 
     def test_name_collision_blocks_even_with_owner_tags_when_no_durable_intent(self):
         self.run_command('preflight')
@@ -375,6 +465,23 @@ class LifecycleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'not identified by AKS'):
                 self.run_command(action)
         self.assertEqual(self.cloud.mutations, before)
+
+    def test_binding_checks_vmss_identity_before_trusting_nic_security_groups(self):
+        self.run_command('preflight')
+        self.cloud.fail_after = 'create-cluster'
+        with self.assertRaises(TimeoutError):
+            self.run_command('create')
+        before = self.cloud.mutations[:]
+        view = self.cloud.vmss_view()
+        for reply, reason in (({'securityGroups': view['securityGroups']}, 'scale set ID mismatch'),
+                              (dict(view, id=view['id'] + '-other', securityGroups=None), 'scale set ID mismatch'),
+                              (dict(view, securityGroups=None), 'invalid scale set NIC security groups'),
+                              (dict(view, securityGroups=[*view['securityGroups'], view['id']]), 'foreign resource')):
+            with self.subTest(reply=reply), patch.object(self.cloud, 'vmss_view', return_value=reply):
+                with self.assertRaisesRegex(installation.Refused, reason):
+                    self.run_command('create')
+                self.assertNotIn('bound_managed_resources', self.record())
+                self.assertEqual(self.cloud.mutations, before)
 
     def test_machine_evidence_must_cover_distinct_instances_in_one_owned_scale_set(self):
         self.run_command('preflight')

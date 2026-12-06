@@ -174,7 +174,28 @@ class Cycle(m12.CommonWriteContract, p4.Cycle):
     def assert_target(self, kind, name):
         self.assert_namespace()
         uid = self.expected.get(kind + '/' + name) or self.state['roots'].get(kind + '/' + name)
-        need(uid and self.get(kind, name)['metadata']['uid'] == uid, 'native fixture target UID differs')
+        need(uid, 'native fixture target UID differs')
+        target = self.get(kind, name)
+        need(target['kind'] == kind and target['metadata']['uid'] == uid, 'native fixture target UID differs')
+        return target
+
+    @property
+    def token_pod(self):
+        return self.helper if self.state['lane'] == 'witness' else self.gateway_helper
+
+    def check_token_pod(self, pod):
+        meta, spec = pod['metadata'], pod['spec']
+        need(pod['kind'] == 'Pod' and meta['namespace'] == self.namespace and meta['name'] == self.token_pod and
+             meta['uid'] == self.state['roots']['Pod/' + self.token_pod] and not meta.get('deletionTimestamp') and
+             spec.get('serviceAccountName') == self.account, 'token-bound Pod identity differs')
+        storage_inventory([pod])
+        need(all(not container.get('envFrom') and not any('secretKeyRef' in env.get('valueFrom', {})
+                 for env in container.get('env', [])) for container in spec['containers'] + spec.get('initContainers', [])),
+             'token-bound Pod exposes environment credentials')
+
+    def create_gateway_account(self):
+        self.create_owned({'apiVersion': 'v1', 'kind': 'ServiceAccount', 'metadata': {'name': self.account,
+                           'namespace': self.namespace}, 'automountServiceAccountToken': False})
 
     def namespace_capture(self):
         raw = self.command('retirement-namespace', self.kbase + ['get', 'namespace', self.namespace, '-o', 'json']).stdout
@@ -209,6 +230,10 @@ class Cycle(m12.CommonWriteContract, p4.Cycle):
             target = next(arg for arg in argv[len(self.k)+1:] if not arg.startswith('-'))
             kind, name = ('Deployment', target.split('/', 1)[1]) if target.startswith('deployment/') else ('Pod', target)
             self.assert_target(kind, name)
+        longest_receipt = f'{self.step + 1:03d}-{label}.native-start.json'
+        name_max = os.pathconf(self.root, 'PC_NAME_MAX')
+        if name_max != -1 and len(os.fsencode(longest_receipt)) > name_max:
+            label = 'command-' + digest([label, argv])
         return super().command(label, argv, **kwargs)
 
     def refresh_owned(self, exhaustive=False, point=None):
@@ -238,6 +263,9 @@ class Cycle(m12.CommonWriteContract, p4.Cycle):
     def create_owned(self, document):
         meta = document['metadata']
         kind, name = document['kind'], meta['name']
+        token_bound = kind == 'Pod' and name == self.token_pod
+        if token_bound:
+            document['spec']['serviceAccountName'] = self.account
         if kind == 'Namespace':
             need(name == self.namespace and self.namespace_uid is None, 'foreign namespace creation')
             need(not namespace_intents(self), 'namespace creation already attempted; do not replay')
@@ -265,6 +293,8 @@ class Cycle(m12.CommonWriteContract, p4.Cycle):
         self.checkpoint()
         if kind in ('Deployment', 'Pod'):
             check_admitted_images(document, live)
+        if token_bound:
+            self.check_token_pod(live)
 
     def install(self, root):
         self.transition('install', 720)
@@ -293,6 +323,8 @@ class Cycle(m12.CommonWriteContract, p4.Cycle):
             'fixture.py': (FIXTURE / 'fixture.py').read_text(), 'phase.py': (ROOT / 'scripts/p4/phase.py').read_text(),
             **{name: (ROOT / 'scripts/m12' / src).read_text() for name, src in [
                 ('delayed_phase.py', 'phase.py'), ('terminal_redis.py', 'terminal_redis.py')]}}})
+        if self.state['lane'] == 'witness':
+            self.create_gateway_account()
         self.create_owned(pod)
         self.command('deployments-ready', self.k + ['wait', '--for=condition=Available', 'deployment', '--all', '--timeout=480s'], timeout=490)
         self.command('probe-ready', self.k + ['wait', '--for=condition=Ready', 'pod/'+self.helper, '--timeout=60s'], timeout=65)

@@ -15,3 +15,7 @@ The [executed-source index](reproducibility/executed-sources.csv) maps historica
 The [file inventory](reproducibility/export-inventory.csv) records original and destination digests, projection methods and exclusions. The staging digest column identifies the immediate input to each publication transformation. See the [catalog disposition](docs/MIGRATION.md#provider-catalog) and [license scope](docs/LICENSING.md).
 
 The [current reader manifest](docs/final/inputs.sha256) binds the 24 destination inputs. The [historical manifest](reproducibility/historical-inputs.sha256) binds the original 24 files. A ledger row's source commit and digest refer to historical evidence. The [projection record](docs/MIGRATION.md) explains how to locate and authenticate the available bytes. The original scaffold ZIP has a separate historical manifest.
+
+## Subsequent engineering
+
+The annotated `v1.0.0` release points to the independent public root `39be37d539518aefbcd0030358dedb59fe278550` (tree `1db3da232dae8701e931d8c55a5c4925a14f3dfc`). [Both public native reader jobs](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144) passed on that commit. The export inventory remains a record of that export, not a manifest of later commits. Subsequent engineering changes have their own Git identities and do not identify code executed in the historical study.

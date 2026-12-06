@@ -2,6 +2,8 @@
 
 ReliOps studies whether prior incident memory helps a model repair a service and whether observations delivered before the first repair support that repair. A separate grader checks whether the application actually recovered.
 
+**Course reference:** [v1.0.0: offline research artifact](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) fixes the reader and study evidence at `39be37d539518aefbcd0030358dedb59fe278550`. Later installation and acceptance work does not add episodes to the study.
+
 ## Run the example and regenerate the report figures
 
 From the checkout root on **Ubuntu 24.04 on x86_64 or ARM64 with Python 3.12, venv, pip and unprivileged user/network namespaces**, run the following. Only the wheel download needs external access.

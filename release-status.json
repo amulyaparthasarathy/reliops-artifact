@@ -18,17 +18,44 @@
   "subsequent_engineering": {
     "installation": "scripts/portable/installation.py",
     "fresh_run": "scripts/portable/run.py",
-    "population": "one prospective numeric development routing incident, M2-DOC B, evidence on, no memory; not a study cohort",
+    "population": "one numeric development routing incident, M2-DOC B, evidence on, no memory, separate from the study cohorts",
     "validation_workflow": "https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/portable-integration.yml",
     "external_boundaries_in_ci": "simulated Azure, Kubernetes/application and provider transports",
-    "aks_deployment": "dedicated_eastus_two_amd64_workers_and_locked_application_ready_at_1e229cff_and_c8a6ed99",
+    "aks_deployment": "dedicated_eastus_two_amd64_workers_and_locked_application_ready_at_1e229cff_c8a6ed99_and_7580dc87",
     "baseline_at_1e229cff": "healthy_fixture_passed_inventory_receipt_failed_before_activation_no_grades_reset_unverified",
     "baseline_at_c8a6ed99": "healthy_fixture_and_declared_activation_passed_pod_bound_token_staging_failed_before_actor",
-    "scientific_closeout": "both_admitted_baselines_closed_incomplete_reset_protected_state_and_old_access_denial_unverified",
-    "agent_grades": "not_assessed_no_actor_execution",
-    "infrastructure_closeout": "all_three_provisioned_installations_removed_both_groups_absent_no_pending_mutations",
-    "pod_account_correction": "d864d32a2e427008e62be6604c04a4a0e3abba0d_not_executed_on_azure",
-    "paid_model_acceptance": "not_run_zero_readiness_and_episode_requests"
+    "scientific_closeout": "baseline_and_episode_verified_reset_protected_state_and_old_access_denial_at_7580dc87",
+    "agent_grades": "recovered_unsupported_first_repair",
+    "infrastructure_closeout": "corrected_gateway_installation_removed_both_groups_independently_absent_no_pending_mutations",
+    "pod_account_correction": "d864d32a2e427008e62be6604c04a4a0e3abba0d_verified_on_aks_at_7580dc87_in_incident_and_witness",
+    "paid_model_acceptance": "one_readiness_and_five_episode_requests_all_closed",
+    "earlier_window_closeout": {
+      "scientific_closeout": "both_admitted_baselines_closed_incomplete_reset_protected_state_and_old_access_denial_unverified",
+      "agent_grades": "not_assessed_no_actor_execution",
+      "infrastructure_closeout": "all_three_provisioned_installations_removed_both_groups_absent_no_pending_mutations",
+      "paid_model_acceptance": "not_run_zero_readiness_and_episode_requests"
+    },
+    "corrected_gateway_window": {
+      "executed_commit": "7580dc8761e3ef41676266227df665b09c610b60",
+      "executed_tree": "40b34e1e79135f8a12dba86112b43f242de28d12",
+      "baseline": {
+        "recovery": "recovered",
+        "first_repair": "supported",
+        "disposition": "valid"
+      },
+      "readiness": "compatible",
+      "episode": {
+        "recovery": "recovered",
+        "first_repair": "unsupported",
+        "disposition": "valid"
+      },
+      "provider_requests": {
+        "readiness": 1,
+        "episode": 5,
+        "unresolved": 0
+      },
+      "infrastructure_closeout": "removed"
+    }
   },
   "license_scope": "docs/LICENSE-SCOPE.csv",
   "original_component_terms": [
@@ -70,7 +97,7 @@
     "exact_candidate_results": "see publication_validation and docs/VALIDATION.md",
     "private_historical_regrading": "requires_sealed_evidence",
     "fresh_azure_validation": "see subsequent_engineering for the dedicated deployment",
-    "fresh_live_agent_validation": "not_run",
+    "fresh_live_agent_validation": "one_dedicated_engineering_incident_at_7580dc87_see_validation_record",
     "license_selection": "owner_approved_component_terms"
   }
 }

@@ -209,6 +209,10 @@ class Cycle(m12.CommonWriteContract, p4.Cycle):
             target = next(arg for arg in argv[len(self.k)+1:] if not arg.startswith('-'))
             kind, name = ('Deployment', target.split('/', 1)[1]) if target.startswith('deployment/') else ('Pod', target)
             self.assert_target(kind, name)
+        longest_receipt = f'{self.step + 1:03d}-{label}.native-start.json'
+        name_max = os.pathconf(self.root, 'PC_NAME_MAX')
+        if name_max != -1 and len(os.fsencode(longest_receipt)) > name_max:
+            label = 'command-' + digest([label, argv])
         return super().command(label, argv, **kwargs)
 
     def refresh_owned(self, exhaustive=False, point=None):

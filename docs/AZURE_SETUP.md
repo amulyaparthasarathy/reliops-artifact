@@ -1,6 +1,6 @@
 # Install one dedicated AKS environment
 
-The [installation CLI](../scripts/portable/installation.py) provisions **new** resources in an operator-selected Azure public-cloud account. Two commands work offline. The other steps require separate current authorization. This is new engineering, not the source that executed the published episodes; this guide carries **no fresh Azure deployment or cost-validation claim**. The [offline reader](../README.md) does not need any of these resources.
+The [installation CLI](../scripts/portable/installation.py) provisions **new** resources in an operator-selected Azure public-cloud account. Two commands work offline. The other steps require current authorization. A [separate live engineering run](VALIDATION.md#live-engineering-validation) verified one dedicated East US deployment of the locked application. This is not a qualification of other subscriptions, versions or prices. The [offline reader](../README.md) does not need any of these resources.
 
 ## Plan without an Azure account
 

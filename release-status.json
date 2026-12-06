@@ -21,8 +21,14 @@
     "population": "one prospective numeric development routing incident, M2-DOC B, evidence on, no memory; not a study cohort",
     "validation_workflow": "https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/portable-integration.yml",
     "external_boundaries_in_ci": "simulated Azure, Kubernetes/application and provider transports",
-    "aks_deployment": "not_run",
-    "paid_model_acceptance": "not_run"
+    "aks_deployment": "dedicated_eastus_two_amd64_workers_and_locked_application_ready_at_1e229cff_and_c8a6ed99",
+    "baseline_at_1e229cff": "healthy_fixture_passed_inventory_receipt_failed_before_activation_no_grades_reset_unverified",
+    "baseline_at_c8a6ed99": "healthy_fixture_and_declared_activation_passed_pod_bound_token_staging_failed_before_actor",
+    "scientific_closeout": "both_admitted_baselines_closed_incomplete_reset_protected_state_and_old_access_denial_unverified",
+    "agent_grades": "not_assessed_no_actor_execution",
+    "infrastructure_closeout": "all_three_provisioned_installations_removed_both_groups_absent_no_pending_mutations",
+    "pod_account_correction": "d864d32a2e427008e62be6604c04a4a0e3abba0d_not_executed_on_azure",
+    "paid_model_acceptance": "not_run_zero_readiness_and_episode_requests"
   },
   "license_scope": "docs/LICENSE-SCOPE.csv",
   "original_component_terms": [
@@ -61,9 +67,9 @@
   },
   "capabilities": {
     "supported": "installed offline example and historical analysis",
-    "exact_candidate_results": "see publication_validation",
+    "exact_candidate_results": "see publication_validation and docs/VALIDATION.md",
     "private_historical_regrading": "requires_sealed_evidence",
-    "fresh_azure_validation": "not_run",
+    "fresh_azure_validation": "see subsequent_engineering for the dedicated deployment",
     "fresh_live_agent_validation": "not_run",
     "license_selection": "owner_approved_component_terms"
   }

@@ -105,7 +105,7 @@ A completed local repair does not by itself establish admission into a cohort. F
 | Sanitized analysis | Real analysis and plotting code over released exports | Original sealed raw evidence is not authenticated by public summary regeneration |
 | Fresh live experiment | Actual provider, Kubernetes application, lifecycle and selected graders | Requires a new environment and new run identity; outcomes may differ |
 
-The first two routes have [public native reader validation](VALIDATION.md). For the third route, the dedicated installer and fresh controller are new engineering: neither an AKS rollout nor a paid provider episode has been verified. [Reproduction guide](REPRODUCTION_GUIDE.md)
+Native x86_64 and ARM64 readers verified the frozen release. On December 6, 2026, public commit `7580dc8761e3ef41676266227df665b09c610b60` ran the dedicated East US deployment, deterministic baseline, provider readiness and one evaluated incident. Both lanes recovered. Only the baseline had supported first repair. Both verified protected state, reset through a healthy successor and denial of old access before infrastructure removal. The earlier interrupted baselines retain their incomplete dispositions. [Frozen reader and live validation](VALIDATION.md)
 
 ## 7. Public-release adaptation
 
@@ -126,7 +126,7 @@ The [installer](AZURE_SETUP.md) binds a dedicated Azure account scope, resources
 | `configs/` | Public schemas and reviewed examples |
 | `docs/final/` and selected `docs/reviews/` | Frozen public analysis inputs, expected outputs and source explanations |
 
-The historical [actor sandbox](../src/reliops/agent/sandbox.py) delegates to the [role-specific launcher](../src/reliops/gateway/sandbox.py). Production uses a dedicated staged runtime. The installed reader example shares an installed package with its synthetic fixtures and is a test of receipt and grading behavior. Production isolation was not exercised on this candidate.
+The historical [actor sandbox](../src/reliops/agent/sandbox.py) delegates to the [role-specific launcher](../src/reliops/gateway/sandbox.py). Production uses a dedicated staged runtime. The installed reader example shares an installed package with its synthetic fixtures and is a test of receipt and grading behavior. The frozen reader verified those fixture boundaries. The December 6 engineering run at `7580dc8` separately staged five roles and exercised the corrected Pod-bound gateway and successor access checks on AKS. [Role staging](../scripts/portable/run_stage.py) · [Executed scope](VALIDATION.md#corrected-gateway-on-dedicated-aks)
 
 ## 9. Design boundaries
 

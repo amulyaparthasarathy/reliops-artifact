@@ -4,24 +4,15 @@ ReliOps studies whether prior incident memory helps a model repair a service and
 
 **Course reference:** [v1.0.0: offline research artifact](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) fixes the reader and study evidence at `39be37d539518aefbcd0030358dedb59fe278550`. Use that tag to cite the study. The dedicated installer and fresh-run commands are on the later engineering revision, not in `v1.0.0`; they do not add episodes to the study.
 
-## Run the example and regenerate the report figures
+## Start here
 
-From the checkout root on **Ubuntu 24.04 on x86_64 or ARM64 with Python 3.12, venv, pip and unprivileged user/network namespaces**, run the following. Only the wheel download needs external access.
+[Choose a route in Getting started](docs/getting-started.md). Each walkthrough starts at a public clone and ends with a check you can perform yourself.
 
-```bash
-reader=$(mktemp -d)
-python3.12 -m venv "$reader/venv"
-py="$reader/venv/bin/python"
-"$py" -m pip download --only-binary=:all: -d "$reader/wheels" -r requirements-reader.lock
-"$py" -m pip install --no-index --find-links="$reader/wheels" -r requirements-reader.lock
-"$py" -m pip install --no-index --no-deps --no-build-isolation .
-"$py" -m pip check
-bash scripts/verify-reader.sh "$reader/venv" "$reader/output"
-```
-
-Open `$reader/output/example/probe-after-repair/result.json` to see a repair that restores the fixture even though the confirming TCP observation arrived too late to support the request. The installed example runs the real actor child, relay, gateway engine, receipt journal and P4 graders. Scripted responses, in-memory resources, application checks and usage are synthetic.
-
-The same command rebuilds the 89 claims, 24 inspection rows, tables and figures under `$reader/output/analysis` from sanitized historical data. It checks eight data/vector hashes and runs the focused tests. [Reproduction details](REPRODUCIBILITY.md) · [Destination validation](docs/VALIDATION.md)
+| Route | What you need | What you finish with |
+| --- | --- | --- |
+| [Reproduce the study](REPRODUCIBILITY.md) | Frozen `v1.0.0`, Ubuntu 24.04 x86_64 or aarch64, Python 3.12 and namespaces. Download public wheels once. | Three scripted example grades, 89 claims, 24 inspection rows and verified figures. No live account or sealed-trace regrading. |
+| [Install on AKS](docs/AZURE_SETUP.md) and [run one acceptance](docs/LIVE_RUN.md) | Engineering checkout `7580dc8`, Linux aarch64 operator, Python 3.12, role isolation, Azure tools and approved Azure and direct OpenAI access. | One baseline, at most one evaluated incident, independent grades, recorded closeout and confirmed resource removal. Separate from the study. |
+| [Develop and extend](CONTRIBUTING.md) | Branch from current public main. Use Ubuntu 24.04, Python 3.12, public dependencies and namespaces. Full portable integration runs on ARM64. | Focused test results and an isolated integration check using simulated external services. No cloud or paid inference. |
 
 ## What happened in the development study
 
@@ -37,7 +28,7 @@ Each model cohort covered the same two development targets and six memory/eviden
 
 - [Actor and relay](src/reliops/agent/README.md), [gateway](src/reliops/gateway/README.md), [graders](src/reliops/evaluation/README.md) and [memory assignment](src/reliops/memory/README.md).
 - [Evidence and figures](docs/final/README.md), [export inventory](reproducibility/export-inventory.csv) and [historical source identities](PROVENANCE.md).
-- [Install the locked application on dedicated AKS](docs/AZURE_SETUP.md) and [initialize one fresh acceptance run](docs/LIVE_RUN.md). Start offline with `python3.12 scripts/portable/installation.py plan --config configs/examples/azure-installation.example.json`. The [live engineering record](docs/VALIDATION.md#live-engineering-validation) distinguishes the observed application rollout from baseline, provider and reset results. Historical regrading requires sealed private inputs.
+- [December 6 live engineering record](docs/VALIDATION.md#corrected-gateway-on-dedicated-aks) including grades, access retirement, reset and removal.
 - [Contributions](docs/CONTRIBUTIONS.md), [AI assistance](AI_USAGE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Original software and synthetic fixtures use Apache-2.0. Eligible original documentation, figures and dataset curation use CC BY 4.0. Component exceptions and attribution accompany the [license scope](docs/LICENSING.md). [Publication validation](docs/VALIDATION.md)

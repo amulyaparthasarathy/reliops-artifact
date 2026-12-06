@@ -27,7 +27,7 @@ The reader verifies the available files before deriving results. It also checks 
 
 The original cohort's nineteen-member export has public projections of the analysis and forecast JSON. The analysis retains episode, response, action and timing measurements. The forecast omits its price-expiry timestamp. The [historical export hashes](../reproducibility/historical-original-analysis-hashes.json) and [destination export hashes](reviews/m2-analysis-20261124/SHA256.json) enumerate the same names. The completion matrix, visible-final manifests, seven plot inputs and eight historical interface hashes retain their existing identities. [Validation](VALIDATION.md)
 
-Sealed observations, private source memories and causal assignments remain in the canonical archive. Rebuilding these summaries exercises the public evidence and installed reader. Historical regrading requires the sealed inputs. [Fresh installation design](AZURE_SETUP.md) · [Run initialization](LIVE_RUN.md)
+Sealed observations, private source memories and causal assignments remain in the canonical archive. Rebuilding these summaries exercises the public evidence and installed reader. Historical regrading requires the sealed inputs. The [dedicated installation](AZURE_SETUP.md) and [run initializer](LIVE_RUN.md) are subsequent engineering, not part of the original export inventory.
 
 ## Provider catalog
 

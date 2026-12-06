@@ -15,6 +15,15 @@
     "native_reader_validation": "https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144"
   },
   "validation_record": "docs/VALIDATION.md",
+  "subsequent_engineering": {
+    "installation": "scripts/portable/installation.py",
+    "fresh_run": "scripts/portable/run.py",
+    "population": "one prospective numeric development routing incident, M2-DOC B, evidence on, no memory; not a study cohort",
+    "validation_workflow": "https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/portable-integration.yml",
+    "external_boundaries_in_ci": "simulated Azure, Kubernetes/application and provider transports",
+    "aks_deployment": "not_run",
+    "paid_model_acceptance": "not_run"
+  },
   "license_scope": "docs/LICENSE-SCOPE.csv",
   "original_component_terms": [
     "Apache-2.0",

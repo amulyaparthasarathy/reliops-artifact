@@ -1,6 +1,28 @@
-# Offline reader validation
+# Validation and its limits
 
 For the publication commit, open its [native reader workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/offline-reader.yml) and select the run with the matching checkout SHA. Each architecture publishes the measured results and source/run identities in `results.json`, alongside the five figures, attribution and license texts. [Local reproduction](../REPRODUCIBILITY.md)
+
+The [frozen public reader run](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144) tested `39be37d539518aefbcd0030358dedb59fe278550` on both native architectures. The [offline release](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) names that commit, not the subsequent engineering implementation.
+
+## Subsequent installation and run checks
+
+The [portable workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/portable-integration.yml) is a separate check. Inspect its checkout SHA and individual test results before attributing a pass to any revision. It uses private temporary directories and synthetic external responses; it does not exercise Azure IAM, cloud quotas, worker scheduling or a real provider. No new live acceptance episode is part of the published study.
+
+To repeat it on a Linux ARM64 operator host, use Python 3.12, `bwrap`, `unshare`, `ip`, `git`, `jq`, `openssl`, `curl` and the standard Linux build/archive tools. Run from the public repository root. The downloads and application preparation fetch public dependencies only; the test itself has only loopback. Use the repository and a trusted operator-controlled wheelhouse, not a bundle received from an unknown source.
+
+```bash
+umask 077
+work=$(mktemp -d)
+python3.12 -m venv "$work/download"
+py="$work/download/bin/python"
+"$py" -m pip download --only-binary=:all: -d "$work/runtime-wheels" -r requirements-p3.lock
+"$py" -m pip download --only-binary=:all: --require-hashes -d "$work/provider-wheels" -r requirements-p6-provider.lock
+"$py" -m pip install --no-index --find-links="$work/runtime-wheels" -r requirements-p3.lock
+"$py" -IB scripts/portable/application.py "$work/fixture" > "$work/prepared.json"
+bash scripts/portable/verify-export.sh "$(git rev-parse HEAD)" "$work/runtime-wheels" "$work/provider-wheels" "$work/prepared.json" "$work/result"
+```
+
+A separate local check used a real, disposable Kubernetes API server and etcd on ARM64 Ubuntu 24.04.3 (Python 3.12.3, Kubernetes v1.36.2). It admitted the namespace and 81 rendered objects, interrupted creation, resumed without replacing bound UIDs, rejected foreign/replaced/drifted resources, and timed out waiting for the 27 Deployments. There were **no nodes or workload controllers**, so the timeout was the expected result, not evidence of an application rollout. Exact tested SHA-256 identities: installer `04b68bc851db54fea8be71a27f23fbf60780662ba285912c5bcbb37ab6f332ca`, render `ba5ca1f2863ed4e89e8c4e79e5b9007aabfed38dbe094e68c0d28d2510812b66`. [Opt-in API-server check](../tests/portable/test_application_envtest.py)
 
 ## Private staging evidence
 

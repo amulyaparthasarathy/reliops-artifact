@@ -62,6 +62,12 @@ def same(left, right):
     return isinstance(left, str) and isinstance(right, str) and left.casefold() == right.casefold()
 
 
+def quota_count(value):
+    require((type(value) is int and value >= 0) or (isinstance(value, str) and re.fullmatch('[0-9]+', value)),
+            'invalid VM quota count; expected a nonnegative integer')
+    return int(value)
+
+
 def tail(resource):
     return resource.rsplit('/', 1)[1]
 
@@ -313,10 +319,21 @@ class Installation:
         require(caps.get('CpuArchitectureType', '').lower() in ('x64', 'amd64') and
                 caps.get('EphemeralOSDiskSupported', '').lower() == 'true', 'worker architecture/disk unsupported')
         usage = self.az('vm', 'list-usage', '--location', location)
-        available = {row['name']['value'].lower(): row['limit'] - row['currentValue'] for row in usage}
+        require(isinstance(usage, list), 'invalid VM quota response')
+        required = {'cores', matches[0]['family'].lower()}
+        available = {}
+        for row in usage:
+            name = row.get('name') if isinstance(row, dict) else None
+            key = name.get('value') if isinstance(name, dict) else None
+            require(isinstance(key, str) and key, 'invalid VM quota row name')
+            key = key.lower()
+            if key not in required:
+                continue
+            require(key not in available, 'duplicate required VM quota row')
+            available[key] = quota_count(row.get('limit')) - quota_count(row.get('currentValue'))
+        require(available.keys() == required, 'missing required VM quota row')
         cores = int(caps['vCPUs']) * (self.config['node_count'] + 1)
-        require(min(available.get(key, -1) for key in ('cores', matches[0]['family'].lower())) >= cores,
-                'regional/family quota insufficient for two workers and one surge')
+        require(min(available.values()) >= cores, 'regional/family quota insufficient for two workers and one surge')
         self.record.update(state='preflight', versions={'azure_cli': self.az('version', account=True)['azure-cli'],
                            'kubectl': kubectl['gitVersion'], 'kubelogin': kubelogin.splitlines()[0],
                            'requested_kubernetes': self.config['kubernetes_version']}, preflight_at=time.time())

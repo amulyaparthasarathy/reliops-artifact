@@ -1,68 +1,23 @@
 {
-  "document_type": "reliops_installation_design_example",
-  "schema_status": "documentation_only_no_runtime_schema_or_parser",
-  "design_status": "not_executable_not_validated_not_authorization",
-  "example_semantics": {
-    "blank_string": "operator-specific value not supplied",
-    "null_value": "decision or observation not supplied",
-    "empty_array": "design placeholder, not evidence of an empty resource inventory"
+  "installation_id": "acceptance",
+  "private_root": "/absolute/private/reliops/acceptance",
+  "tenant_id": "11111111-1111-4111-8111-111111111111",
+  "subscription_id": "22222222-2222-4222-8222-222222222222",
+  "admin_group_id": "33333333-3333-4333-8333-333333333333",
+  "location": "eastus",
+  "kubernetes_version": "1.36.5",
+  "node_vm_size": "Standard_D4ads_v6",
+  "node_count": 2,
+  "architecture": "amd64",
+  "operator_ipv4_cidr": "192.0.2.1/32",
+  "network": {
+    "vnet_cidr": "10.80.0.0/16",
+    "node_cidr": "10.80.0.0/24",
+    "pod_cidr": "10.81.0.0/16",
+    "service_cidr": "10.82.0.0/24",
+    "dns_service_ip": "10.82.0.10"
   },
-  "source_reference": {
-    "repository": "amulyaparthasarathy/reliops",
-    "inspected_commit": "fd5d5de3b7dcc5c79779821a53e650448c4bfbe0"
-  },
-  "proposed_installation": {
-    "status": "design_pending_implementation_and_validation",
-    "installation_id": "",
-    "operator_account": {
-      "subscription_id": "",
-      "tenant_id": "",
-      "administrator_group_object_id": ""
-    },
-    "ownership_mode": "new_dedicated_resource_group_and_vnet",
-    "location": "",
-    "resource_names": {
-      "resource_group": "",
-      "node_resource_group": "",
-      "cluster": "",
-      "vnet": "",
-      "node_subnet": "",
-      "network_security_group": "",
-      "managed_identity": ""
-    },
-    "selected_profile": {
-      "profile_version": "",
-      "kubernetes_version": "",
-      "node_size": "",
-      "node_count": null,
-      "worker_architecture": "",
-      "quota_and_capacity_verified": false
-    },
-    "network": {
-      "vnet_cidr": "",
-      "node_subnet_cidr": "",
-      "pod_cidr": "",
-      "service_cidr": "",
-      "dns_service_ip": "",
-      "operator_ipv4_cidr": "",
-      "overlap_review_complete": false
-    },
-    "private_local_paths": {
-      "operator_kubeconfig": "",
-      "installation_manifest": "",
-      "evidence_root": ""
-    },
-    "credential_values_included": false,
-    "reviewed_budget_usd": null,
-    "session_limit_seconds": null,
-    "creation_authorized": false,
-    "model_calls_authorized": false,
-    "created_resources": [],
-    "reused_resources": [],
-    "cleanup_policy": {
-      "design": "operate_only_on_verified_installation_owned_resources",
-      "shared_resources_may_be_deleted": false,
-      "evidence_export_required_before_removal": true
-    }
-  }
+  "operation_seconds": 1800,
+  "session_seconds": 7200,
+  "cleanup_seconds": 1200
 }

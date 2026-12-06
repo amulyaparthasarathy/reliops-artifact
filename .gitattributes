@@ -4,3 +4,4 @@
 
 # The scaffolding was authored with LF endings. New files should use LF.
 # Add narrow text rules later only after their effect on frozen hashes is reviewed.
+scripts/portable/source_identity.py export-subst

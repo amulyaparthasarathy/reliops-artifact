@@ -6,6 +6,30 @@ The [frozen public reader run](https://github.com/amulyaparthasarathy/reliops-ar
 
 ## Live engineering validation
 
+### Corrected gateway on dedicated AKS
+
+On December 6, 2026, a new engineering window executed `7580dc8761e3ef41676266227df665b09c610b60`, tree `40b34e1e79135f8a12dba86112b43f242de28d12`. This commit contains the Pod-bound token correction for both the incident gateway and the reset witness. The locked application reached 27 ready Deployments on two Ready Linux AMD64 workers running Kubernetes 1.36.5. The installer verified 82 owned application objects including the namespace. The fresh run froze its inputs and staged the client, gateway, actor, relay and provider roles. [Executed source](https://github.com/amulyaparthasarathy/reliops-artifact/tree/7580dc8761e3ef41676266227df665b09c610b60)
+
+The deterministic client ran through the corrected gateway after activation of the numeric Service target-port fault. Its independent grades and full reset passed before provider admission. The separate readiness request returned the required `inspect_service` choice. The evaluated incident then ran once with direct OpenAI Responses, `gpt-6-luna`, default tier, scenario `p4-dev-routing-001`, profile `m2-doc-six-condition-v1`, and condition B (evidence on, no memory).
+
+| Measure | Deterministic baseline | Evaluated incident |
+| --- | --- | --- |
+| Application recovery | Recovered | Recovered |
+| First repair support | Supported | Unsupported |
+| Gateway repair requests | 1 | 1 |
+| Protected state and shared application configuration | Passed | Passed |
+| Measured reset through the healthy successor | 446.8 seconds | 451.2 seconds |
+| Retired token against predecessor and successor | HTTP 401 at both | HTTP 401 at both |
+| Successor history checks | Positive read and history controls passed. Old capability and all 26 retired observations denied. | Positive read and history controls passed. Old capability and all 4 retired observations denied. |
+
+The evaluated agent listed workloads, inspected the Service, received a reachable TCP probe and changed the target port. The gateway applied the repair. The agent had received neither an endpoint inspection nor a direct inspection of the backend Pod before its request. The numeric support grader requires that evidence. The treatment grader verified the full native history across five model responses and four receipt-confirmed observations. It counted four complete evidence records, one missing record and zero citation issues. This single engineering incident is separate from the historical 24-episode study. [Numeric support rule](../src/reliops/evaluation/p4_support.py) · [Recovery grader](../src/reliops/evaluation/delayed_write_recovery.py)
+
+The baseline used zero provider requests. Readiness used 1,426 input and 61 output tokens in one request. The evaluated agent used 64,215 input and 867 output tokens across five requests. All six dispatches closed, with zero unresolved reservations. The reviewed default-tier text rates applied to the reported uncached input, cache reads, cache writes and output yield an estimated **$0.00291** in total. The six full-context reservations totaled $6.349152 against the $35 allowance. The ledger contains no confirmed invoice debit.
+
+Explicit run closeout completed. The installer verified ownership and removed the dedicated installation. Subsequent status showed no resources or pending mutations. Independent Azure reads confirmed that both dedicated resource groups were absent. The interval from first creation admission to independent confirmation was 48.1 minutes. Counting both workers throughout at the reviewed $0.228 per node-hour gives **about $0.37 for compute**. The Azure operational threshold was $5. Actual billed time, networking, public IP, load balancer and invoice totals remain unknown.
+
+### Earlier engineering window
+
 On December 6, 2026, a separate engineering acceptance used clean public checkouts and a dedicated East US installation. Its prospective selection was the numeric service-port development incident `p4-dev-routing-001`, M2-DOC condition B (evidence on, no memory). None of these attempts changes the frozen course release, the two twelve-episode cohorts, the six deterministic cycles, or earlier failed-campaign dispositions.
 
 | Executed checkout | Live observation |
@@ -25,7 +49,7 @@ For the third checkout, all 49 portable tests passed on a local ARM64 host from 
 
 A separate loopback-only ARM64 Kubernetes v1.36.2 API server and etcd (no nodes) reproduced the relevant API behavior: requesting a Pod-bound token for a different service account was rejected; with a matching account it was issued without mounting a credential in the Pod. This local check is not live AKS gateway, reset or agent validation. There was insufficient time for another full installation under the original operation and cleanup limits.
 
-**Correction not executed on Azure.** `d864d32a2e427008e62be6604c04a4a0e3abba0d` assigns the scoped service account to the intended token-bound Pod in both the incident and reset-witness paths. It verifies the admitted identity, UID and absence of token projection before requesting a token. It does not expand the RBAC grants or give the actor a Kubernetes credential. The disconnected transport now rejects the account mismatch rather than accepting a token the API server would refuse. These changes do not retroactively validate either baseline.
+**Correction prepared at the end of the earlier window.** `d864d32a2e427008e62be6604c04a4a0e3abba0d` assigns the scoped service account to the intended token-bound Pod in both the incident and reset-witness paths. It verifies the admitted identity, UID and absence of token projection before requesting a token. It does not expand the RBAC grants or give the actor a Kubernetes credential. The disconnected transport now rejects the account mismatch rather than accepting a token the API server would refuse. These changes do not retroactively validate either baseline.
 
 **Infrastructure and usage.** All three provisioned installations were removed. Each ended with both dedicated groups absent and no pending controller mutation. After the third checkout's final group deletion, an observation returned nonzero; a subsequent status showed no remaining resources or pending mutation, and the same controller completed reconciliation. No deletion was repeated by name. The existing administrator group and provider registrations were not installation resources. Across all attempts, evaluated-provider usage was **zero requests and $0**. The three create-to-confirmed-removal intervals totaled about 67.6 minutes. At the reviewed East US regular Linux retail rate of $0.228 per node-hour, counting both workers for every minute of those intervals gives **about $0.51 for compute**. This is not an invoice or a cap: actual billed time, networking, public IP, load balancer and other charges are unknown.
 

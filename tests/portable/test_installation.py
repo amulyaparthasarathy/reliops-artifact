@@ -3,6 +3,7 @@
 import base64
 import copy
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -64,6 +65,9 @@ class InstallationTransport:
             response['nextLink'] = continuation
         return response
 
+    def vmss_view(self):
+        return {'id': self.managed[0]['id'], 'securityGroups': [self.managed[3]['id']]}
+
     def __call__(self, argv, deadline):
         if deadline <= time.monotonic():
             raise TimeoutError('expired synthetic transport')
@@ -113,8 +117,12 @@ class InstallationTransport:
         if has('rest'):
             return self.machine_page(flag('--url'))
         if has('vmss', 'show'):
-            assert flag('--ids') == self.managed[0]['id'].lower()
-            return [self.managed[3]['id']]
+            assert '--ids' not in argv
+            assert flag('--resource-group') == installation.tail(self.resources['nodes']['id'])
+            assert flag('--name') == installation.tail(self.managed[0]['id'])
+            assert flag('--query') == ('{id:id,securityGroups:virtualMachineProfile.networkProfile.'
+                                       'networkInterfaceConfigurations[].networkSecurityGroup.id}')
+            return self.vmss_view()
         if has('network', 'public-ip', 'show'):
             assert flag('--ids') == self.managed[1]['id'].lower()
             return self.managed[2]['id'] + '/frontendIPConfigurations/test'
@@ -210,6 +218,39 @@ class InstallationTransport:
         assert obj in ('deployment', 'daemonset')
         return {'items': [{'metadata': {'generation':1}, 'spec': {'replicas':2}, 'status': {'observedGeneration':1,
                            'desiredNumberScheduled':2, 'availableReplicas':2, 'numberReady':2}}]}
+
+
+class CredentialEnvironmentTests(unittest.TestCase):
+    def test_only_get_credentials_and_its_child_receive_the_private_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            root = home / 'installation'
+            root.mkdir(mode=0o700)
+            probe = home / 'az'
+            probe.write_text(f'#!{sys.executable}\nimport json, os, subprocess, sys\n'
+                             'value = os.environ.get("KUBECONFIG")\n'
+                             'if sys.argv[1:3] == ["aks", "get-credentials"]:\n'
+                             '    args = ["kubelogin", "convert-kubeconfig", "-l", "azurecli"]\n'
+                             '    child = subprocess.check_output(args, cwd=os.path.dirname(value))\n'
+                             '    value = [value, json.loads(child)]\n'
+                             'print(json.dumps(value))\n')
+            probe.chmod(0o700)
+            for name in ('kubelogin', 'kubectl'):
+                (home / name).symlink_to(probe)
+            inherited = str(home / 'unrelated')
+            with tempfile.TemporaryDirectory(dir=root) as directory, patch.dict(os.environ, {
+                    'HOME': str(home), 'PATH': str(home), 'KUBECONFIG': inherited}, clear=True):
+                destination = str(Path(directory) / 'user-config')
+                def run(*argv):
+                    return installation.run_cli(list(argv), time.monotonic() + 10, private_root=root)
+                self.assertEqual(run('az', 'aks', 'get-credentials', '--file', destination),
+                                 [destination, destination])
+                self.assertIsNone(run('az', 'aks', 'show'))
+                self.assertIsNone(run('kubectl', '--kubeconfig', destination, 'config', 'view'))
+                for invalid in (home / 'outside' / 'user-config', '-', root / 'one:two' / 'user-config'):
+                    with self.subTest(invalid=invalid), self.assertRaises(installation.Refused):
+                        run('az', 'aks', 'get-credentials', '--file', str(invalid))
+                self.assertEqual(os.environ['KUBECONFIG'], inherited)
 
 
 class LifecycleTests(unittest.TestCase):
@@ -424,6 +465,23 @@ class LifecycleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'not identified by AKS'):
                 self.run_command(action)
         self.assertEqual(self.cloud.mutations, before)
+
+    def test_binding_checks_vmss_identity_before_trusting_nic_security_groups(self):
+        self.run_command('preflight')
+        self.cloud.fail_after = 'create-cluster'
+        with self.assertRaises(TimeoutError):
+            self.run_command('create')
+        before = self.cloud.mutations[:]
+        view = self.cloud.vmss_view()
+        for reply, reason in (({'securityGroups': view['securityGroups']}, 'scale set ID mismatch'),
+                              (dict(view, id=view['id'] + '-other', securityGroups=None), 'scale set ID mismatch'),
+                              (dict(view, securityGroups=None), 'invalid scale set NIC security groups'),
+                              (dict(view, securityGroups=[*view['securityGroups'], view['id']]), 'foreign resource')):
+            with self.subTest(reply=reply), patch.object(self.cloud, 'vmss_view', return_value=reply):
+                with self.assertRaisesRegex(installation.Refused, reason):
+                    self.run_command('create')
+                self.assertNotIn('bound_managed_resources', self.record())
+                self.assertEqual(self.cloud.mutations, before)
 
     def test_machine_evidence_must_cover_distinct_instances_in_one_owned_scale_set(self):
         self.run_command('preflight')

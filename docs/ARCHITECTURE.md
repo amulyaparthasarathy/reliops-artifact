@@ -105,18 +105,11 @@ A completed local repair does not by itself establish admission into a cohort. F
 | Sanitized analysis | Real analysis and plotting code over released exports | Original sealed raw evidence is not authenticated by public summary regeneration |
 | Fresh live experiment | Actual provider, Kubernetes application, lifecycle and selected graders | Requires a new environment and new run identity; outcomes may differ |
 
-The first two routes are verified locally. The fresh live route needs additional portable setup and initialization work. [Reproduction guide](REPRODUCTION_GUIDE.md)
+The first two routes have [public native reader validation](VALIDATION.md). For the third route, the dedicated installer and fresh controller are new engineering: neither an AKS rollout nor a paid provider episode has been verified. [Reproduction guide](REPRODUCTION_GUIDE.md)
 
 ## 7. Public-release adaptation
 
-Fresh live use requires the following additions:
-
-- Dedicated-resource Azure installation profile.
-- Installation manifest for resource ownership and later cleanup.
-- New operator/run initialization independent of original private predecessor records.
-- Portable local paths and credentials.
-
-Keep these changes distinct from the research methods. A new operational entry point must preserve the selected tool, scoring, isolation and reset semantics.
+The [installer](AZURE_SETUP.md) binds a dedicated Azure account scope, resources and ownership to a private installation record. The [run controller](LIVE_RUN.md) enrolls one new acceptance run, freezes condition B without memory, and stages separate actor, relay, gateway, provider and deterministic client runtimes. The trusted operator collects grading and reset evidence outside those runtimes. Nothing in the fresh allowance derives from historical receipts, and nothing from this run changes the study denominators.
 
 ## 8. Implementation paths
 

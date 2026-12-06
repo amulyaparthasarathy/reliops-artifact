@@ -4,4 +4,4 @@ The owner approved the component licenses, retention of generic historical infra
 
 For an exact candidate, compare the published Git tree and the checkout recorded by both native reader jobs. Inspect each downloadable ZIP for the five matching figures, results, attribution, CC BY text and full DejaVu notice. The final visibility decision belongs to the owner. [Reader workflow](../.github/workflows/offline-reader.yml)
 
-The supported scope is the installed example and offline analysis. Fresh Azure portability and fresh live-agent execution require separate validation.
+The named [v1.0.0 release](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) is complete for the installed example and offline analysis. For subsequent changes, verify the entire outgoing commit/object range, source and license boundaries, and the exact-head reader and portable checks before merging. Never package a local installation, staged roles, kubeconfig, authority file or private trace in a public release. Fresh Azure and provider acceptance require separate operational authority and evidence.

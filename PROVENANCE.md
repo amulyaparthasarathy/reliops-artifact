@@ -15,3 +15,9 @@ The [executed-source index](reproducibility/executed-sources.csv) maps historica
 The [file inventory](reproducibility/export-inventory.csv) records original and destination digests, projection methods and exclusions. The staging digest column identifies the immediate input to each publication transformation. See the [catalog disposition](docs/MIGRATION.md#provider-catalog) and [license scope](docs/LICENSING.md).
 
 The [current reader manifest](docs/final/inputs.sha256) binds the 24 destination inputs. The [historical manifest](reproducibility/historical-inputs.sha256) binds the original 24 files. A ledger row's source commit and digest refer to historical evidence. The [projection record](docs/MIGRATION.md) explains how to locate and authenticate the available bytes. The original scaffold ZIP has a separate historical manifest.
+
+## Subsequent engineering
+
+The annotated `v1.0.0` release points to the independent public root `39be37d539518aefbcd0030358dedb59fe278550` (tree `1db3da232dae8701e931d8c55a5c4925a14f3dfc`). [Both public native reader jobs](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144) passed on that commit. The export inventory remains a record of that export, not a manifest of later commits. Subsequent engineering changes have their own Git identities and do not identify code executed in the historical study.
+
+For a new installation, obtain the selected commit from the publication repository and record `git rev-parse HEAD HEAD^{tree}` before creating a private export. The controller reads the clean checkout identity or recomputes the source tree in a `git archive` export, including executable modes and reversal of Git's two identity substitutions. This detects changed source bytes; an archive's own metadata is not a signature authenticating its origin. Do not accept an arbitrary third-party archive as a trusted commit. The staged role digests and application receipt belong to the new run only.

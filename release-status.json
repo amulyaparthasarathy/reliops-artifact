@@ -7,8 +7,23 @@
     "repository": "amulyaparthasarathy/reliops",
     "commit": "fd5d5de3b7dcc5c79779821a53e650448c4bfbe0"
   },
-  "public_release_tag": null,
+  "public_release_tag": "v1.0.0",
+  "frozen_offline": {
+    "commit": "39be37d539518aefbcd0030358dedb59fe278550",
+    "tree": "1db3da232dae8701e931d8c55a5c4925a14f3dfc",
+    "release": "https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0",
+    "native_reader_validation": "https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144"
+  },
   "validation_record": "docs/VALIDATION.md",
+  "subsequent_engineering": {
+    "installation": "scripts/portable/installation.py",
+    "fresh_run": "scripts/portable/run.py",
+    "population": "one prospective numeric development routing incident, M2-DOC B, evidence on, no memory; not a study cohort",
+    "validation_workflow": "https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/portable-integration.yml",
+    "external_boundaries_in_ci": "simulated Azure, Kubernetes/application and provider transports",
+    "aks_deployment": "not_run",
+    "paid_model_acceptance": "not_run"
+  },
   "license_scope": "docs/LICENSE-SCOPE.csv",
   "original_component_terms": [
     "Apache-2.0",

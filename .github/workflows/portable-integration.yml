@@ -1,0 +1,45 @@
+name: Portable integration (no cloud)
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    env:
+      CHECK_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.CHECK_SHA }}
+          persist-credentials: false
+      - name: Prepare private namespaces
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$CHECK_SHA"
+          test "$(uname -m)" = aarch64
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap iproute2 jq openssl python3.12-venv
+          if ! unshare -Urn true; then
+            cat > "$RUNNER_TEMP/portable-unshare" <<'PROFILE'
+          abi <abi/4.0>,
+          profile portable-unshare /usr/bin/unshare flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+            sudo apparmor_parser -r "$RUNNER_TEMP/portable-unshare"
+          fi
+      - name: Acquire public dependencies
+        run: |
+          /usr/bin/python3.12 -m venv "$RUNNER_TEMP/download"
+          py="$RUNNER_TEMP/download/bin/python"
+          "$py" -m pip download --only-binary=:all: -d "$RUNNER_TEMP/gateway-wheels" -r requirements-p3.lock
+          "$py" -m pip download --only-binary=:all: --require-hashes -d "$RUNNER_TEMP/provider-wheels" -r requirements-p6-provider.lock
+          "$py" -m pip install --no-index --find-links="$RUNNER_TEMP/gateway-wheels" -r requirements-p3.lock
+          "$py" -IB scripts/portable/application.py "$RUNNER_TEMP/public-fixture" > "$RUNNER_TEMP/prepared.json"
+      - name: Run isolated transport-boundary tests at exact head
+        run: bash scripts/portable/verify-export.sh "$CHECK_SHA" "$RUNNER_TEMP/gateway-wheels" "$RUNNER_TEMP/provider-wheels" "$RUNNER_TEMP/prepared.json" "$RUNNER_TEMP/portable"

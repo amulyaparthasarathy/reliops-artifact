@@ -1,0 +1,104 @@
+# Digest pins preserve upstream image content. Standalone upstream dependencies remain enabled.
+global:
+  replicas: 1
+  serviceType: ClusterIP
+  imagePullPolicy: Always
+  resources: '{"requests": {"cpu": "50m", "memory": "64Mi", "ephemeral-storage": "100Mi"},
+    "limits": {"cpu": "500m", "memory": "512Mi", "ephemeral-storage": "2Gi"}}'
+jaeger:
+  container:
+    imageVersion: 1.57@sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9
+media-memcached:
+  container:
+    imageVersion: 1.6.7@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd
+post-storage-memcached:
+  container:
+    imageVersion: 1.6.7@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd
+url-shorten-memcached:
+  container:
+    imageVersion: 1.6.7@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd
+user-memcached:
+  container:
+    imageVersion: 1.6.7@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd
+media-mongodb:
+  container:
+    imageVersion: 4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+    resources: '{"requests": {"cpu": "100m", "memory": "128Mi", "ephemeral-storage":
+      "100Mi"}, "limits": {"cpu": "500m", "memory": "1Gi", "ephemeral-storage": "2Gi"}}'
+post-storage-mongodb:
+  container:
+    imageVersion: 4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+    resources: '{"requests": {"cpu": "100m", "memory": "128Mi", "ephemeral-storage":
+      "100Mi"}, "limits": {"cpu": "500m", "memory": "1Gi", "ephemeral-storage": "2Gi"}}'
+social-graph-mongodb:
+  container:
+    imageVersion: 4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+    resources: '{"requests": {"cpu": "100m", "memory": "128Mi", "ephemeral-storage":
+      "100Mi"}, "limits": {"cpu": "500m", "memory": "1Gi", "ephemeral-storage": "2Gi"}}'
+url-shorten-mongodb:
+  container:
+    imageVersion: 4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+    resources: '{"requests": {"cpu": "100m", "memory": "128Mi", "ephemeral-storage":
+      "100Mi"}, "limits": {"cpu": "500m", "memory": "1Gi", "ephemeral-storage": "2Gi"}}'
+user-mongodb:
+  container:
+    imageVersion: 4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+    resources: '{"requests": {"cpu": "100m", "memory": "128Mi", "ephemeral-storage":
+      "100Mi"}, "limits": {"cpu": "500m", "memory": "1Gi", "ephemeral-storage": "2Gi"}}'
+user-timeline-mongodb:
+  container:
+    imageVersion: 4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+    resources: '{"requests": {"cpu": "100m", "memory": "128Mi", "ephemeral-storage":
+      "100Mi"}, "limits": {"cpu": "500m", "memory": "1Gi", "ephemeral-storage": "2Gi"}}'
+home-timeline-redis:
+  container:
+    imageVersion: 6.2.4@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a
+social-graph-redis:
+  container:
+    imageVersion: 6.2.4@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a
+user-timeline-redis:
+  container:
+    imageVersion: 6.2.4@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a
+nginx-thrift:
+  container:
+    imageVersion: xenial@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef
+  initContainer:
+    imageVersion: v1@sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259
+media-frontend:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00
+  initContainer:
+    imageVersion: v1@sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259
+compose-post-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+home-timeline-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+media-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+post-storage-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+social-graph-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+text-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+unique-id-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+url-shorten-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+user-mention-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+user-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69
+user-timeline-service:
+  container:
+    imageVersion: sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69

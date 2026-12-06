@@ -1,0 +1,9 @@
+{
+  "version": "p4-campaign-v2",
+  "correction_policy": "reset_witness_then_new_candidate",
+  "correction_seconds": 600,
+  "campaign_seconds": 7200,
+  "admissions_seconds": 5400,
+  "startup_access_seconds": 1800,
+  "unknown_or_failed_reset": "terminal"
+}

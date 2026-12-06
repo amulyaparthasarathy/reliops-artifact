@@ -1,0 +1,8 @@
+population,stage,count,overlaps
+current successor preparations,unqualified,5,not an episode count
+current successor candidates,qualified and activated,2,includes failed and admitted candidates
+current successor campaigns,prestartup failure,1,included in four campaign opportunities
+admitted candidate,completed campaigns,3,contains twelve episodes
+admitted candidate,valid episodes,12,contains one recovery and eleven nonrecoveries
+earlier failed campaign,retained outcomes,5,separate candidate; excluded from new matrix
+earlier failed campaign,unattempted cells,7,separate candidate; never imputed

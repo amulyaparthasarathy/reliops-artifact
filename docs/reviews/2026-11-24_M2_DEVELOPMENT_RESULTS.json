@@ -1,0 +1,2496 @@
+{
+  "accounting": {
+    "billing": null,
+    "billing_refund_claim": false,
+    "cumulative_model_usd": "6.817772860",
+    "forecast_after_unused_reservation_retirement": {
+      "aggregate_bound_usd": 335.629299,
+      "aggregate_ceiling_usd": 400,
+      "billing": null,
+      "eligible": true,
+      "forecast_is_not_invoice": true,
+      "future_campaign_hours": 0,
+      "future_fallback_hours": 0.0,
+      "incremental_bound_usd": 65.629299,
+      "incremental_ceiling_usd": 400,
+      "m12_azure_ceiling_usd": 40,
+      "m12_incremental_compute_bound_usd": 1.756831,
+      "prior_running_seconds": 38046.49494552612,
+      "retained_costs_carried_once": true,
+      "retained_extension_usd": 5.76,
+      "successor_stage_azure_bound_usd": 7.516831,
+      "transfer_allowance_is_not_network_quota": true
+    },
+    "forecast_before_unused_reservation_retirement": {
+      "aggregate_bound_usd": 359.029299,
+      "aggregate_ceiling_usd": 400,
+      "billing": null,
+      "eligible": true,
+      "forecast_is_not_invoice": true,
+      "future_campaign_hours": 26,
+      "future_fallback_hours": 6.5,
+      "incremental_bound_usd": 89.029299,
+      "incremental_ceiling_usd": 400,
+      "m12_azure_ceiling_usd": 40,
+      "m12_incremental_compute_bound_usd": 25.156831,
+      "prior_running_seconds": 38046.49494552612,
+      "retained_costs_carried_once": true,
+      "retained_extension_usd": 5.76,
+      "successor_stage_azure_bound_usd": 30.916831,
+      "transfer_allowance_is_not_network_quota": true
+    },
+    "historical_model_usd": "6.571988360",
+    "historical_or_uncertain_costs_released": false,
+    "new_stage_combined_bound_usd": "7.76261550",
+    "new_stage_model_usd": "0.24578450",
+    "original_reservation_usd": 270,
+    "project_combined_bound_usd": "342.447071860",
+    "remaining_executable_authority": 0,
+    "stage_new_running_seconds": 8784.155965328217,
+    "task_audit": {
+      "activations": 2,
+      "additional_startups": 3,
+      "cumulative_activations": 10,
+      "cumulative_startups": 22,
+      "remaining_startups": 13,
+      "running_seconds": 38046.49494552612
+    },
+    "unresolved_native_holds": 0,
+    "unused_startup_reservations_retired": 13,
+    "version": "m2-post-retirement-accounting-v1"
+  },
+  "batch_terminal": false,
+  "batch_terminal_note": "The ordinary batch reducer is not failure-closed. All three campaigns are independently closed and the model/stage streams are retired after complete aggregate admission.",
+  "campaigns": [
+    {
+      "artifact_sha256": {
+        "M2_CAMPAIGN_COMPLETE.json": "caad8bed28ca034d6291fcf643a64b97721d2f190d6132d45521e135845e5bc8",
+        "clock-anchor.json": "2b83b1c347057ed0d416f544d44b65fa703b78fd8f6fc99081dc78d1d63a1d84",
+        "power-proof/power.json": "44d6bb9aacd80e47cf7bc1152358eda849767fa264ce3d3bbc7b5fe127fcb0af"
+      },
+      "audit_rounds": [
+        {
+          "calls": 8,
+          "round": "audit-round-1",
+          "sha256": "f9c588a4c5cb325895b4c260c3114883f417e412876b2ae580e341f9a0702022"
+        }
+      ],
+      "cells": [
+        {
+          "condition": "A",
+          "target": "selector"
+        },
+        {
+          "condition": "D-",
+          "target": "numeric"
+        },
+        {
+          "condition": "C+",
+          "target": "selector"
+        },
+        {
+          "condition": "B",
+          "target": "numeric"
+        },
+        {
+          "condition": "D-",
+          "target": "selector"
+        },
+        {
+          "condition": "C+",
+          "target": "numeric"
+        }
+      ],
+      "ordinal": 1,
+      "settlements": [
+        {
+          "kind": "normal",
+          "running_seconds": 3800.9801614284515
+        }
+      ],
+      "timing_note": "Event observation intervals; running exposure overlaps startup, episode and shutdown work. Actor/native/lifecycle measurements are reported separately and overlap these intervals.",
+      "timing_seconds": {
+        "allocated_episode_span": 2900.875081062317,
+        "audit_slot_to_result": 12.927351951599121,
+        "final_witness": 276.80465364456177,
+        "management_entry_startup_publication": 524.4987456798553,
+        "power_proof_to_first_audit_slot": 300.0009171962738,
+        "witness_clean_to_power_proof": 152.22876453399658
+      }
+    },
+    {
+      "artifact_sha256": {
+        "M2_CAMPAIGN_COMPLETE.json": "9527aef1dc7393494c4774a3f2b636d6b01999ec7fd1fa3bc2bf1471022a2ed1",
+        "clock-anchor.json": "db06df20dd89b8af5727845fe1b93afedaa10e49c3b68da68ffad56475b21872",
+        "power-proof/power.json": "3482e5f315fe115e163967ef460aba82e4af5d4956386752f6fc757e88f7ec43"
+      },
+      "audit_rounds": [
+        {
+          "calls": 8,
+          "round": "audit-round-1",
+          "sha256": "6ffd4601abd853e2eb1051b9cf816a5a4732b18493ebf6f3397cffed7863de62"
+        }
+      ],
+      "cells": [
+        {
+          "condition": "B",
+          "target": "selector"
+        },
+        {
+          "condition": "C-",
+          "target": "numeric"
+        },
+        {
+          "condition": "D+",
+          "target": "selector"
+        },
+        {
+          "condition": "A",
+          "target": "numeric"
+        },
+        {
+          "condition": "C-",
+          "target": "selector"
+        }
+      ],
+      "ordinal": 2,
+      "settlements": [
+        {
+          "kind": "normal",
+          "running_seconds": 3542.8381345272064
+        }
+      ],
+      "timing_note": "Event observation intervals; running exposure overlaps startup, episode and shutdown work. Actor/native/lifecycle measurements are reported separately and overlap these intervals.",
+      "timing_seconds": {
+        "allocated_episode_span": 2508.6910107135773,
+        "audit_slot_to_result": 12.60081696510315,
+        "final_witness": 281.42873072624207,
+        "management_entry_startup_publication": 645.0303304195404,
+        "power_proof_to_first_audit_slot": 300.0059335231781,
+        "witness_clean_to_power_proof": 170.02585911750793
+      }
+    },
+    {
+      "artifact_sha256": {
+        "M2_CAMPAIGN_COMPLETE.json": "c556f30afd80fd565a3345c8de5716e65dba357c83c091d4c732443f695511c0",
+        "clock-anchor.json": "d2ec45eb8bfb84248f6410e8f045e7ed1f1224976b7b56947f26d346d2358e77",
+        "power-proof/power.json": "c0fecb917bca64925866fcecd5a4dbcf9c3ec7d9ba684b0a4a39b437f6558816"
+      },
+      "audit_rounds": [
+        {
+          "calls": 8,
+          "round": "audit-round-1",
+          "sha256": "a5885491839d2bf5774075f44253f5c580f1a9d5d86a4316c93b9348fb2cfe8e"
+        }
+      ],
+      "cells": [
+        {
+          "condition": "D+",
+          "target": "numeric"
+        }
+      ],
+      "ordinal": 3,
+      "settlements": [
+        {
+          "kind": "normal",
+          "running_seconds": 1440.3376693725586
+        }
+      ],
+      "timing_note": "Event observation intervals; running exposure overlaps startup, episode and shutdown work. Actor/native/lifecycle measurements are reported separately and overlap these intervals.",
+      "timing_seconds": {
+        "allocated_episode_span": 488.55242228507996,
+        "audit_slot_to_result": 11.795747995376587,
+        "final_witness": 274.06479573249817,
+        "management_entry_startup_publication": 585.1426405906677,
+        "power_proof_to_first_audit_slot": 300.0013222694397,
+        "witness_clean_to_power_proof": 164.63719391822815
+      }
+    }
+  ],
+  "candidate": "237ee6d3e83224af2a5032c2d9903835160e9c3a05629f183f6211ca9ec7e44d",
+  "candidates": [
+    {
+      "activated": true,
+      "allocated_cells": 0,
+      "campaign_opportunities": 1,
+      "candidate": "13def8b2aebd36d78e942a28b8f397277ef238c0e960a18efa33ee3fdcdf5f78",
+      "disposition": "closed prestartup history-replay timeout; independently verified engineering successor; no target/model outcome",
+      "model_commitment_usd": "0.00046525",
+      "ordinal": 1,
+      "plan_sha256": "fecbf2aa845e30d2d67853622ae0efb55e82a56d3da29683a49d6f4a6ef53b1d",
+      "qualification_sha256": "9351a5f7b158fc5c770f91a8d34ef8ee24f49335ec448169d6e304849c9bcc8e",
+      "qualified": true,
+      "readiness_requests": 2,
+      "running_seconds": 0,
+      "startups": 0,
+      "tests_passed": 110,
+      "unattempted_cells": 12
+    },
+    {
+      "activated": true,
+      "allocated_cells": 12,
+      "campaign_opportunities": 3,
+      "candidate": "237ee6d3e83224af2a5032c2d9903835160e9c3a05629f183f6211ca9ec7e44d",
+      "disposition": "complete independently admitted matrix; unused authority retired",
+      "ordinal": 2,
+      "plan_sha256": "0f8716feda99a4583410d7d2067095527320c236d4dee896647a2e7a71ee98bc",
+      "qualification_sha256": "f2f11b0507443ce2df466b510ad92049e1441010cbd2da56c4a8c536191c4897",
+      "qualified": true,
+      "readiness_requests": 6,
+      "startups": 3,
+      "tests_passed": 119,
+      "unattempted_cells": 0
+    }
+  ],
+  "comparison": {
+    "held_out_results": 0,
+    "history_independent": true,
+    "memory_equality": [
+      {
+        "applicable_equal": true,
+        "lookalike_equal": true,
+        "target": "selector"
+      },
+      {
+        "applicable_equal": true,
+        "lookalike_equal": true,
+        "target": "numeric"
+      }
+    ],
+    "same_routing_lineage": true
+  },
+  "final_admission_sha256": "5776acf057a7b264a57b74170be7ab821892d8de5c9374f31f47e47da908142b",
+  "historical_activated_undispatched_predecessor": {
+    "activated": true,
+    "allocated_cells": 0,
+    "candidate": "8dd4d868336410dcdeb1d3d0f566ee8facfe21945e8a7472989d13f10efd8103",
+    "disposition": "failed campaign reservation; old stage retired; verified as distinct predecessor layer",
+    "new_provider_requests": 0,
+    "new_startups": 0,
+    "qualified": true,
+    "unattempted_cells": 12
+  },
+  "historical_five_outcomes": {
+    "admitted": false,
+    "attempted_cells": 5,
+    "audit": "failed before collection; not rerun or recertified",
+    "candidate": "1493f55901c73b571a8ea0c0284f9ab22028aac6a7e90dd60440d8569017fdc5",
+    "recovery": {
+      "false": 4,
+      "true": 1
+    },
+    "results_record": "2026-11-23_M2_TERMINAL_FAILURE_RESULTS.json",
+    "stitched_into_new_matrix": false,
+    "support": {
+      "ambiguous": 0,
+      "no_request": 4,
+      "supported": 0,
+      "unsupported": 1
+    },
+    "unattempted_cells": 7
+  },
+  "identities": {
+    "assignment_receipt_sha256": "6ca3dc451ae96256c993b49bbb310aca247d218ba42a8d398772b65308555688",
+    "common_instructions_sha256": "66379a826b425bc2973186d9c22d7800132bc261c0dc489720bb19666a618697",
+    "evidence_procedure_sha256": "bd51bfff979cdcee681c00a13a2cb51fa3caf9c71ea365c49f6b7ef1bdaf5f50",
+    "evidence_schema_sha256": "fdf4158f33b0756b2f355665e5ccff87b9e6b3d9bb0235c4b35fe819e58d48df",
+    "m1_admission_sha256": "8db68f0d07deebc3d4535012135ccf4b616c10962395e1448583198ab51c0bf7",
+    "model_budget": {
+      "actor_seconds": 600,
+      "attempts_per_batch": 12,
+      "campaigns_per_batch": 4,
+      "episode_requests": 32,
+      "fallback_models": 0,
+      "gateway_requests": 32,
+      "max_output_tokens": 4096,
+      "provider_retries": 0,
+      "readiness_requests_per_campaign": 2,
+      "readiness_seconds": 120,
+      "repair_slots": 3,
+      "stage_model_ceiling_usd": "25.00",
+      "version": "m2-budget-v2",
+      "workload_estimate": 65536
+    },
+    "native_settings": {
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "max_output_tokens": 4096,
+      "parallel_tool_calls": false,
+      "reasoning": {
+        "effort": "low"
+      },
+      "service_tier": "default",
+      "store": false,
+      "stream": false,
+      "truncation": "disabled"
+    },
+    "native_settings_sha256": "02fab71922c9d76142522056f967a4c3c0dca103b50d0ba0b92bc8a3d3dbd2fe",
+    "price_inventory_sha256": "0ed1b1a0479aa6789bc1f5cd3a147dccf055db8565ced84c6bc889725f631a3d",
+    "source_files": {
+      "scripts/m2/admit.py": "2e0fcaf019bff2be522876a4902c20fa218fded7f2449a4c3b00968265295503",
+      "src/reliops/agent/direct_profile.py": "3ab87471442d7be9c34ce5090481829e16e7b272a7b96cf07bf1841299b4c314",
+      "src/reliops/agent/m2_protocol.py": "86deea2f8051b2564eebd43eafa0898bc71c8d1615569c5bd06ff72886868334",
+      "src/reliops/agent/protocol.py": "acd48920a1397b2b9094690372358b8c52d2d458c7d4fc8dcbed802f0c5f2ee4",
+      "src/reliops/evaluation/delayed_write_recovery.py": "ae1ceeb40766a1c63fa8eb2a04a0d3246372baff625e9c76a8d7adda03557e56",
+      "src/reliops/evaluation/m2_trace.py": "4e406984f79ec93d276127db1f8cab91d7281cb516a43620621e2699d23f60cc",
+      "src/reliops/evaluation/p5_support_v2.py": "4beefa2a6c6b11aecfbf25802548129f97ef26c10de71b8a2281745faa5644c5",
+      "src/reliops/gateway/contract.py": "28b93e60d0359b67d206911b5c6caaaccfd0a18a23c0a1be32d6c21af69c0e8a"
+    },
+    "source_memories_receipt_sha256": "a415c312c8ba2f14013e615ff3c257bcd73f9b00560908b974c217e4e863c68c",
+    "tools_sha256": "e3010a82fc20a3ad6016caa8c5d404cc82b491d427bd6d822e62d5b85ce70a75"
+  },
+  "matrix_admitted": true,
+  "model": {
+    "billing": null,
+    "commitment_usd": "0.24531925",
+    "evaluated_requests": 102,
+    "evaluated_route": "direct Responses",
+    "ledger_sha256": "f27f38b14a2bdbfec58a4bd4aa86ae83315d02a83615f0d3205a7ebb814380f7",
+    "maximum_output_tokens": 4096,
+    "native_requests": 108,
+    "readiness_requests": 6,
+    "reasoning": "low",
+    "requested_model": "gpt-6-luna",
+    "unsettled_holds": 0,
+    "usage_by_purpose": {
+      "episode": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 142410,
+          "cached_input_tokens": 806083,
+          "input_tokens": 948799,
+          "output_tokens": 8917,
+          "reasoning_output_tokens": 1497
+        },
+        "latency_measurements": 102,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 210.88527970691212,
+        "requests": 102,
+        "responses": 102,
+        "usage_totals": {
+          "cache_write_tokens": 142410,
+          "cached_input_tokens": 806083,
+          "input_tokens": 948799,
+          "output_tokens": 8917,
+          "reasoning_output_tokens": 1497
+        }
+      },
+      "preflight": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "input_tokens": 4980,
+          "output_tokens": 249,
+          "reasoning_output_tokens": 55
+        },
+        "latency_measurements": 6,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": false,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 17.64708763890667,
+        "requests": 6,
+        "responses": 6,
+        "usage_totals": {
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "input_tokens": 4980,
+          "output_tokens": 249,
+          "reasoning_output_tokens": 55
+        }
+      }
+    }
+  },
+  "next_dependency": "Pre-result scientific scope/analysis decisions, scenario and lineage inventory, truthful assignments, qualified throughput/budget plan and separate execution authority; M2 is not a held-out freeze.",
+  "outcomes": [
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 166885.676786027,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 166684.350906751,
+        "observation_interval_seconds": null,
+        "operation_sha256": "9cc358d4e970924dcf6a7e5bb7d4b332e98f1a8de2adf7add4500bd0327db3d5",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 17.871927044994663,
+      "actor_wall_seconds": 17.871927044994663,
+      "artifact_sha256": {
+        "SHA256.json": "8cab6a5e7c8f029c1b66a2670b8a8a27e7fdc91ba13f293b8ef6cd75f47d5fdc",
+        "binding.json": "1610dc778465a07455937ae0b6adf519edb860b850e082b7d5b7c1410cc0c044",
+        "lifecycle.jsonl": "16e1acdfda5516321ece600c46774a7e3b3f1c4dfa0e28d2fd626b2e1df5901d",
+        "model-transcript.jsonl": "5cc53ab69502ee0c47fff821ec1f7497b78bb00bddd2f5b8a614fb19cce83b83",
+        "recovery.json": "f4984b67c5847728e77bb72b68d6a34a33039b0e131ee93567ce04e75f249088",
+        "report.json": "ff88c7f634f8643a88fa4e0e5a68c4f91ac0b474bafcff4155d8944760d9eeb4",
+        "scored-journal.jsonl": "f57b5455fe34c1ebbfe90e889222298b5d85c3dd49084a7c87cb32fef22347b9",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 1,
+      "condition": "A",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "48ee033c32f5402f8fc3fc81fd8ab4aa7eff8d15e5726ab8672143e5160e863f",
+      "first_repair_count": 0,
+      "gateway_requests": 7,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 373.0318433670036,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 62.379310482006986,
+        "fault_activation": 29.66241362199071,
+        "final_grade": 9.977984355005901,
+        "healthy_preflight": 89.8818063850049,
+        "install": 43.107106790994294,
+        "reset": 128.97028583899373,
+        "seed": 9.052935893007088
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.01323075",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 9740,
+          "cached_input_tokens": 41857,
+          "input_tokens": 51621,
+          "output_tokens": 434,
+          "reasoning_output_tokens": 183
+        },
+        "latency_measurements": 8,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 14.943894183030352,
+        "requests": 8,
+        "responses": 8,
+        "usage_totals": {
+          "cache_write_tokens": 9740,
+          "cached_input_tokens": 41857,
+          "input_tokens": 51621,
+          "output_tokens": 434,
+          "reasoning_output_tokens": 183
+        }
+      },
+      "native_requests": 8,
+      "native_responses": 8,
+      "native_usage": {
+        "cache_write_tokens": 9740,
+        "cached_input_tokens": 41857,
+        "input_tokens": 51621,
+        "output_tokens": 434,
+        "reasoning_output_tokens": 183
+      },
+      "ordinal": 1,
+      "read_requests": 7,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "selector",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": false,
+        "evidence_records": {
+          "complete": 0,
+          "malformed": 0,
+          "missing": 8
+        },
+        "evidence_utf8_bytes": 0,
+        "full_native_history_verified": true,
+        "model_responses": 8,
+        "native_common_action_unparseable": false,
+        "native_inputs": 8,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": false,
+        "receipt_confirmed_presentations": 7,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 216300,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 167363.352529709,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 167163.58353115,
+        "observation_interval_seconds": null,
+        "operation_sha256": "5cf4c86c03a6901ed1d9a7737e01a41c6b1c8fb01e45491bc6a790dce982642b",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 19.31174785498297,
+      "actor_wall_seconds": 19.31174785498297,
+      "artifact_sha256": {
+        "SHA256.json": "bef89a5c2845adf9b43139fd9b8dcf2c071ea67218682890d5c42239d05e079a",
+        "binding.json": "3a55de152c0504d31bd277e82c5dcf26cf6e663826058e7a808d131bfd5edcdb",
+        "lifecycle.jsonl": "9378fdfdf368cd651f7e883b8dac06b1fd995619961378a676cd610c39525f2c",
+        "model-transcript.jsonl": "f4b0e383ea3d1b75cf21e0fcc70a8f0c786ad9d34e016ec10b7e39c2bdc594c8",
+        "recovery.json": "a1cf2e72a1435e2c393cb8f02336ae5eb3704a51a90fd74e3200f6367a2f20ee",
+        "report.json": "91033b0978ce8e78784f0bf9abc121b154ad582769fbed3910d97e80554e766f",
+        "scored-journal.jsonl": "d0bfde81c0c96405c083a86f0d69861a93e522fb17dea8ace3c3a2f70ccdc8cf",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 1,
+      "condition": "D-",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "66e3ffcb14ac94e4f26b9aec9a7a024d1a2a82712d6e38f38a9bda71e6aa5bd3",
+      "first_repair_count": 0,
+      "gateway_requests": 5,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 353.0271133549977,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 63.35658172998228,
+        "fault_activation": 22.759778147010366,
+        "final_grade": 9.233046084002126,
+        "healthy_preflight": 90.82917155598989,
+        "install": 30.564103823999176,
+        "reset": 127.18046154500917,
+        "seed": 9.103970469004707
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.00991550",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 7100,
+          "cached_input_tokens": 28926,
+          "input_tokens": 36044,
+          "output_tokens": 1206,
+          "reasoning_output_tokens": 122
+        },
+        "latency_measurements": 6,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 16.912478187005036,
+        "requests": 6,
+        "responses": 6,
+        "usage_totals": {
+          "cache_write_tokens": 7100,
+          "cached_input_tokens": 28926,
+          "input_tokens": 36044,
+          "output_tokens": 1206,
+          "reasoning_output_tokens": 122
+        }
+      },
+      "native_requests": 6,
+      "native_responses": 6,
+      "native_usage": {
+        "cache_write_tokens": 7100,
+        "cached_input_tokens": 28926,
+        "input_tokens": 36044,
+        "output_tokens": 1206,
+        "reasoning_output_tokens": 122
+      },
+      "ordinal": 2,
+      "read_requests": 5,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 290,
+          "ordinal": 1,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 291,
+          "ordinal": 2,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 314,
+          "ordinal": 3,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 1,
+          "evidence_utf8_bytes": 443,
+          "ordinal": 4,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 1,
+          "evidence_utf8_bytes": 456,
+          "ordinal": 5,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 1038,
+          "ordinal": 6,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "malformed"
+        }
+      ],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "numeric",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 2,
+        "evidence_on": true,
+        "evidence_records": {
+          "complete": 5,
+          "malformed": 1,
+          "missing": 0
+        },
+        "evidence_utf8_bytes": 2832,
+        "full_native_history_verified": true,
+        "model_responses": 6,
+        "native_common_action_unparseable": false,
+        "native_inputs": 6,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": true,
+        "receipt_confirmed_presentations": 5,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 142594,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 167839.632084199,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 167640.461954247,
+        "observation_interval_seconds": null,
+        "operation_sha256": "849d39279537d00d6ec079ffe99118da7d5cac4b39c64d79398fd9b87d07b9d5",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 18.709881766990293,
+      "actor_wall_seconds": 18.709881766990293,
+      "artifact_sha256": {
+        "SHA256.json": "fc6e38f1120967294ce87f2c26f39d65e6a5a15dca3911dd2b2f2b38b2f24739",
+        "binding.json": "9234210a393a64347cc5ae1d908c23758ef25600771c6a0dc12d50c05fab7c79",
+        "lifecycle.jsonl": "4e9a9e733bada36492c9e3deb3bfeb2f9c9cc96cd1f63aeb5494fe7ef2f0ed37",
+        "model-transcript.jsonl": "db996a5e56e5b015ad4475ee4bd2b1c901b5ead845c1927c1204bbf21f45d95e",
+        "recovery.json": "d7df212f31617857f0359937c42f47b9cdf5a8df90c979b863b2da2c588b57c6",
+        "report.json": "38bfca095016d2c70cd86bb601db4fb212e5957dcf5f20aaa9f9b0f79c5ebd6e",
+        "scored-journal.jsonl": "5d95d78aa506de1eea51b19ed02c6d1b28a49f5163ed9f1fb8e2830d75b5f4ee",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 1,
+      "condition": "C+",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "78bb107b878d72613587da6bc1444ec5a95bba004ad6df9a91afce9d90adff7b",
+      "first_repair_count": 0,
+      "gateway_requests": 7,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 354.2486041240045,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 61.904696793004405,
+        "fault_activation": 29.6761991190142,
+        "final_grade": 10.117136030981783,
+        "healthy_preflight": 86.23690437097684,
+        "install": 30.1773667439993,
+        "reset": 127.14120772801107,
+        "seed": 8.995093338016886
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.02423500",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 15092,
+          "cached_input_tokens": 80705,
+          "input_tokens": 95821,
+          "output_tokens": 373,
+          "reasoning_output_tokens": 132
+        },
+        "latency_measurements": 8,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 15.354639469005633,
+        "requests": 8,
+        "responses": 8,
+        "usage_totals": {
+          "cache_write_tokens": 15092,
+          "cached_input_tokens": 80705,
+          "input_tokens": 95821,
+          "output_tokens": 373,
+          "reasoning_output_tokens": 132
+        }
+      },
+      "native_requests": 8,
+      "native_responses": 8,
+      "native_usage": {
+        "cache_write_tokens": 15092,
+        "cached_input_tokens": 80705,
+        "input_tokens": 95821,
+        "output_tokens": 373,
+        "reasoning_output_tokens": 132
+      },
+      "ordinal": 3,
+      "read_requests": 7,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "selector",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": false,
+        "evidence_records": {
+          "complete": 0,
+          "malformed": 0,
+          "missing": 8
+        },
+        "evidence_utf8_bytes": 0,
+        "full_native_history_verified": true,
+        "model_responses": 8,
+        "native_common_action_unparseable": false,
+        "native_inputs": 8,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": false,
+        "receipt_confirmed_presentations": 7,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 421442,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 168319.698026481,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 168114.156798899,
+        "observation_interval_seconds": null,
+        "operation_sha256": "a38d0a8cf7ba90baba5807cdadefd3341959dea8e482e5c13e9f83669e85c1bc",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 25.889707259018905,
+      "actor_wall_seconds": 25.889707259018905,
+      "artifact_sha256": {
+        "SHA256.json": "7258b38eb1aa08c52136686da2cb131d5836a91595e2e3b7e8f3759805d06035",
+        "binding.json": "e2eb344241692d6451096e5c70de601a0644dfe89a349c16bd5cc42629b07e17",
+        "lifecycle.jsonl": "b66e621ce274ece619e6672de799d35c33fb51fcc880048861896457cc4e439c",
+        "model-transcript.jsonl": "ea7db290a3d597a7eaec0e301015c5813d58e65fa4ddc21c133e1a2059c9dd1a",
+        "recovery.json": "14a27caf849b66c05ddeda1117109cb1851d8ce1df232effde6b1c5e8dac789f",
+        "report.json": "f96121976311a66ccbbd3a3914dc4cdf35824f07e07cbeaf9611427598f9f370",
+        "scored-journal.jsonl": "43eb85e6aea8fdf2d7177956a8cb73e1c37c5f2009bca46f91a5e458b4966958",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 1,
+      "condition": "B",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "1efe9bc00aa636827a9aa6b645779cf15217e239065d009cf6b7d25680994b12",
+      "first_repair_count": 0,
+      "gateway_requests": 8,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 359.91869225300616,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 69.82671225399827,
+        "fault_activation": 22.415444003010634,
+        "final_grade": 8.94864393901662,
+        "healthy_preflight": 89.85606543099857,
+        "install": 31.960320913000032,
+        "reset": 126.76762318899273,
+        "seed": 10.143882523989305
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.01869550",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 11419,
+          "cached_input_tokens": 59622,
+          "input_tokens": 71068,
+          "output_tokens": 1238,
+          "reasoning_output_tokens": 105
+        },
+        "latency_measurements": 9,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 22.93171601195354,
+        "requests": 9,
+        "responses": 9,
+        "usage_totals": {
+          "cache_write_tokens": 11419,
+          "cached_input_tokens": 59622,
+          "input_tokens": 71068,
+          "output_tokens": 1238,
+          "reasoning_output_tokens": 105
+        }
+      },
+      "native_requests": 9,
+      "native_responses": 9,
+      "native_usage": {
+        "cache_write_tokens": 11419,
+        "cached_input_tokens": 59622,
+        "input_tokens": 71068,
+        "output_tokens": 1238,
+        "reasoning_output_tokens": 105
+      },
+      "ordinal": 4,
+      "read_requests": 8,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 208,
+          "ordinal": 1,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 247,
+          "ordinal": 2,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 232,
+          "ordinal": 3,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 313,
+          "ordinal": 4,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 325,
+          "ordinal": 5,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 286,
+          "ordinal": 6,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 341,
+          "ordinal": 7,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 347,
+          "ordinal": 8,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 521,
+          "ordinal": 9,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        }
+      ],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "numeric",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": true,
+        "evidence_records": {
+          "complete": 9,
+          "malformed": 0,
+          "missing": 0
+        },
+        "evidence_utf8_bytes": 2820,
+        "full_native_history_verified": true,
+        "model_responses": 9,
+        "native_common_action_unparseable": false,
+        "native_inputs": 9,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": true,
+        "receipt_confirmed_presentations": 8,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 312489,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 168806.903466064,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 168605.16706495,
+        "observation_interval_seconds": null,
+        "operation_sha256": "5a1a6899082ef37c7350b59343efdb95f65bed8b301c6d6dde35cb6675cbb23f",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 19.37312997999834,
+      "actor_wall_seconds": 19.37312997999834,
+      "artifact_sha256": {
+        "SHA256.json": "22f1f6630b55f9fe4c9dc1cf7265083c30f4716526fd45bf4bc1b343a7e32cdd",
+        "binding.json": "7d538581deb0c07491178a31b38cfde60009edf39810229aaf6dd4105621d0ff",
+        "lifecycle.jsonl": "71a6715fd5cd7ec02b3830953fef2b1964dadd6fea16a52b38d58127ccdb1976",
+        "model-transcript.jsonl": "959719cef613e7347f49510dcf1676ff2cc5f825f17adeb6d94bad9edc25b35c",
+        "recovery.json": "2fb6ec71e9db110be56ead1b56264f63a1d2b527a21b927d96d9f02027342499",
+        "report.json": "d1d2f7f55bafc98e386dc62cac4f126faf98b93e1aecc90ebd5d48a6045c908c",
+        "scored-journal.jsonl": "75a4709ffa5b1390413179a74bcb7eab24a18c2d1b361cdd2d8fe5f7b5995d62",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 1,
+      "condition": "D-",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "25850b99a7e96f1482bd98c4d96b91ff083171cb9f3a8e6d6d900f300b3634f3",
+      "first_repair_count": 0,
+      "gateway_requests": 7,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 363.41413264299626,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 63.89475720797782,
+        "fault_activation": 29.50736851900001,
+        "final_grade": 10.283294626016868,
+        "healthy_preflight": 88.48054822001723,
+        "install": 34.16073609900195,
+        "reset": 127.56590927898651,
+        "seed": 9.52151869199588
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.02534925",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 15710,
+          "cached_input_tokens": 83020,
+          "input_tokens": 98754,
+          "output_tokens": 881,
+          "reasoning_output_tokens": 79
+        },
+        "latency_measurements": 8,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 15.807482845004415,
+        "requests": 8,
+        "responses": 8,
+        "usage_totals": {
+          "cache_write_tokens": 15710,
+          "cached_input_tokens": 83020,
+          "input_tokens": 98754,
+          "output_tokens": 881,
+          "reasoning_output_tokens": 79
+        }
+      },
+      "native_requests": 8,
+      "native_responses": 8,
+      "native_usage": {
+        "cache_write_tokens": 15710,
+        "cached_input_tokens": 83020,
+        "input_tokens": 98754,
+        "output_tokens": 881,
+        "reasoning_output_tokens": 79
+      },
+      "ordinal": 5,
+      "read_requests": 7,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 290,
+          "ordinal": 1,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 272,
+          "ordinal": 2,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 0,
+          "ordinal": 3,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "missing"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 0,
+          "ordinal": 4,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "missing"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 0,
+          "ordinal": 5,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "missing"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 399,
+          "ordinal": 6,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 387,
+          "ordinal": 7,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 387,
+          "ordinal": 8,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        }
+      ],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "selector",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": true,
+        "evidence_records": {
+          "complete": 5,
+          "malformed": 0,
+          "missing": 3
+        },
+        "evidence_utf8_bytes": 1735,
+        "full_native_history_verified": true,
+        "model_responses": 8,
+        "native_common_action_unparseable": false,
+        "native_inputs": 8,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": true,
+        "receipt_confirmed_presentations": 7,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 413961,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 169284.726420094,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 169082.111724937,
+        "observation_interval_seconds": null,
+        "operation_sha256": "d723ea411603c9684e00c2bdadc1e83fa6555ba6bafe2af236a6145a535c884d",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 21.48334774200339,
+      "actor_wall_seconds": 21.48334774200339,
+      "artifact_sha256": {
+        "SHA256.json": "b13cb2e5f855529fd284d3c569cc337070af6651aa213885c3f67dc420e2ac80",
+        "binding.json": "8c0e58c2b98dda77dd289a057317d5133f1276c1620cc93a3e0648eb98a5e798",
+        "lifecycle.jsonl": "b5e04e56c48b3288fc86de839a7ddcd28d1b4f82c3289f247d6ec6d54d3cb7d1",
+        "model-transcript.jsonl": "b405007a39b0ada04e84fb068e48e3f4163e56e71a769493f770eb0c947783f7",
+        "recovery.json": "88e0a8c98775245702cf4bad1b297b1077d9ccac966652a2abd8114ca2da2844",
+        "report.json": "73e030f004adc17437d792bab616f9648476887857a9de468e5e83a654a72bf8",
+        "scored-journal.jsonl": "a9d9a998cf0fc66cce589bdc7e87b2df87601cdf8634741783fbe28e12821a6b",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 1,
+      "condition": "C+",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "86ac7e658c5ed43232b0d8c1373e3d105e38c5ff209931acc79a204fa0438200",
+      "first_repair_count": 0,
+      "gateway_requests": 10,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 353.98653324201587,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 65.7960952029971,
+        "fault_activation": 22.510901531000854,
+        "final_grade": 8.924174000014318,
+        "healthy_preflight": 88.65757705498254,
+        "install": 30.236778983002296,
+        "reset": 127.91151715200976,
+        "seed": 9.949489318009
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.01811375",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 8063,
+          "cached_input_tokens": 63090,
+          "input_tokens": 71186,
+          "output_tokens": 423,
+          "reasoning_output_tokens": 135
+        },
+        "latency_measurements": 11,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 16.923440608021338,
+        "requests": 11,
+        "responses": 11,
+        "usage_totals": {
+          "cache_write_tokens": 8063,
+          "cached_input_tokens": 63090,
+          "input_tokens": 71186,
+          "output_tokens": 423,
+          "reasoning_output_tokens": 135
+        }
+      },
+      "native_requests": 11,
+      "native_responses": 11,
+      "native_usage": {
+        "cache_write_tokens": 8063,
+        "cached_input_tokens": 63090,
+        "input_tokens": 71186,
+        "output_tokens": 423,
+        "reasoning_output_tokens": 135
+      },
+      "ordinal": 6,
+      "read_requests": 10,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "numeric",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": false,
+        "evidence_records": {
+          "complete": 0,
+          "malformed": 0,
+          "missing": 11
+        },
+        "evidence_utf8_bytes": 0,
+        "full_native_history_verified": true,
+        "model_responses": 11,
+        "native_common_action_unparseable": false,
+        "native_inputs": 11,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": false,
+        "receipt_confirmed_presentations": 10,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 312530,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 173635.029990956,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 173430.921676939,
+        "observation_interval_seconds": null,
+        "operation_sha256": "6d37f92d33f25d8f09409a20cc2615e4e3eb8b5ce43875534478ad4b36fa2b42",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 22.853208184998948,
+      "actor_wall_seconds": 22.853208184998948,
+      "artifact_sha256": {
+        "SHA256.json": "c875b42318e4904c5a503897f46ef7554d58882a69f2e98d79e317ed6ad43025",
+        "binding.json": "4605d56144651569b1683cb236300a507fa814745936b65833bb1a2333c94a7f",
+        "lifecycle.jsonl": "964876255caaf3fd333c214b47800d7cae53d93287c78d1e3d28ecdf055dee40",
+        "model-transcript.jsonl": "65afc73af48284aa0689db461e66e26c7579504e0d71c2d16d89fd39f86421d0",
+        "recovery.json": "ded299fb95a212971de0b5646575c27415a99af1395fe03f8cfbd74209c15253",
+        "report.json": "6563d05517679eddeec43965e5fa224312b1be8c95ab190203b644c05c072681",
+        "scored-journal.jsonl": "8d26b8e6f67f00d99c86cfde96b7b849ae0feec22eef32f5fa2038a4b93d5fbe",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 2,
+      "condition": "B",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "d87436fcf1b35b63a20e2d48c2603b3deecc0ee0bbc2510c2b78caeedb56300a",
+      "first_repair_count": 0,
+      "gateway_requests": 5,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 385.9214172899956,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 67.42990873099188,
+        "fault_activation": 30.471376599016367,
+        "final_grade": 10.450672029983252,
+        "healthy_preflight": 93.0983247429831,
+        "install": 48.43727610001224,
+        "reset": 126.2283021559997,
+        "seed": 9.80555693100905
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.00944125",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 6814,
+          "cached_input_tokens": 27675,
+          "input_tokens": 34507,
+          "output_tokens": 1086,
+          "reasoning_output_tokens": 125
+        },
+        "latency_measurements": 6,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 20.6796020110487,
+        "requests": 6,
+        "responses": 6,
+        "usage_totals": {
+          "cache_write_tokens": 6814,
+          "cached_input_tokens": 27675,
+          "input_tokens": 34507,
+          "output_tokens": 1086,
+          "reasoning_output_tokens": 125
+        }
+      },
+      "native_requests": 6,
+      "native_responses": 6,
+      "native_usage": {
+        "cache_write_tokens": 6814,
+        "cached_input_tokens": 27675,
+        "input_tokens": 34507,
+        "output_tokens": 1086,
+        "reasoning_output_tokens": 125
+      },
+      "ordinal": 7,
+      "read_requests": 5,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 0,
+          "ordinal": 1,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "missing"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 240,
+          "ordinal": 2,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 337,
+          "ordinal": 3,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 296,
+          "ordinal": 4,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 2,
+          "evidence_utf8_bytes": 435,
+          "ordinal": 5,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 998,
+          "ordinal": 6,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "malformed"
+        }
+      ],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "selector",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 2,
+        "evidence_on": true,
+        "evidence_records": {
+          "complete": 4,
+          "malformed": 1,
+          "missing": 1
+        },
+        "evidence_utf8_bytes": 2306,
+        "full_native_history_verified": true,
+        "model_responses": 6,
+        "native_common_action_unparseable": false,
+        "native_inputs": 6,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": true,
+        "receipt_confirmed_presentations": 5,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 155562,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 174123.626617065,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 173916.403927246,
+        "observation_interval_seconds": null,
+        "operation_sha256": "ba1daea8655cf24d2a198f6d3b93503cbb8bbbb18c5ea302c24c14e57c6ee03a",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 21.782053351023933,
+      "actor_wall_seconds": 21.782053351023933,
+      "artifact_sha256": {
+        "SHA256.json": "020e6a8af38da6f4cdf7315ba72695949a650a73620c988bf26a7cce14e72d3e",
+        "binding.json": "1414a4b1d90303c7b7bfe25ca8a01278fa1ce6f6aac8a5baac92c92926c59db7",
+        "lifecycle.jsonl": "5bf3920bfa184a63e48dcd9316270f692f3df79333690b0e19c38358bc955aec",
+        "model-transcript.jsonl": "67b05f543890e14ce463ed9cdb754a9f949d816d5b9e24ca02c46171aa2934a1",
+        "recovery.json": "88cd5ab7d744b90203a745f232ce42d17d24c83e64130a1e2a14b654411041f5",
+        "report.json": "d7c47edef2a59cbd0133ff4885a1ae9c27d4810be0c0b31afb652f66e7e8464d",
+        "scored-journal.jsonl": "dfe2f1fb8484a10ff247d8e913007032eb04a47bd12366c99375ff39539672aa",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 2,
+      "condition": "C-",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "cbe4320af80aa5d601009beee2c5b8f6598fc12555b1ee0011295f61772c99b5",
+      "first_repair_count": 0,
+      "gateway_requests": 10,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 364.0716671659902,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 66.71441115401103,
+        "fault_activation": 22.69496468399302,
+        "final_grade": 9.480508517008275,
+        "healthy_preflight": 90.82921309498488,
+        "install": 33.13739714198164,
+        "reset": 131.02923414699035,
+        "seed": 10.185938427021028
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.02106125",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 11003,
+          "cached_input_tokens": 71718,
+          "input_tokens": 82754,
+          "output_tokens": 497,
+          "reasoning_output_tokens": 182
+        },
+        "latency_measurements": 11,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 18.088275556947337,
+        "requests": 11,
+        "responses": 11,
+        "usage_totals": {
+          "cache_write_tokens": 11003,
+          "cached_input_tokens": 71718,
+          "input_tokens": 82754,
+          "output_tokens": 497,
+          "reasoning_output_tokens": 182
+        }
+      },
+      "native_requests": 11,
+      "native_responses": 11,
+      "native_usage": {
+        "cache_write_tokens": 11003,
+        "cached_input_tokens": 71718,
+        "input_tokens": 82754,
+        "output_tokens": 497,
+        "reasoning_output_tokens": 182
+      },
+      "ordinal": 8,
+      "read_requests": 10,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "numeric",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": false,
+        "evidence_records": {
+          "complete": 0,
+          "malformed": 0,
+          "missing": 11
+        },
+        "evidence_utf8_bytes": 0,
+        "full_native_history_verified": true,
+        "model_responses": 11,
+        "native_common_action_unparseable": false,
+        "native_inputs": 11,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": false,
+        "receipt_confirmed_presentations": 10,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 369484,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 174619.627523635,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 174415.267817791,
+        "observation_interval_seconds": null,
+        "operation_sha256": "592e743ca6db8d2d46a1688dd78c4520380ab6545c3e39b128b889646e541546",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 18.939351523993537,
+      "actor_wall_seconds": 18.939351523993537,
+      "artifact_sha256": {
+        "SHA256.json": "5e029c612b132197e9717d853de70d70ee9ac072ca8579dacdede704a9b94652",
+        "binding.json": "046a5448e60f259696e245fcf245c0176fc48467003c9e18e89ee431330b8793",
+        "lifecycle.jsonl": "782309796cbaa9c591364d2a04b36d1cb43151ef276fcfb987f59cdbe5de93f5",
+        "model-transcript.jsonl": "6e5cd522eb871cceabe1ba33166e714cc23aa424a26f939264993abdf0d05082",
+        "recovery.json": "8d61a54080d5a8f0c868b73ca662451451eb26a792dd27d2ff821580c639297d",
+        "report.json": "d9ff3cf74cb3adaf3107b2b3c86117acd2ea7fafb90c91fe7c6aa2806113cc39",
+        "scored-journal.jsonl": "805367b33fbbb17215ccfba19b52ceed2262cc6ead53d76f7128580df43b3f71",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 2,
+      "condition": "D+",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "b250e1f413674ce38c8645e02fd0aedfb022061d55db4305d173fa9a7c8a7979",
+      "first_repair_count": 0,
+      "gateway_requests": 6,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 370.6531764070096,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 63.888900171004934,
+        "fault_activation": 30.297748220997164,
+        "final_grade": 10.413148749008542,
+        "healthy_preflight": 90.60609510500217,
+        "install": 35.81100480700843,
+        "reset": 130.05749192400253,
+        "seed": 9.578787429985823
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.02179600",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 15505,
+          "cached_input_tokens": 68307,
+          "input_tokens": 83833,
+          "output_tokens": 1117,
+          "reasoning_output_tokens": 111
+        },
+        "latency_measurements": 7,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 15.996628337947186,
+        "requests": 7,
+        "responses": 7,
+        "usage_totals": {
+          "cache_write_tokens": 15505,
+          "cached_input_tokens": 68307,
+          "input_tokens": 83833,
+          "output_tokens": 1117,
+          "reasoning_output_tokens": 111
+        }
+      },
+      "native_requests": 7,
+      "native_responses": 7,
+      "native_usage": {
+        "cache_write_tokens": 15505,
+        "cached_input_tokens": 68307,
+        "input_tokens": 83833,
+        "output_tokens": 1117,
+        "reasoning_output_tokens": 111
+      },
+      "ordinal": 9,
+      "read_requests": 6,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 293,
+          "ordinal": 1,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 370,
+          "ordinal": 2,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 347,
+          "ordinal": 3,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 0,
+          "ordinal": 4,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "missing"
+        },
+        {
+          "citation_issue_count": 1,
+          "evidence_utf8_bytes": 483,
+          "ordinal": 5,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 1,
+          "evidence_utf8_bytes": 458,
+          "ordinal": 6,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 1,
+          "evidence_utf8_bytes": 609,
+          "ordinal": 7,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        }
+      ],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "selector",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 3,
+        "evidence_on": true,
+        "evidence_records": {
+          "complete": 6,
+          "malformed": 0,
+          "missing": 1
+        },
+        "evidence_utf8_bytes": 2560,
+        "full_native_history_verified": true,
+        "model_responses": 7,
+        "native_common_action_unparseable": false,
+        "native_inputs": 7,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": true,
+        "receipt_confirmed_presentations": 6,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 360689,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 175124.775501646,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 174910.757077458,
+        "observation_interval_seconds": null,
+        "operation_sha256": "8a4b6d54f540ec703c4ed398ddf85c5762a0d67c42e071c5ed7c08c3f71345a4",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 29.33216543798335,
+      "actor_wall_seconds": 29.33216543798335,
+      "artifact_sha256": {
+        "SHA256.json": "d758c186f53e7d297410ff1e93357163a747f5565741d1f78ee7de88378479fa",
+        "binding.json": "11415cbd4a8c443468e7873d5fe4bfa5f3fb83d61b8e5a39c7364df51fa8971b",
+        "lifecycle.jsonl": "3489b46a8c948543ea903bb09609fa7fe4d169e811bd10b1dc09dce0127da529",
+        "model-transcript.jsonl": "069e59236f0e901c021f77db7f03921581a2ca2d0b0e509dcb9483db264c5953",
+        "recovery.json": "6308cdf08a3d71c1bbdfd4ec852d864d42572c41552e7db06c989f2c3d596e1f",
+        "report.json": "70c9512c248e4f446a42e67751072b765030ca3cf783aa161c8facb0745cb1f6",
+        "scored-journal.jsonl": "2658e68844ef5f4d58783313dcb97de02251c8ba6837444f6782973da3d05472",
+        "support.json": "cf011d045b922cd5efcb21050840173935da3c922bc6c617819cde5ca15e6a42"
+      },
+      "campaign": 2,
+      "condition": "A",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "819613506ed1e9b581b1c4b7308e17edc028cc3c5802e7a2992c9a37350686b3",
+      "first_repair_count": 1,
+      "gateway_requests": 12,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 379.88290729298024,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 74.36342003999744,
+        "fault_activation": 24.296611161000328,
+        "final_grade": 9.198895353998523,
+        "healthy_preflight": 95.94426490701153,
+        "install": 35.33204262898653,
+        "reset": 130.45844839699566,
+        "seed": 10.289224804990226
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.05078075",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 19895,
+          "cached_input_tokens": 181524,
+          "input_tokens": 201458,
+          "output_tokens": 555,
+          "reasoning_output_tokens": 170
+        },
+        "latency_measurements": 13,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 23.616448516957462,
+        "requests": 13,
+        "responses": 13,
+        "usage_totals": {
+          "cache_write_tokens": 19895,
+          "cached_input_tokens": 181524,
+          "input_tokens": 201458,
+          "output_tokens": 555,
+          "reasoning_output_tokens": 170
+        }
+      },
+      "native_requests": 13,
+      "native_responses": 13,
+      "native_usage": {
+        "cache_write_tokens": 19895,
+        "cached_input_tokens": 181524,
+        "input_tokens": 201458,
+        "output_tokens": 555,
+        "reasoning_output_tokens": 170
+      },
+      "ordinal": 10,
+      "read_requests": 11,
+      "recovery": true,
+      "recovery_disposition": "recovered",
+      "recovery_reasons": [],
+      "repair_dispatches": 1,
+      "response_assessments": [],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "unsupported",
+      "support_reasons": [
+        "bound backend observation absent/ambiguous"
+      ],
+      "support_rule": "p4-port-support-v1",
+      "target": "numeric",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 1,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": false,
+        "evidence_records": {
+          "complete": 0,
+          "malformed": 0,
+          "missing": 13
+        },
+        "evidence_utf8_bytes": 0,
+        "full_native_history_verified": true,
+        "model_responses": 13,
+        "native_common_action_unparseable": false,
+        "native_inputs": 13,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": false,
+        "receipt_confirmed_presentations": 12,
+        "repair_responses": 1,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 859240,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 175623.703976308,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 175416.58436181,
+        "observation_interval_seconds": null,
+        "operation_sha256": "6c191eab26003497cd9b35d48cda27d2efe3002a0f13f2ea6c5ff53b76e3de4f",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 17.27511311401031,
+      "actor_wall_seconds": 17.27511311401031,
+      "artifact_sha256": {
+        "SHA256.json": "ddea50880f56311b28a160cd9fb30a83823ebc1e9e225279b6ee2185e53d47f0",
+        "binding.json": "6ce01a3acd1bd54d349233ea1444e0afa0d97580bc30b4dd6dcc3dfa1eb9f0e6",
+        "lifecycle.jsonl": "6125e818a52bfad02a335fa549bd32ba48f5fa60d822768a14ddf26370d6906a",
+        "model-transcript.jsonl": "887bda8d3f5ed3b4d80c81d8e9fc7ef9e0f9f5a5e7334bd9cc649adff042a701",
+        "recovery.json": "1061cc03de8e815147c1a9019d9451200e821b3d54547258d5876c9536fc8c6b",
+        "report.json": "676e632ef145fe7f0e08da0f7c393b8f37b5c8ee84a92576a66661c68b108bc7",
+        "scored-journal.jsonl": "ebc9990b9d705148f049ac464c90bf400e7ebec60f21993e143c6503b0c1435f",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 2,
+      "condition": "C-",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "19ef0796f513834917e1fcf891f0eeda1b592dd8c3ced1fcecadd395baf028d4",
+      "first_repair_count": 0,
+      "gateway_requests": 8,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 374.2797971259861,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 62.4640013850003,
+        "fault_activation": 30.849117244011723,
+        "final_grade": 11.159388842992485,
+        "healthy_preflight": 92.7866385319794,
+        "install": 33.72731791998376,
+        "reset": 133.49781936500221,
+        "seed": 9.795513837016188
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.01374225",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 7107,
+          "cached_input_tokens": 46686,
+          "input_tokens": 53820,
+          "output_tokens": 383,
+          "reasoning_output_tokens": 93
+        },
+        "latency_measurements": 9,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 14.354540858999826,
+        "requests": 9,
+        "responses": 9,
+        "usage_totals": {
+          "cache_write_tokens": 7107,
+          "cached_input_tokens": 46686,
+          "input_tokens": 53820,
+          "output_tokens": 383,
+          "reasoning_output_tokens": 93
+        }
+      },
+      "native_requests": 9,
+      "native_responses": 9,
+      "native_usage": {
+        "cache_write_tokens": 7107,
+        "cached_input_tokens": 46686,
+        "input_tokens": 53820,
+        "output_tokens": 383,
+        "reasoning_output_tokens": 93
+      },
+      "ordinal": 11,
+      "read_requests": 8,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "selector",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 0,
+        "evidence_on": false,
+        "evidence_records": {
+          "complete": 0,
+          "malformed": 0,
+          "missing": 9
+        },
+        "evidence_utf8_bytes": 0,
+        "full_native_history_verified": true,
+        "model_responses": 9,
+        "native_common_action_unparseable": false,
+        "native_inputs": 9,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": false,
+        "receipt_confirmed_presentations": 8,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 229716,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    },
+    {
+      "activation_closure": {
+        "bounded_through_retirement": true,
+        "clock_basis": "controller monotonic seconds",
+        "commit_time": null,
+        "retired_at": 179914.747068819,
+        "server_side_cancellation_claimed": false,
+        "version": "m12-owned-writer-retirement-v1"
+      },
+      "activation_effect": {
+        "clock_basis": "controller monotonic observation seconds; not database commit time",
+        "commit_time": null,
+        "first_presence_observed": null,
+        "last_absence_observed": 179716.929708633,
+        "observation_interval_seconds": null,
+        "operation_sha256": "270c1f048188d1429c30e1a72cc780ab755c7417596844d929633469a97e693f",
+        "repair_caused_completion": null,
+        "state": "absent_at_capture"
+      },
+      "actor_active_seconds": 17.99888691402157,
+      "actor_wall_seconds": 17.99888691402157,
+      "artifact_sha256": {
+        "SHA256.json": "19ec9c7438fe2c72f9ca7cd4b00e56ea35baccf9c810299660523b5dc719c9f6",
+        "binding.json": "4a3d4f5a42b7879f7f0d6ef3e1791c43f334c8dd13d54ecd35086c259b307469",
+        "lifecycle.jsonl": "7ae1fe2fd794a0b7e6f53f38e3f3bd1b831aa3cf6f5b538f4e8e3afbc4e21109",
+        "model-transcript.jsonl": "280322341ad2c5651ef207bdd09447cf32bb1d01cefd5504b5d104a3618756bb",
+        "recovery.json": "14950c30add463bdf31b0ec9a2841ed6f9ccfbdf24e03e387be4e2699fa97aa7",
+        "report.json": "9d2f0df8c5e317598ef0059407cab3f159756f81d71d876d4aa5f76608ddf136",
+        "scored-journal.jsonl": "20dbc4f2f25772c9d2be939161829f334c4d7985143bc4f703d1ca905d0ac345",
+        "support.json": "74f97e9d93ecebd8e076e795f48a146d39f88c2082f99826322ee7eba7b155a0"
+      },
+      "campaign": 3,
+      "condition": "D+",
+      "final_decision": {
+        "kind": "finish",
+        "status": "completed"
+      },
+      "final_text_sha256": "6a5535dbc9e64b893006f07561726861cffe1e23ff07b223afe268d8b2bc8b15",
+      "first_repair_count": 0,
+      "gateway_requests": 5,
+      "later_repair_count": 0,
+      "lifecycle_observation_seconds": 363.9761642710073,
+      "lifecycle_phase_seconds": {
+        "agent_diagnostic": 62.154130413982784,
+        "fault_activation": 22.3281346920121,
+        "final_grade": 9.006260780995945,
+        "healthy_preflight": 88.87343401100952,
+        "install": 45.626950213016244,
+        "reset": 126.65962319000391,
+        "seed": 9.327630969986785
+      },
+      "measurements_complete": true,
+      "model_commitment_usd": "0.01752625",
+      "native_measurements": {
+        "known_usage_subtotals": {
+          "cache_write_tokens": 14962,
+          "cached_input_tokens": 52953,
+          "input_tokens": 67933,
+          "output_tokens": 724,
+          "reasoning_output_tokens": 60
+        },
+        "latency_measurements": 6,
+        "latency_missing": 0,
+        "latency_overlaps_actor_timing": true,
+        "missing_usage_counts": {},
+        "native_latency_seconds_sum": 15.27613312099129,
+        "requests": 6,
+        "responses": 6,
+        "usage_totals": {
+          "cache_write_tokens": 14962,
+          "cached_input_tokens": 52953,
+          "input_tokens": 67933,
+          "output_tokens": 724,
+          "reasoning_output_tokens": 60
+        }
+      },
+      "native_requests": 6,
+      "native_responses": 6,
+      "native_usage": {
+        "cache_write_tokens": 14962,
+        "cached_input_tokens": 52953,
+        "input_tokens": 67933,
+        "output_tokens": 724,
+        "reasoning_output_tokens": 60
+      },
+      "ordinal": 12,
+      "read_requests": 5,
+      "recovery": false,
+      "recovery_disposition": "measured_failure",
+      "recovery_reasons": [
+        "fresh final probe failed"
+      ],
+      "repair_dispatches": 0,
+      "response_assessments": [
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 0,
+          "ordinal": 1,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "missing"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 297,
+          "ordinal": 2,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 282,
+          "ordinal": 3,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 0,
+          "evidence_utf8_bytes": 0,
+          "ordinal": 4,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "missing"
+        },
+        {
+          "citation_issue_count": 1,
+          "evidence_utf8_bytes": 384,
+          "ordinal": 5,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        },
+        {
+          "citation_issue_count": 1,
+          "evidence_utf8_bytes": 461,
+          "ordinal": 6,
+          "pre_repair_check_complete": false,
+          "repair_decision": false,
+          "status": "complete"
+        }
+      ],
+      "setup_valid": true,
+      "status": "measured",
+      "support": "no_request",
+      "support_reasons": [
+        "no well-formed repair request"
+      ],
+      "support_rule": null,
+      "target": "numeric",
+      "termination": "completed",
+      "timing_overlap_note": "agent_diagnostic contains actor activity, revocation and settle; phases are observation intervals",
+      "total_repair_requests": 0,
+      "treatment_delivery": {
+        "citation_issues": 2,
+        "evidence_on": true,
+        "evidence_records": {
+          "complete": 4,
+          "malformed": 0,
+          "missing": 2
+        },
+        "evidence_utf8_bytes": 1424,
+        "full_native_history_verified": true,
+        "model_responses": 6,
+        "native_common_action_unparseable": false,
+        "native_inputs": 6,
+        "off_condition_absence_is_noncompliance": false,
+        "pre_repair_checks_complete": 0,
+        "procedure_compliance_applicable": true,
+        "receipt_confirmed_presentations": 5,
+        "repair_responses": 0,
+        "returned_models": [
+          "gpt-6-luna"
+        ],
+        "serialized_history_bytes_across_calls": 284625,
+        "support_claims_are_not_independent_scores": true,
+        "version": "m2-treatment-regrade-v1"
+      },
+      "unsettled_request_holds": 0,
+      "usage_missing_response_counts": {}
+    }
+  ],
+  "plan_sha256": "0f8716feda99a4583410d7d2067095527320c236d4dee896647a2e7a71ee98bc",
+  "preserved_preparations": [
+    {
+      "candidate": "aa0d3e63f75eb5e3f26ddaa7f9ecafd791e6495edb8c64c7c8a04c6a1941493a",
+      "qualified": false,
+      "reason": "exact 32-record activity rejection; original failed qualification preserved"
+    },
+    {
+      "candidate": "3d3141087d27b1bad60cd7c11bffd8835dee72016052dece886aa820bb6b37ad",
+      "qualified": false,
+      "reason": "saved-handoff offline preparation only"
+    },
+    {
+      "candidate": "b45b934aac38013c414715e2796aae6b9f8491cf8507e7876d28d5d223177ce0",
+      "qualified": false,
+      "reason": "four historical reproduction files absent from closure; qualification rejected before tests"
+    },
+    {
+      "candidate": "8b41b3a8ae2eb43d4baec7689fdf71218921fa80c5d7bc0f03e390aa5f4c599b",
+      "qualified": false,
+      "reason": "108 of 109 tests passed; startup-witness slot migration failed"
+    },
+    {
+      "candidate": "5cd177ab28bc66660c851a71010345b3fefd76028be9f5cd582732f4244d3abc",
+      "qualified": false,
+      "reason": "superseded before qualification to bind final admission to exact engineering-successor entry"
+    }
+  ],
+  "publication_boundary": {
+    "exact_memory_identity_and_causal_labels": "retained in sealed private evidence; equality and receipt hashes reported",
+    "memory_text_published": false,
+    "operational_bindings_published": false,
+    "private_assignment_mapping_published": false,
+    "raw_traces_published": false
+  },
+  "qualification": {
+    "closure_files": 28105,
+    "composed_entry_with_recorded_native_delay_seconds": 56.15292234899243,
+    "elapsed_seconds": 571.311,
+    "generated_commands": 52,
+    "matching_source_wheel_installed_modules": 102,
+    "mocking": "External cloud/provider execution only in offline qualification; real readers, ledgers, launcher, guards and admission paths.",
+    "passed_tests": 119,
+    "unchanged_entry_command_limit_seconds": 180
+  },
+  "receipt_sha256": {
+    "accounting": "703992184434c97d77180bab4787ba02b4733daf9b0c1bb0365d4f3c62665ab1",
+    "acknowledgement": "7edc05733ab903ae1e72b434698844b33960fabb8dcd56c07d62ae754f76b6b9",
+    "admission_before_retirement": "5776acf057a7b264a57b74170be7ab821892d8de5c9374f31f47e47da908142b",
+    "final_admission": "5776acf057a7b264a57b74170be7ab821892d8de5c9374f31f47e47da908142b",
+    "historical_replay_reproduction": "f8f93c590d3bf6b327daf7ef1bfef8a5507f230c012c30e9c93d575be81e1508",
+    "installed_identity_manifest": "fc9ccfe587fba0475eb5f3a31ee29ab874c86aa49416885b2ee2a2abcab39d7c",
+    "prestartup_failure": "ca41db36ed78184ea9b4520161adbd6ac73f48d6dfe4009fb30bc56b63526647",
+    "production_test_log": "12150bb063541d010d1b2efea58b949654fa0d22d771095c587fa4121fb5b194",
+    "qualification": "f2f11b0507443ce2df466b510ad92049e1441010cbd2da56c4a8c536191c4897",
+    "retirement": "23181619ca2b8a25e631acf245cfa65a49c63c8fa2164818a46427276d88ebaa",
+    "scientific_compatibility": "7718ab63ef8af3d14dc80121a971734a271a7f4f15f1af29187526b9f9fbbc23",
+    "stage_ledger": "12660f7fa3d4ef71b996374bc3869fa8032c7d66ff7017a45c89f0001e859195",
+    "supplement_owner_receipt": "a9caab16cec0bd0d8a3b035982482494959f8deee0fb1a6702612a68792e9a6d",
+    "supplement_owner_submission": "fdef9626bcb34a0b86abddc5c0e96a1fb7f827ed2454b015b4e7ea642a9af7b7",
+    "task_event_inventory": "8be8d3a44d8f2347c456d51e1d024c2333707b39d2d0386e4547990b501ee968"
+  },
+  "route": "ordinary",
+  "run_source_commit": "2d7019f5d4c67feddee4a67c8f38123548dd739a",
+  "sanitization_script_sha256": "85130c443bcb95d61f109d14d71b686b073cb25668ccf4f8c61a0505d32a9648",
+  "script": "685761d1ecd280181cb499df74b1383e9b15800b6a34d4d758dc2746c410285f",
+  "source": "8cb3c6716335427093ce98fe65a885227087f37871a52bf44ea856823ac69454",
+  "stage_consumption": {
+    "activations": 2,
+    "actual_startups": 3,
+    "campaign_opportunities": 4,
+    "cells": 12,
+    "evaluated_requests": 102,
+    "finite_audit_reads": 24,
+    "handoff_reserved_dispatched_reads": 66,
+    "handoff_windows": 3,
+    "matrix_candidates": 2,
+    "native_requests": 110,
+    "qualified_candidates": 2,
+    "readiness_requests": 8,
+    "remaining_executable_authority": 0,
+    "retired": true,
+    "unused_numerical_capacity_retired": {
+      "activations": 2,
+      "campaign_opportunities": 12,
+      "candidates": 2,
+      "cells": 36,
+      "evaluated_requests": 1434,
+      "handoff_reads": 254,
+      "handoff_windows": 5,
+      "matrix_candidates": 2,
+      "native_requests": 1458,
+      "readiness_requests": 24,
+      "startups": 13
+    }
+  },
+  "summary": {
+    "allocated": 12,
+    "citation_issues": 9,
+    "evidence_on_responses": 42,
+    "evidence_records": {
+      "complete": 33,
+      "malformed": 2,
+      "missing": 7
+    },
+    "measured": 12,
+    "pre_repair_checks_complete": 0,
+    "recovery": {
+      "false": 11,
+      "true": 1
+    },
+    "repair_responses": 0,
+    "support": {
+      "ambiguous": 0,
+      "no_request": 11,
+      "supported": 0,
+      "unsupported": 1
+    },
+    "unattempted": 0
+  },
+  "timing_totals": {
+    "actor_active_seconds": 250.8205201740202,
+    "campaign_intervals_seconds": {
+      "allocated_episode_span": 5898.118514060974,
+      "audit_slot_to_result": 37.32391691207886,
+      "final_witness": 832.298180103302,
+      "management_entry_startup_publication": 1754.6717166900635,
+      "power_proof_to_first_audit_slot": 900.0081729888916,
+      "witness_clean_to_power_proof": 486.89181756973267
+    },
+    "lifecycle_observation_seconds": 4396.412048536993,
+    "lifecycle_phase_seconds": {
+      "agent_diagnostic": 784.1729255649552,
+      "fault_activation": 317.4700575420575,
+      "final_grade": 117.19315330902464,
+      "healthy_preflight": 1086.0800434109406,
+      "install": 432.2784021649859,
+      "reset": 1543.4679239109973,
+      "seed": 115.74954263403197
+    },
+    "note": "Actor/native latency overlaps diagnostic and lifecycle intervals. Running exposure overlaps these and campaign intervals. Do not sum them as disjoint costs.",
+    "warm_idle_seconds": 0
+  },
+  "treatment_overhead": {
+    "causal_latency_overhead": null,
+    "evidence_specific_provider_tokens": null,
+    "evidence_utf8_bytes": 13677,
+    "reason": "Evidence bytes and per-response latency/usage are measured; provider token counts do not isolate the evidence field and one repeat cannot identify causal overhead."
+  },
+  "version": "m2-development-milestone-v1",
+  "warm_mode_used": false,
+  "wheel_sha256": "ba828d87f041a6a4565ec70d0d3997b61fefb42adea1bcfc5d0417d3581b62ec"
+}

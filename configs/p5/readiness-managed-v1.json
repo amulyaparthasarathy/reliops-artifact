@@ -1,0 +1,19 @@
+{
+  "version": "p5-financial-readiness-v2",
+  "currency": "USD",
+  "node_hour": 0.3,
+  "load_balancer_hour": 0.04,
+  "ipv4_hour": 0.01,
+  "transfer_and_processing_gb": 0.25,
+  "transfer_allowance_gb": 50,
+  "fixed_uncertainty_usd": 5,
+  "multiplier": 1.2,
+  "planning_hours": 72,
+  "campaigns": 2,
+  "hours_per_campaign": 2,
+  "project_allocation_usd": 320,
+  "task_ceiling_usd": 50,
+  "price_valid_until": "withheld-utc-3",
+  "project_retained_until": "withheld-utc-2",
+  "price_basis": "Saved November 9 retail compute 0.228 and November 4 LB/IPv4 0.025/0.005; prospective rounded ceilings, not live quotes. Transfer 0.25/GB is an approved conservative assumption, not measured usage or a network quota."
+}

@@ -1,0 +1,234 @@
+{
+  "$defs": {
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "containers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Containers",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "Service",
+            "Deployment",
+            "Pod"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "object"
+        },
+        "mutable": {
+          "default": false,
+          "title": "Mutable",
+          "type": "boolean"
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,252}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "ports": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Ports",
+          "type": "object"
+        },
+        "role": {
+          "enum": [
+            "stateless",
+            "database"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "uid": {
+          "maxLength": 256,
+          "title": "Uid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "uid",
+        "role",
+        "labels",
+        "ports"
+      ],
+      "title": "Resource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "enum": [
+        "deterministic_client",
+        "model_actor"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "capability_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Capability Sha256",
+      "type": "string"
+    },
+    "episode_id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "execution_profile": {
+      "anyOf": [
+        {
+          "enum": [
+            "p6-openrouter-a-v2",
+            "p6-openai-a-v3"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Execution Profile"
+    },
+    "experiment_id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "title": "Expires At",
+      "type": "string"
+    },
+    "helper_name": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "title": "Helper Name",
+      "type": "string"
+    },
+    "helper_namespace": {
+      "title": "Helper Namespace",
+      "type": "string"
+    },
+    "initialization_id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+      "title": "Initialization Id",
+      "type": "string"
+    },
+    "namespace": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "title": "Namespace",
+      "type": "string"
+    },
+    "observation_contract": {
+      "anyOf": [
+        {
+          "const": "p5-common-v1",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observation Contract"
+    },
+    "phase": {
+      "enum": [
+        "healthy_preflight",
+        "fault_activation",
+        "agent_diagnostic",
+        "final_grade",
+        "p3_validation"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "precondition_key": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Precondition Key",
+      "type": "string"
+    },
+    "prohibited_labels": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Prohibited Labels",
+      "type": "array"
+    },
+    "public_label_keys": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Public Label Keys",
+      "type": "array"
+    },
+    "resources": {
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]{1,80}$": {
+          "$ref": "#/$defs/Resource"
+        }
+      },
+      "title": "Resources",
+      "type": "object"
+    },
+    "session_id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "time_floor": {
+      "title": "Time Floor",
+      "type": "string"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "session_id",
+    "initialization_id",
+    "episode_id",
+    "namespace",
+    "actor",
+    "phase",
+    "time_floor",
+    "expires_at",
+    "capability_sha256",
+    "precondition_key",
+    "resources",
+    "public_label_keys",
+    "prohibited_labels",
+    "helper_namespace",
+    "helper_name"
+  ],
+  "title": "Binding",
+  "type": "object"
+}

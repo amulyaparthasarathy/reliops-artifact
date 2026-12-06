@@ -1,0 +1,3 @@
+# Local rendering/manifest checks only; no application runtime dependencies.
+PyYAML==6.0.3
+jmespath==1.0.1

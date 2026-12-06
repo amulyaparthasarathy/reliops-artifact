@@ -1,0 +1,29 @@
+{
+  "billing": "usage-derived estimate, not confirmed debit; no billing/admin API",
+  "cache_policy": "default only; no explicit breakpoints or extended retention; subsets are not added twice",
+  "default_cache_lifetime": "30m",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "long_above_input_tokens": 272000,
+  "long_rates_usd_per_million": {
+    "cache_write": "0.25",
+    "cached_input": "0.02",
+    "input": "0.20",
+    "output": "0.75"
+  },
+  "model": "gpt-6-luna",
+  "model_dollar_ceiling": null,
+  "profile": "p6-openai-a-v3",
+  "rates_usd_per_million": {
+    "cache_write": "0.125",
+    "cached_input": "0.01",
+    "input": "0.10",
+    "output": "0.50"
+  },
+  "reviewed_on": "2026-11-03",
+  "service_tier": "default",
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "https://developers.openai.com/api/docs/pricing"
+  ]
+}

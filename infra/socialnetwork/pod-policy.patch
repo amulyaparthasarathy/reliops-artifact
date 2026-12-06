@@ -1,0 +1,16 @@
+diff --git a/socialNetwork/helm-chart/socialnetwork/templates/_baseDeployment.tpl b/socialNetwork/helm-chart/socialnetwork/templates/_baseDeployment.tpl
+index 3e685a7d6a579f76441705c0555d02cb2b517043..f0c62032783115fd8112c6a9f86de9e874e51af1 100644
+--- a/socialNetwork/helm-chart/socialnetwork/templates/_baseDeployment.tpl
++++ b/socialNetwork/helm-chart/socialnetwork/templates/_baseDeployment.tpl
+@@ -18,0 +19 @@
++      automountServiceAccountToken: false
+diff --git a/socialNetwork/helm-chart/socialnetwork/templates/_baseNginxDeployment.tpl b/socialNetwork/helm-chart/socialnetwork/templates/_baseNginxDeployment.tpl
+index 1b31205917347ab07a227a62c07383511f053bd8..eaef10978c56375ef01c0e6d5d109ea6fa057fde 100644
+--- a/socialNetwork/helm-chart/socialnetwork/templates/_baseNginxDeployment.tpl
++++ b/socialNetwork/helm-chart/socialnetwork/templates/_baseNginxDeployment.tpl
+@@ -18,0 +19 @@
++      automountServiceAccountToken: false
+@@ -68,0 +70,3 @@
++        resources:
++          requests: {cpu: 10m, memory: 32Mi, ephemeral-storage: 50Mi}
++          limits: {cpu: 200m, memory: 128Mi, ephemeral-storage: 256Mi}

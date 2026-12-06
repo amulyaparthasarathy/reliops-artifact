@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fixture-probe
+  namespace: reliops-socialnetwork-dev
+  labels:
+    reliops-task: p2
+spec:
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  activeDeadlineSeconds: 7200
+  containers:
+  - name: probe
+    image: docker.io/library/python:3.12.12-alpine3.22@sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32
+    imagePullPolicy: Always
+    command:
+    - python3
+    - -c
+    - import time; time.sleep(7100)
+    securityContext:
+      allowPrivilegeEscalation: false
+      runAsNonRoot: true
+      runAsUser: 10001
+      capabilities:
+        drop:
+        - ALL
+      seccompProfile:
+        type: RuntimeDefault
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+        ephemeral-storage: 50Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+        ephemeral-storage: 256Mi
+    volumeMounts:
+    - name: fixture
+      mountPath: /fixture
+      readOnly: true
+    - name: state
+      mountPath: /state
+  securityContext:
+    fsGroup: 10001
+  volumes:
+  - name: fixture
+    configMap:
+      name: p2-fixture
+  - name: state
+    emptyDir:
+      sizeLimit: 16Mi

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-labelledby="title description" xmlns:xlink="http://www.w3.org/1999/xlink" width="396pt" height="124.56pt" viewBox="0 0 396 124.56" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title id="title">Original M2 · development outcomes</title>
+ <desc id="description">One episode per cell. selector A: recovery false, first repair no request. numeric D-: recovery false, first repair no request. selector C+: recovery false, first repair no request. numeric B: recovery false, first repair no request. selector D-: recovery false, first repair no request. numeric C+: recovery false, first repair no request. selector B: recovery false, first repair no request. numeric C-: recovery false, first repair no request. selector D+: recovery false, first repair no request. numeric A: recovery true, first repair unsupported. selector C-: recovery false, first repair no request. numeric D+: recovery false, first repair no request.</desc>
+ <title>Original M2 · development outcomes</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Original M2 · development outcomes</dc:title>
+    <dc:description>One episode per cell. selector A: recovery false, first repair no request. numeric D-: recovery false, first repair no request. selector C+: recovery false, first repair no request. numeric B: recovery false, first repair no request. selector D-: recovery false, first repair no request. numeric C+: recovery false, first repair no request. selector B: recovery false, first repair no request. numeric C-: recovery false, first repair no request. selector D+: recovery false, first repair no request. numeric A: recovery true, first repair unsupported. selector C-: recovery false, first repair no request. numeric D+: recovery false, first repair no request.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 124.56
+L 396 124.56
+L 396 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.8 81.36
+L 103.68 81.36
+L 103.68 53.28
+L 46.8 53.28
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 46.8 111.6
+L 103.68 111.6
+L 103.68 83.52
+L 46.8 83.52
+z
+" clip-path="url(#p691b13048f)" style="fill: #d9eaf4"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 104.76 81.36
+L 161.64 81.36
+L 161.64 53.28
+L 104.76 53.28
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 104.76 111.6
+L 161.64 111.6
+L 161.64 83.52
+L 104.76 83.52
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 162.72 81.36
+L 219.6 81.36
+L 219.6 53.28
+L 162.72 53.28
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 162.72 111.6
+L 219.6 111.6
+L 219.6 83.52
+L 162.72 83.52
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 220.68 81.36
+L 277.56 81.36
+L 277.56 53.28
+L 220.68 53.28
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 220.68 111.6
+L 277.56 111.6
+L 277.56 83.52
+L 220.68 83.52
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 278.64 81.36
+L 335.52 81.36
+L 335.52 53.28
+L 278.64 53.28
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 278.64 111.6
+L 335.52 111.6
+L 335.52 83.52
+L 278.64 83.52
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 336.6 81.36
+L 393.48 81.36
+L 393.48 53.28
+L 336.6 53.28
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 336.6 111.6
+L 393.48 111.6
+L 393.48 83.52
+L 336.6 83.52
+z
+" clip-path="url(#p691b13048f)" style="fill: #edf1f3"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173043" x="2.88" y="13.197656" transform="rotate(-0 2.88 13.197656)">Original M2 · development outcomes</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173043" x="2.88" y="29.542359" transform="rotate(-0 2.88 29.542359)">Each cell: independent recovery (top) and first-request support (bottom).</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="74.88" y="46.102031" transform="rotate(-0 74.88 46.102031)">A</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="75.24" y="63.200195" transform="rotate(-0 75.24 63.200195)">No recovery</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="75.24" y="75.800195" transform="rotate(-0 75.24 75.800195)">no request</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173043" x="2.88" y="69.810398" transform="rotate(-0 2.88 69.810398)">Selector</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="75.24" y="93.440496" transform="rotate(-0 75.24 93.440496)">Recovered</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="75.24" y="106.040496" transform="rotate(-0 75.24 106.040496)">unsupported</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173043" x="2.88" y="100.050398" transform="rotate(-0 2.88 100.050398)">Numeric</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="132.84" y="46.102031" transform="rotate(-0 132.84 46.102031)">B</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="133.2" y="63.200195" transform="rotate(-0 133.2 63.200195)">No recovery</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="133.2" y="75.800195" transform="rotate(-0 133.2 75.800195)">no request</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="133.2" y="93.440195" transform="rotate(-0 133.2 93.440195)">No recovery</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="133.2" y="106.040195" transform="rotate(-0 133.2 106.040195)">no request</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="190.8" y="46.102031" transform="rotate(-0 190.8 46.102031)">C+</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="191.16" y="63.200195" transform="rotate(-0 191.16 63.200195)">No recovery</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="191.16" y="75.800195" transform="rotate(-0 191.16 75.800195)">no request</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="191.16" y="93.440195" transform="rotate(-0 191.16 93.440195)">No recovery</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="191.16" y="106.040195" transform="rotate(-0 191.16 106.040195)">no request</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="248.76" y="46.102031" transform="rotate(-0 248.76 46.102031)">C-</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="249.12" y="63.200195" transform="rotate(-0 249.12 63.200195)">No recovery</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="249.12" y="75.800195" transform="rotate(-0 249.12 75.800195)">no request</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="249.12" y="93.440195" transform="rotate(-0 249.12 93.440195)">No recovery</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="249.12" y="106.040195" transform="rotate(-0 249.12 106.040195)">no request</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="306.72" y="46.102031" transform="rotate(-0 306.72 46.102031)">D+</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="307.08" y="63.200195" transform="rotate(-0 307.08 63.200195)">No recovery</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="307.08" y="75.800195" transform="rotate(-0 307.08 75.800195)">no request</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="307.08" y="93.440195" transform="rotate(-0 307.08 93.440195)">No recovery</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="307.08" y="106.040195" transform="rotate(-0 307.08 106.040195)">no request</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="364.68" y="46.102031" transform="rotate(-0 364.68 46.102031)">D-</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="365.04" y="63.200195" transform="rotate(-0 365.04 63.200195)">No recovery</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="365.04" y="75.800195" transform="rotate(-0 365.04 75.800195)">no request</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="365.04" y="93.440195" transform="rotate(-0 365.04 93.440195)">No recovery</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173043" x="365.04" y="106.040195" transform="rotate(-0 365.04 106.040195)">no request</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173043" x="2.88" y="121.958438" transform="rotate(-0 2.88 121.958438)">One episode per cell · two development targets in one routing lineage</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p691b13048f">
+   <rect x="0" y="0" width="396" height="124.56"/>
+  </clipPath>
+ </defs>
+</svg>

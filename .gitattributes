@@ -1,0 +1,6 @@
+# Preserve original bytes during initial migration, including hash-bound inputs.
+# Do not normalize imported scientific files globally.
+* -text
+
+# The scaffolding was authored with LF endings. New files should use LF.
+# Add narrow text rules later only after their effect on frozen hashes is reviewed.

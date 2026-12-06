@@ -1,0 +1,26 @@
+{
+  "causal_effect_estimate": null,
+  "development_lineages": 1,
+  "output_sha256": {
+    "by-condition.csv": "2a64d61195e76200db4677a650e4e1ec1bd4ff71662de850210aacfe8b394445",
+    "by-condition.md": "99a21bf66d3c05cfd2b32d98f937a6d8851183017b7d301742d0c4652dbcbdc0"
+  },
+  "paired_cells": 12,
+  "program_sha256": "e805ba5c2aa11eb128da105831b36b0923fdcd71b6670223a4b9765b7c1b26d8",
+  "repeats": 1,
+  "sources": {
+    "documented": {
+      "admission_sha256": "5eacfbdc83671218e176f5d5ce4e2e89e915259b352231b6f475df8712ded9af",
+      "candidate": "47c558a7d3430ac4792a5256a090427276740b93108c79ed845fcbce6d4e5250",
+      "manifest_sha256": "25ec85f6679c062c7e6639f2c1e381feac6349ac29bd358c1771798be8f5d5b4",
+      "retirement_sha256": "19bc2033e185cd10bf85b9aac2e902c53cd4f96e94bb52b727020f3f7bfb00ad"
+    },
+    "original": {
+      "admission_sha256": "5776acf057a7b264a57b74170be7ab821892d8de5c9374f31f47e47da908142b",
+      "candidate": "237ee6d3e83224af2a5032c2d9903835160e9c3a05629f183f6211ca9ec7e44d",
+      "manifest_sha256": "953f065b3332db4005fe205e1fb5d6a5f397f8f0d5f1fe0df734cdfec003894a",
+      "retirement_sha256": "23181619ca2b8a25e631acf245cfa65a49c63c8fa2164818a46427276d88ebaa"
+    }
+  },
+  "targets": 2
+}

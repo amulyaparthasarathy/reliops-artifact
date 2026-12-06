@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/SREGym/SREGym-applications",
+  "revision": "b2006cb6458785c1b353d0fd1753db7fe3a30795",
+  "chart_path": "socialNetwork/helm-chart/socialnetwork",
+  "chart_version": "0.1.0",
+  "appVersion": "1.16.0",
+  "chart_tree_sha256": "9e512a99c42a6e76f02776f036153f980fa2e1fa67fac3857f3d33bcc3acd24b",
+  "chart_lock_sha256": "ff1f6fdfedc38d126d041450f3904668b6f446ba426b959e2e3e734c05840cb9",
+  "dependency_strategy": "Use all 27 vendored directories and 4 packaged archives at exact source revision; no dependency update or remote re-resolution. All agree with upstream Chart.lock.",
+  "packaged_dependencies": [
+    {
+      "file": "mcrouter-0.3.0.tgz",
+      "name": "mcrouter",
+      "version": "0.3.0",
+      "sha256": "951593306e74039b7d7692c63fedaf0faae2b6df1f71a3286b48fbcd05e6cdc9"
+    },
+    {
+      "file": "mongodb-sharded-6.0.1.tgz",
+      "name": "mongodb-sharded",
+      "version": "6.0.1",
+      "sha256": "c40f18dc440c1ecc3a3023dcb718aa3b1ad5abad18aa40563dff2bb710c1af36"
+    },
+    {
+      "file": "redis-17.3.7.tgz",
+      "name": "redis",
+      "version": "17.3.7",
+      "sha256": "3e522ca0f8dc7d23df0de67b3e991ffc243d2459ea514eca705a56ba21aabd1a"
+    },
+    {
+      "file": "redis-cluster-8.1.4.tgz",
+      "name": "redis-cluster",
+      "version": "8.1.4",
+      "sha256": "ddf4577dfad305bf874d9d145a3f7961c9422b86b54dc4213bdc85596fd21f29"
+    }
+  ],
+  "helm": "v4.3.1",
+  "crane": "v0.22.1",
+  "kubernetes": "1.36.5",
+  "runtime_validated": true,
+  "validation_scope": "P2 three-user directed follow-cycle fixture: cycles 2 and 3 passed create/read, preservation and logical reinitialization. Zero-follower author failed in cycle 1; not general runtime correctness."
+}

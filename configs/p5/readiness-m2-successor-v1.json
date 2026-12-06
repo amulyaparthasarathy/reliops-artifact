@@ -1,0 +1,19 @@
+{
+  "version": "m2-successor-financial-readiness-v1",
+  "currency": "USD",
+  "node_hour": 0.3,
+  "load_balancer_hour": 0.04,
+  "ipv4_hour": 0.01,
+  "transfer_and_processing_gb": 0.25,
+  "transfer_allowance_gb": 50,
+  "fixed_uncertainty_usd": 5,
+  "multiplier": 1.2,
+  "planning_hours": 617,
+  "campaigns": 2,
+  "hours_per_campaign": 2,
+  "project_allocation_usd": 400,
+  "task_ceiling_usd": 400,
+  "price_valid_until": "withheld-utc-1",
+  "project_retained_until": "withheld-utc-2",
+  "price_basis": "Historical rounded planning assumptions. The validity window and operating receipt are retained privately."
+}

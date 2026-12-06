@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Pinned P7 launch with one paid readiness cycle per eligible campaign."""
+import argparse,json,os,pathlib,subprocess,sys,time,fcntl,contextlib
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'scripts/p5'))
+from p7_plan import validate
+from trusted_env import build
+from reliops.agent.p7_accounting import P7Ledger
+from reliops.agent.p7_stage import Stage
+from reliops.agent.shared_a_calendar import plan_remaining
+from reliops.agent.shared_a_session import roundtrip
+from reliops.gateway.contract import digest
+
+@contextlib.contextmanager
+def leases(plan):
+    locks=[]
+    try:
+        for name in ('operation.lock','p4-live.lock'):
+            path=pathlib.Path(plan['azure_context']['home'])/'.local/state/reliops/azure'/name
+            fd=os.open(path,os.O_RDWR|os.O_NOFOLLOW);locks.append(fd)
+            info=os.fstat(fd)
+            if info.st_uid!=os.getuid() or info.st_mode&0o022:raise ValueError('P7 lease ownership')
+            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        yield
+    finally:
+        for fd in locks:os.close(fd)
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=('provider-readiness','campaign'))
+    parser.add_argument('plan',type=pathlib.Path);parser.add_argument('campaign',type=pathlib.Path)
+    a=parser.parse_args();plan=json.loads(a.plan.read_bytes());validate(plan)
+    plan_remaining(plan,a.mode,reserve=120 if a.mode=='provider-readiness' else 0)
+    from task_budget import require_active,exposure
+    require_active(plan,a.plan);exposure(plan)
+    if str(a.campaign) not in plan['campaign_paths']:raise ValueError('P7 unbound campaign')
+    ordinal=plan['campaign_paths'].index(str(a.campaign))+1
+    env=build(plan,a.plan,a.campaign)
+    if sys.executable!=plan['python']:raise ValueError('P7 pinned interpreter')
+    code="import json,sys;sys.path.insert(0,sys.argv[1]);from supervisor import verify_closure;verify_closure(json.load(open(sys.argv[2])))"
+    subprocess.run([plan['python'],'-I','-B','-c',code,str(ROOT/'scripts/p7'),str(a.plan)],env=env,check=True)
+    c=plan['shared_a']
+    if a.mode=='provider-readiness':
+        with leases(plan):
+            from collect_readiness import anchor,stop_reference
+            reference=stop_reference(plan)
+            if time.time()<max(anchor(plan),reference['finished'])+1800:raise ValueError('P7 observed-stop cooldown')
+            stage=Stage(plan['p7']['stage_ledger'])
+            try:stage.campaign(plan['task_activation'],plan['candidate'],ordinal,str(a.campaign))
+            finally:stage.close()
+            ledger=P7Ledger(c['task_ledger'])
+            try:
+                authorization=json.loads(pathlib.Path(c['readiness']).read_bytes());prices=json.loads(pathlib.Path(c['price_inventory']).read_bytes())
+                if not ledger.events:ledger.bind(authorization,prices)
+                elif ledger.policy()['approval']!=authorization:raise ValueError('P7 authorization changed')
+                ledger.begin_readiness(ordinal)
+            finally:ledger.close()
+            try:
+                result=roundtrip(c['provider_runtime'],c['readiness'],plan['candidate'],c['price_inventory'],c['task_ledger'],p7=True,campaign=ordinal)
+                if result['provider_ready'] is not True:raise ValueError('P7 readiness failed; no retry')
+            except BaseException:
+                ledger=P7Ledger(c['task_ledger'])
+                try:
+                    if not any(e['event']=='shared_stop' for e in ledger.events):ledger.append('shared_stop',reason='P7 readiness failure; no retry')
+                finally:ledger.close()
+                raise
+            print(json.dumps(result,sort_keys=True));return
+    command=[plan['python'],'-B',str(ROOT/'scripts/p7/supervisor.py'),str(a.plan),plan['batch_root'],str(a.campaign)]
+    os.execve(command[0],command,env)
+
+if __name__=='__main__':main()

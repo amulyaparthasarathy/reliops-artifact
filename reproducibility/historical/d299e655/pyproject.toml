@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reliops-gateway"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic==2.14.2", "kubernetes==36.0.3"]
+
+[project.scripts]
+reliops-gateway = "reliops.gateway.server:main"
+reliops-launch = "reliops.gateway.launcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["reliops.gateway*", "reliops.environment*", "reliops.evaluation*", "reliops.agent*", "reliops.memory*", "reliops.experiments*"]

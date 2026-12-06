@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: reliops-socialnetwork-dev
+  labels:
+    app.kubernetes.io/part-of: reliops
+    reliops-task: p2
+  annotations:
+    reliops-purpose: Owned disposable P2 development fixture; trusted operator access only.

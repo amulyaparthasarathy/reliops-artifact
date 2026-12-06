@@ -1,0 +1,46 @@
+# Python and local build state
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+kubeconfig
+kubeconfig.*
+.azure/
+.kube/
+secrets/
+private/
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Local outputs, fetched application sources, caches and operating records
+local-output/
+private-output/
+private-evidence/
+download-cache/
+upstream-checkout/
+font-cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Do not add broad ignores for data/, results/, docs/final/ or docs/reviews/.
+# The public analysis may depend on tracked scientific files in those paths.

@@ -1,0 +1,7 @@
+{
+  "kind": "request",
+  "request_id": "example-inspection",
+  "capability": "example-only-replace-with-generated-capability",
+  "tool": "inspect_service",
+  "arguments": {"target": "service_0"}
+}

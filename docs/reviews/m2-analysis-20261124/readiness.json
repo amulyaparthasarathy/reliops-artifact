@@ -1,0 +1,109 @@
+{
+  "admitted_development_definitions": 4,
+  "admitted_held_out_targets": 0,
+  "development_lineages": 1,
+  "execution_authorized": false,
+  "gaps": [
+    {
+      "code": "validated_definition_gap",
+      "detail": "4 admitted / 30 minimum"
+    },
+    {
+      "code": "held_out_inventory_gap",
+      "detail": "0 actual entries / 20 required"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "scope"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "primary_endpoint_hierarchy"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "acceptable_loss_margin"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "repeats"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "order"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "paired_uncertainty"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "multiplicity"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "adjudication"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "missing_invalid_data"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "rerun_policy"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "scenario_split_freeze"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "memory_assignment_freeze"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "prompts_tools_freeze"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "model_native_settings"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "budgets"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "retrieval_disposition"
+    },
+    {
+      "code": "unresolved_choice",
+      "detail": "external_comparator_disposition"
+    },
+    {
+      "code": "repeat_count",
+      "detail": "original alternatives require 2 or 3; explicit revised contract otherwise"
+    },
+    {
+      "code": "missing_admission",
+      "detail": "no held-out target receipts or delivered input identities exist"
+    },
+    {
+      "code": "missing_source_provenance",
+      "detail": "no held-out target receipts or delivered input identities exist"
+    },
+    {
+      "code": "missing_cd_equality",
+      "detail": "no held-out target receipts or delivered input identities exist"
+    },
+    {
+      "code": "missing_common_inputs",
+      "detail": "no held-out target receipts or delivered input identities exist"
+    }
+  ],
+  "held_out_entries": 0,
+  "inventory_sha256": "db0e7a56781fb01fa7ab44775f318efec2714bd33359b2f1419d05750601a3f6",
+  "manifest_sha256": "ed6100990c60cba0af0546245f8b124ac344efdab996940e6c44debd21a19d50",
+  "scientifically_ready": false,
+  "version": "scientific-freeze-readiness-v1"
+}

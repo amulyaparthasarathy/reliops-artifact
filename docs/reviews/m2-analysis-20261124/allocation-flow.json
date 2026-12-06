@@ -1,0 +1,111 @@
+{
+  "candidates": [
+    {
+      "activated": true,
+      "allocated_cells": 0,
+      "campaign_opportunities": 1,
+      "candidate": "13def8b2aebd36d78e942a28b8f397277ef238c0e960a18efa33ee3fdcdf5f78",
+      "disposition": "closed prestartup history-replay timeout; independently verified engineering successor; no target/model outcome",
+      "model_commitment_usd": "0.00046525",
+      "ordinal": 1,
+      "plan_sha256": "fecbf2aa845e30d2d67853622ae0efb55e82a56d3da29683a49d6f4a6ef53b1d",
+      "qualification_sha256": "9351a5f7b158fc5c770f91a8d34ef8ee24f49335ec448169d6e304849c9bcc8e",
+      "qualified": true,
+      "readiness_requests": 2,
+      "running_seconds": 0,
+      "startups": 0,
+      "tests_passed": 110,
+      "unattempted_cells": 12
+    },
+    {
+      "activated": true,
+      "allocated_cells": 12,
+      "campaign_opportunities": 3,
+      "candidate": "237ee6d3e83224af2a5032c2d9903835160e9c3a05629f183f6211ca9ec7e44d",
+      "disposition": "complete independently admitted matrix; unused authority retired",
+      "ordinal": 2,
+      "plan_sha256": "0f8716feda99a4583410d7d2067095527320c236d4dee896647a2e7a71ee98bc",
+      "qualification_sha256": "f2f11b0507443ce2df466b510ad92049e1441010cbd2da56c4a8c536191c4897",
+      "qualified": true,
+      "readiness_requests": 6,
+      "startups": 3,
+      "tests_passed": 119,
+      "unattempted_cells": 0
+    }
+  ],
+  "historical_five": {
+    "admitted": false,
+    "attempted_cells": 5,
+    "audit": "failed before collection; not rerun or recertified",
+    "candidate": "1493f55901c73b571a8ea0c0284f9ab22028aac6a7e90dd60440d8569017fdc5",
+    "recovery": {
+      "false": 4,
+      "true": 1
+    },
+    "results_record": "2026-11-23_M2_TERMINAL_FAILURE_RESULTS.json",
+    "stitched_into_new_matrix": false,
+    "support": {
+      "ambiguous": 0,
+      "no_request": 4,
+      "supported": 0,
+      "unsupported": 1
+    },
+    "unattempted_cells": 7
+  },
+  "stage": {
+    "activations": 2,
+    "actual_startups": 3,
+    "campaign_opportunities": 4,
+    "cells": 12,
+    "evaluated_requests": 102,
+    "finite_audit_reads": 24,
+    "handoff_reserved_dispatched_reads": 66,
+    "handoff_windows": 3,
+    "matrix_candidates": 2,
+    "native_requests": 110,
+    "qualified_candidates": 2,
+    "readiness_requests": 8,
+    "remaining_executable_authority": 0,
+    "retired": true,
+    "unused_numerical_capacity_retired": {
+      "activations": 2,
+      "campaign_opportunities": 12,
+      "candidates": 2,
+      "cells": 36,
+      "evaluated_requests": 1434,
+      "handoff_reads": 254,
+      "handoff_windows": 5,
+      "matrix_candidates": 2,
+      "native_requests": 1458,
+      "readiness_requests": 24,
+      "startups": 13
+    }
+  },
+  "unqualified_preparations": [
+    {
+      "candidate": "aa0d3e63f75eb5e3f26ddaa7f9ecafd791e6495edb8c64c7c8a04c6a1941493a",
+      "qualified": false,
+      "reason": "exact 32-record activity rejection; original failed qualification preserved"
+    },
+    {
+      "candidate": "3d3141087d27b1bad60cd7c11bffd8835dee72016052dece886aa820bb6b37ad",
+      "qualified": false,
+      "reason": "saved-handoff offline preparation only"
+    },
+    {
+      "candidate": "b45b934aac38013c414715e2796aae6b9f8491cf8507e7876d28d5d223177ce0",
+      "qualified": false,
+      "reason": "four historical reproduction files absent from closure; qualification rejected before tests"
+    },
+    {
+      "candidate": "8b41b3a8ae2eb43d4baec7689fdf71218921fa80c5d7bc0f03e390aa5f4c599b",
+      "qualified": false,
+      "reason": "108 of 109 tests passed; startup-witness slot migration failed"
+    },
+    {
+      "candidate": "5cd177ab28bc66660c851a71010345b3fefd76028be9f5cd582732f4244d3abc",
+      "qualified": false,
+      "reason": "superseded before qualification to bind final admission to exact engineering-successor entry"
+    }
+  ]
+}

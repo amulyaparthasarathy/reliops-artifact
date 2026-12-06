@@ -1,0 +1,68 @@
+{
+  "document_type": "reliops_installation_design_example",
+  "schema_status": "documentation_only_no_runtime_schema_or_parser",
+  "design_status": "not_executable_not_validated_not_authorization",
+  "example_semantics": {
+    "blank_string": "operator-specific value not supplied",
+    "null_value": "decision or observation not supplied",
+    "empty_array": "design placeholder, not evidence of an empty resource inventory"
+  },
+  "source_reference": {
+    "repository": "amulyaparthasarathy/reliops",
+    "inspected_commit": "fd5d5de3b7dcc5c79779821a53e650448c4bfbe0"
+  },
+  "proposed_installation": {
+    "status": "design_pending_implementation_and_validation",
+    "installation_id": "",
+    "operator_account": {
+      "subscription_id": "",
+      "tenant_id": "",
+      "administrator_group_object_id": ""
+    },
+    "ownership_mode": "new_dedicated_resource_group_and_vnet",
+    "location": "",
+    "resource_names": {
+      "resource_group": "",
+      "node_resource_group": "",
+      "cluster": "",
+      "vnet": "",
+      "node_subnet": "",
+      "network_security_group": "",
+      "managed_identity": ""
+    },
+    "selected_profile": {
+      "profile_version": "",
+      "kubernetes_version": "",
+      "node_size": "",
+      "node_count": null,
+      "worker_architecture": "",
+      "quota_and_capacity_verified": false
+    },
+    "network": {
+      "vnet_cidr": "",
+      "node_subnet_cidr": "",
+      "pod_cidr": "",
+      "service_cidr": "",
+      "dns_service_ip": "",
+      "operator_ipv4_cidr": "",
+      "overlap_review_complete": false
+    },
+    "private_local_paths": {
+      "operator_kubeconfig": "",
+      "installation_manifest": "",
+      "evidence_root": ""
+    },
+    "credential_values_included": false,
+    "reviewed_budget_usd": null,
+    "session_limit_seconds": null,
+    "creation_authorized": false,
+    "model_calls_authorized": false,
+    "created_resources": [],
+    "reused_resources": [],
+    "cleanup_policy": {
+      "design": "operate_only_on_verified_installation_owned_resources",
+      "shared_resources_may_be_deleted": false,
+      "evidence_export_required_before_removal": true
+    }
+  }
+}

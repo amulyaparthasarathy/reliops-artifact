@@ -1,0 +1,180 @@
+{
+  "azure_partition_usd": 400,
+  "billing": null,
+  "cumulative_model_commitment_usd": "6.817772860",
+  "current_azure_forecast": {
+    "aggregate_bound_usd": 335.629299,
+    "aggregate_ceiling_usd": 400,
+    "billing": null,
+    "eligible": true,
+    "forecast_is_not_invoice": true,
+    "future_campaign_hours": 0,
+    "future_fallback_hours": 0.0,
+    "incremental_bound_usd": 65.629299,
+    "incremental_ceiling_usd": 400,
+    "m12_azure_ceiling_usd": 40,
+    "m12_incremental_compute_bound_usd": 1.756831,
+    "prior_running_seconds": 38046.49494552612,
+    "retained_costs_carried_once": true,
+    "retained_extension_usd": 5.76,
+    "successor_stage_azure_bound_usd": 7.516831,
+    "transfer_allowance_is_not_network_quota": true
+  },
+  "full_future_starts_that_fit_azure_headroom": 35,
+  "model_partition_usd": 100,
+  "narrow_option": {
+    "claim": "Descriptive development case study; no memory benefit, independent reliability or held-out inference.",
+    "conditions": 6,
+    "episodes": 12,
+    "existing_assignments": 4,
+    "existing_source_memories": 2,
+    "held_out_targets": 0,
+    "lineages": [
+      "p4-dev-routing-001"
+    ],
+    "name": "existing-development-case-study",
+    "new_admission_cycles": 0,
+    "new_campaigns": 0,
+    "new_request_reservations": 0,
+    "new_spending": 0,
+    "new_startup_reservations": 0,
+    "repeats": 1,
+    "target_ids": [
+      "m1-dev-selector-002",
+      "m1-dev-numeric-002"
+    ]
+  },
+  "nominal_azure_headroom_usd": "64.370701",
+  "observed_campaign_anchor_to_audit_seconds": 14806.222316741943,
+  "options": [
+    {
+      "additional_admission_campaigns_at_observed_six_cycles": [
+        13,
+        18
+      ],
+      "additional_definitions_required": [
+        26,
+        36
+      ],
+      "additional_documentation_control_campaigns": 3,
+      "additional_documentation_control_episodes": 12,
+      "admitted_held_out_targets": 0,
+      "assignment_entries_required": 40,
+      "azure_with_main_reservations_usd": "443.629299",
+      "candidate_scenario_ids": [],
+      "complete_plan_native_slots": [
+        8220,
+        8230
+      ],
+      "complete_plan_readiness_slots": [
+        156,
+        166
+      ],
+      "conditional_campaign_to_audit_hours": 82.25679064856635,
+      "conditional_main_campaigns": 60,
+      "conditional_model_usage_estimate_usd": "4.90638500",
+      "conditional_observed_running_hours": 48.80086647404565,
+      "conditions": 6,
+      "episodes": 240,
+      "evaluated_request_slots": 7680,
+      "explicit_engineering_failure_startup_reserve": 2,
+      "fallback_hours_reserved": 30.0,
+      "future_main_azure_reservation_usd": "108.000",
+      "held_out_targets": 20,
+      "listed_components_azure_with_reservations_usd": [
+        "476.029299",
+        "485.029299"
+      ],
+      "listed_components_model_maximum_usd": [
+        "2189.819612860",
+        "2192.475332860"
+      ],
+      "main_startup_reservations": 60,
+      "minimum_passing_admission_cycles": [
+        78,
+        108
+      ],
+      "model_with_all_future_request_reservations_usd": "2078.279372860",
+      "name": "original-20-target-2-repeat",
+      "normal_hours_reserved": 120,
+      "observed_compute_only_azure_projection_usd": "370.765922861312868000",
+      "readiness_request_slots": 120,
+      "repeats": 2,
+      "status": "not feasible within current envelope/inventory; conditional arithmetic, not an execution plan",
+      "total_main_request_slots": 7800,
+      "total_plan_startup_slots": [
+        78,
+        83
+      ],
+      "unestimated_extra_source_or_scope_work": null
+    },
+    {
+      "additional_admission_campaigns_at_observed_six_cycles": [
+        13,
+        18
+      ],
+      "additional_definitions_required": [
+        26,
+        36
+      ],
+      "additional_documentation_control_campaigns": 3,
+      "additional_documentation_control_episodes": 12,
+      "admitted_held_out_targets": 0,
+      "assignment_entries_required": 40,
+      "azure_with_main_reservations_usd": "497.629299",
+      "candidate_scenario_ids": [],
+      "complete_plan_native_slots": [
+        12120,
+        12130
+      ],
+      "complete_plan_readiness_slots": [
+        216,
+        226
+      ],
+      "conditional_campaign_to_audit_hours": 123.38518597284953,
+      "conditional_main_campaigns": 90,
+      "conditional_model_usage_estimate_usd": "7.35957750",
+      "conditional_observed_running_hours": 73.20129971106847,
+      "conditions": 6,
+      "episodes": 360,
+      "evaluated_request_slots": 11520,
+      "explicit_engineering_failure_startup_reserve": 2,
+      "fallback_hours_reserved": 45.0,
+      "future_main_azure_reservation_usd": "162.000",
+      "held_out_targets": 20,
+      "listed_components_azure_with_reservations_usd": [
+        "530.029299",
+        "539.029299"
+      ],
+      "listed_components_model_maximum_usd": [
+        "3225.550412860",
+        "3228.206132860"
+      ],
+      "main_startup_reservations": 90,
+      "minimum_passing_admission_cycles": [
+        78,
+        108
+      ],
+      "model_with_all_future_request_reservations_usd": "3114.010172860",
+      "name": "original-20-target-3-repeat",
+      "normal_hours_reserved": 180,
+      "observed_compute_only_azure_projection_usd": "388.334234791969302000",
+      "readiness_request_slots": 180,
+      "repeats": 3,
+      "status": "not feasible within current envelope/inventory; conditional arithmetic, not an execution plan",
+      "total_main_request_slots": 11700,
+      "total_plan_startup_slots": [
+        108,
+        113
+      ],
+      "unestimated_extra_source_or_scope_work": null
+    }
+  ],
+  "per_future_start_reservation_usd": "1.800",
+  "per_native_request_reservation_usd": "0.265572",
+  "price_basis_sha256": "0ed1b1a0479aa6789bc1f5cd3a147dccf055db8565ced84c6bc889725f631a3d",
+  "price_future_validity_not_established": true,
+  "project_ceiling_usd": 500,
+  "remaining_execution_authority": 0,
+  "version": "post-m2-conditional-forecast-v1"
+}

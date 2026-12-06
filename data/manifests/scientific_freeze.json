@@ -1,0 +1,56 @@
+{
+  "choices": {
+    "acceptable_loss_margin": null,
+    "adjudication": null,
+    "budgets": null,
+    "external_comparator_disposition": null,
+    "memory_assignment_freeze": null,
+    "missing_invalid_data": null,
+    "model_native_settings": null,
+    "multiplicity": null,
+    "order": null,
+    "paired_uncertainty": null,
+    "primary_endpoint_hierarchy": null,
+    "prompts_tools_freeze": null,
+    "repeats": null,
+    "rerun_policy": null,
+    "retrieval_disposition": null,
+    "scenario_split_freeze": null,
+    "scope": {
+      "case_study_only_adopted": false,
+      "conditions": 6,
+      "episode_alternatives": [
+        240,
+        360
+      ],
+      "held_out_targets": 20,
+      "owner_direction": "2026-11-24 M2-DOC authority",
+      "validated_definitions": [
+        30,
+        40
+      ]
+    }
+  },
+  "conditions": [
+    "A",
+    "B",
+    "C+",
+    "C-",
+    "D+",
+    "D-"
+  ],
+  "development_evidence": "docs/reviews/2026-11-24_M2_DEVELOPMENT_RESULTS.json",
+  "documentation_operational_successor_closeout": "docs/reviews/2026-11-24_M2_DOC_LIVE_SUCCESSOR_RESULTS.json",
+  "documentation_stage_closeout": "docs/reviews/2026-11-24_M2_DOC_CLOSEOUT_RESULTS.json",
+  "execution_authorized": false,
+  "held_out_target_count": 20,
+  "original_total_definition_range": [
+    30,
+    40
+  ],
+  "recommendation": "retain original scope; next milestone is bounded scenario feasibility/admission; repeats unresolved",
+  "scenario_expansion_recommendation": "docs/SCENARIO_EXPANSION_FEASIBILITY.md",
+  "status": "unready",
+  "targets": [],
+  "version": "scientific-freeze-inventory-v1"
+}

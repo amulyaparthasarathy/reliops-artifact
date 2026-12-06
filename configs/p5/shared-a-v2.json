@@ -1,0 +1,67 @@
+{
+  "version": "shared-a-integration-v2",
+  "profile": "p6-openai-a-p5-v1",
+  "execution_enabled": false,
+  "condition": "A",
+  "incident_memory": false,
+  "evidence_procedure": false,
+  "original_request_implementation": "p6-openai-a-v3",
+  "observation_contract": "p5-common-v1",
+  "common_context": "p5-shared-context-v1",
+  "policy": {
+    "version": "shared-a-budget-v2",
+    "mechanisms": [
+      "selector",
+      "numeric"
+    ],
+    "readiness_requests": 2,
+    "episode_requests": 32,
+    "total_requests": 66,
+    "ceiling_usd": "100.00",
+    "provider_retries": 0,
+    "actor_seconds": 600,
+    "gateway_requests": 32,
+    "repair_slots": 3
+  },
+  "lifecycle_components": {
+    "startup_publication": 2700,
+    "provider_readiness": 120,
+    "installation": 720,
+    "seeding": 240,
+    "healthy_preflight": 120,
+    "healthy_gateway_gate": 120,
+    "activation": 120,
+    "actor": 600,
+    "termination_grace": 60,
+    "settle": 15,
+    "independent_grade": 120,
+    "reset": 480,
+    "final_witness_cleanup": 480,
+    "emergency_cleanup": 480,
+    "shutdown": 600,
+    "post_stop_audit": 1500
+  },
+  "activation_reservation_seconds": 2955,
+  "setup_reservation_seconds": 4155,
+  "deterministic_limits": {
+    "actor_seconds": 300,
+    "gateway_requests": 48,
+    "repair_slots": 1
+  },
+  "price_basis": null,
+  "execution_authorization": null,
+  "shared_checkpoint": null,
+  "calendar": {
+    "version": "shared-a-calendar-20261117-v1",
+    "not_before": "withheld-utc-14",
+    "activation_before": "withheld-utc-15",
+    "campaign_before": "withheld-utc-15",
+    "normal_before": "withheld-utc-16",
+    "fallback_before": "withheld-utc-17",
+    "closeout_before": "withheld-utc-18",
+    "planning_start": "withheld-utc-11",
+    "planning_end": "withheld-utc-4",
+    "history_start": "withheld-utc-13",
+    "history_max_span_seconds": 2328900
+  }
+}

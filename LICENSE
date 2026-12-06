@@ -1,0 +1,17 @@
+ReliOps license scope
+
+The original ReliOps software, infrastructure scripts, project configuration
+and original synthetic fixtures identified in docs/LICENSE-SCOPE.csv are
+licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+
+Eligible original documentation, illustrations, research annotations and
+curation identified in that index are licensed under Creative Commons
+Attribution 4.0 International (LICENSES/CC-BY-4.0.txt), to the extent of the
+rights the licensor holds. Attribution: Amulya Parthasarathy, ReliOps.
+Source: https://github.com/amulyaparthasarathy/reliops-artifact
+Retain the applicable notices and license link, identify changes, and see
+AI_USAGE.md and docs/CONTRIBUTIONS.md for the contribution record.
+
+Third-party materials retain their applicable terms. See THIRD_PARTY_NOTICES.md
+and reproducibility/notices/LICENSE_DEJAVU. Distribute the complete font notice
+with the figures. Facts, identifiers and digests are provided for reference.

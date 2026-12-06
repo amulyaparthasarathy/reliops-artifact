@@ -1,0 +1,3 @@
+# Historical research exports
+
+The [original episode table](m2-analysis-20261124/episodes.csv) and [expanded-guidance episode table](completion-matrix/data/episodes.csv) describe separate admitted populations. The [condition comparison](completion-matrix/comparison/by-condition.csv), [visible-final annotations](completion-visible-finals/episode-review.csv) and [M1 cycle record](2026-11-23_M1_TARGET_ADMISSION_RESULTS.json) support the public generator. Four reader inputs have separately authenticated public projections. The historical and available digests are recorded in the [migration record](../MIGRATION.md). [Evidence guide](../final/README.md)

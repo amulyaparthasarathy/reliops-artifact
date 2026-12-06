@@ -1,0 +1,13 @@
+target,condition,repeat,pair_id,recovery,support,repair_requests
+selector,A,1,selector-repeat-1,false,no_request,0
+numeric,D-,1,numeric-repeat-1,false,no_request,0
+selector,C+,1,selector-repeat-1,false,no_request,0
+numeric,B,1,numeric-repeat-1,false,no_request,0
+selector,D-,1,selector-repeat-1,false,no_request,0
+numeric,C+,1,numeric-repeat-1,false,no_request,0
+selector,B,1,selector-repeat-1,false,no_request,0
+numeric,C-,1,numeric-repeat-1,false,no_request,0
+selector,D+,1,selector-repeat-1,false,no_request,0
+numeric,A,1,numeric-repeat-1,true,unsupported,1
+selector,C-,1,selector-repeat-1,false,no_request,0
+numeric,D+,1,numeric-repeat-1,false,no_request,0

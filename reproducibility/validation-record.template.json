@@ -1,0 +1,16 @@
+{
+  "template_only": true,
+  "schema_status": "documentation_template_not_runtime_schema",
+  "activity": null,
+  "source_commit": null,
+  "destination_commit": null,
+  "operating_system": null,
+  "architecture": null,
+  "python_version": null,
+  "commands": [],
+  "expected_outputs": [],
+  "observed_outputs": [],
+  "result": "not_recorded",
+  "limitations": [],
+  "recorded_at": null
+}

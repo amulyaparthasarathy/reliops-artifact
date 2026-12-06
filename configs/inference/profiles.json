@@ -1,0 +1,602 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "openai-responses-dev-v1",
+      "version": 1,
+      "model": {
+        "origin": "OpenAI",
+        "family": "GPT-6",
+        "wire_id": "gpt-6-luna",
+        "revision": null,
+        "sdk_route": "openai/gpt-6-luna",
+        "accepted_returned_ids": [
+          "gpt-6-luna"
+        ]
+      },
+      "provider": {
+        "host": "openai",
+        "upstream": "OpenAI",
+        "endpoint": "https://api.openai.com/v1/responses",
+        "region": null,
+        "credential_ref": "OPENAI_API_KEY",
+        "credential_path": "/srv/reliops-archive/secrets/openai.env",
+        "auth": "bearer",
+        "routing": {}
+      },
+      "protocol": "responses",
+      "adapter_version": "responses-v1",
+      "generation": {
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 4096,
+        "parallel_tool_calls": false,
+        "store": false,
+        "stream": false,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "include": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "limits": {
+        "output_tokens": 4096,
+        "timeout_seconds": 45,
+        "input_bytes": 523264,
+        "output_bytes": 262144,
+        "retries": 0,
+        "redirects": false,
+        "fallback": false
+      },
+      "retention": "store=false; provider retention not reverified",
+      "history": "full-native-profile-bound",
+      "required": [
+        "native_tools",
+        "full_native_history",
+        "local_schema_validation",
+        "server_strict_schemas",
+        "encrypted_reasoning"
+      ],
+      "capabilities": [
+        {
+          "name": "native_tools",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "full_native_history",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "local_schema_validation",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "server_strict_schemas",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "encrypted_reasoning",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "usage",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        }
+      ],
+      "accounting": {
+        "source": "configs/p6/openai-prices-2026-11-03.json",
+        "date": "2026-11-03",
+        "price_status": "unverified",
+        "mapping": {
+          "input": "usage.input_tokens",
+          "output": "usage.output_tokens",
+          "cache_read": "usage.input_tokens_details.cached_tokens",
+          "cache_write": "usage.input_tokens_details.cache_write_tokens",
+          "reasoning": "usage.output_tokens_details.reasoning_tokens",
+          "cost": null
+        }
+      },
+      "status": {
+        "configuration": "configured",
+        "adapter": "implemented",
+        "validation": "offline-tested",
+        "live": "not-established",
+        "study": "not-admitted"
+      },
+      "missing": [
+        "fresh paid authorization and aggregate budget",
+        "current price validation",
+        "same-profile live compatibility",
+        "experiment admission"
+      ]
+    },
+    {
+      "id": "openrouter-strict-repro-v1",
+      "version": 1,
+      "model": {
+        "origin": "OpenAI",
+        "family": "GPT-6",
+        "wire_id": "openai/gpt-6-luna",
+        "revision": null,
+        "sdk_route": "openrouter/openai/gpt-6-luna",
+        "accepted_returned_ids": [
+          "openai/gpt-6-luna"
+        ]
+      },
+      "provider": {
+        "host": "openrouter",
+        "upstream": "OpenAI",
+        "endpoint": "https://openrouter.ai/api/v1/responses",
+        "region": null,
+        "credential_ref": "OPENROUTER_API_KEY",
+        "credential_path": "/srv/reliops-archive/secrets/.env",
+        "auth": "bearer",
+        "routing": {
+          "only": [
+            "openai"
+          ],
+          "order": [
+            "openai"
+          ],
+          "allow_fallbacks": false,
+          "require_parameters": true,
+          "max_price": {
+            "prompt": 0.1,
+            "completion": 0.5
+          }
+        }
+      },
+      "protocol": "responses",
+      "adapter_version": "responses-v1",
+      "generation": {
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 4096,
+        "parallel_tool_calls": false,
+        "store": false,
+        "stream": false,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "include": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "limits": {
+        "output_tokens": 4096,
+        "timeout_seconds": 45,
+        "input_bytes": 523264,
+        "output_bytes": 262144,
+        "retries": 0,
+        "redirects": false,
+        "fallback": false
+      },
+      "retention": "store=false; provider retention not reverified",
+      "history": "full-native-profile-bound",
+      "required": [
+        "native_tools",
+        "full_native_history",
+        "local_schema_validation",
+        "server_strict_schemas",
+        "encrypted_reasoning"
+      ],
+      "capabilities": [
+        {
+          "name": "native_tools",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "full_native_history",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "local_schema_validation",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "server_strict_schemas",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "encrypted_reasoning",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        },
+        {
+          "name": "usage",
+          "supported": true,
+          "evidence": "historical-contract",
+          "source": "docs/P6_CONTRACT.md"
+        }
+      ],
+      "accounting": {
+        "source": "configs/p6/endpoint-inventory-2026-11-02.json",
+        "date": "2026-11-02",
+        "price_status": "unverified",
+        "mapping": {
+          "input": "usage.input_tokens",
+          "output": "usage.output_tokens",
+          "cache_read": "usage.input_tokens_details.cached_tokens",
+          "cache_write": "usage.input_tokens_details.cache_write_tokens",
+          "reasoning": "usage.output_tokens_details.reasoning_tokens",
+          "cost": "usage.cost"
+        }
+      },
+      "status": {
+        "configuration": "configured",
+        "adapter": "implemented",
+        "validation": "offline-tested",
+        "live": "not-established",
+        "study": "not-admitted"
+      },
+      "missing": [
+        "fresh paid authorization and aggregate budget",
+        "current price validation",
+        "same-profile live compatibility",
+        "experiment admission"
+      ]
+    },
+    {
+      "id": "tinker-unconfigured-v1",
+      "version": 1,
+      "model": {
+        "origin": null,
+        "family": null,
+        "wire_id": null,
+        "revision": null,
+        "sdk_route": null,
+        "accepted_returned_ids": []
+      },
+      "provider": {
+        "host": "tinker",
+        "upstream": null,
+        "endpoint": "https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api/v1/messages",
+        "region": null,
+        "credential_ref": "TINKER_API_KEY",
+        "credential_path": null,
+        "auth": "x-api-key",
+        "routing": {}
+      },
+      "protocol": "messages",
+      "adapter_version": "tinker-messages-v1",
+      "generation": {
+        "max_tokens": 4096,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        },
+        "temperature": 1,
+        "top_p": 1
+      },
+      "limits": {
+        "output_tokens": 4096,
+        "timeout_seconds": 45,
+        "input_bytes": 523264,
+        "output_bytes": 262144,
+        "retries": 0,
+        "redirects": false,
+        "fallback": false
+      },
+      "retention": "provider retention unverified; no server session requested",
+      "history": "full-native-profile-bound",
+      "required": [
+        "native_tools",
+        "full_native_history",
+        "local_schema_validation"
+      ],
+      "capabilities": [
+        {
+          "name": "native_tools",
+          "supported": true,
+          "evidence": "documented",
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"
+        },
+        {
+          "name": "full_native_history",
+          "supported": true,
+          "evidence": "documented",
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"
+        },
+        {
+          "name": "local_schema_validation",
+          "supported": true,
+          "evidence": "documented",
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"
+        },
+        {
+          "name": "server_strict_schemas",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"
+        },
+        {
+          "name": "encrypted_reasoning",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"
+        },
+        {
+          "name": "usage",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"
+        }
+      ],
+      "accounting": {
+        "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/",
+        "date": null,
+        "price_status": "unverified",
+        "mapping": {
+          "input": "usage.input_tokens",
+          "output": "usage.output_tokens",
+          "cache_read": "usage.cache_read_input_tokens",
+          "cache_write": "usage.cache_creation_input_tokens",
+          "reasoning": null,
+          "cost": null
+        }
+      },
+      "status": {
+        "configuration": "unconfigured",
+        "adapter": "implemented",
+        "validation": "offline-tested",
+        "live": "not-established",
+        "study": "not-admitted"
+      },
+      "missing": [
+        "fresh paid authorization and aggregate budget",
+        "current price validation",
+        "same-profile live compatibility",
+        "experiment admission",
+        "course product/access confirmation",
+        "selected model and accepted returned identities",
+        "explicit private credential binding",
+        "model-specific capabilities",
+        "retention review"
+      ]
+    },
+    {
+      "id": "gemini-unconfigured-v1",
+      "version": 1,
+      "model": {
+        "origin": null,
+        "family": null,
+        "wire_id": null,
+        "revision": null,
+        "sdk_route": null,
+        "accepted_returned_ids": []
+      },
+      "provider": {
+        "host": "gemini",
+        "upstream": null,
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "region": null,
+        "credential_ref": "GEMINI_API_KEY",
+        "credential_path": null,
+        "auth": "bearer",
+        "routing": {}
+      },
+      "protocol": "chat-completions",
+      "adapter_version": "planned",
+      "generation": {},
+      "limits": {
+        "output_tokens": 4096,
+        "timeout_seconds": 45,
+        "input_bytes": 523264,
+        "output_bytes": 262144,
+        "retries": 0,
+        "redirects": false,
+        "fallback": false
+      },
+      "retention": "provider retention unverified; no server session requested",
+      "history": "full-native-profile-bound",
+      "required": [
+        "native_tools",
+        "full_native_history",
+        "local_schema_validation"
+      ],
+      "capabilities": [
+        {
+          "name": "native_tools",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "full_native_history",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "local_schema_validation",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "server_strict_schemas",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "encrypted_reasoning",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "usage",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        }
+      ],
+      "accounting": {
+        "source": null,
+        "date": null,
+        "price_status": "unverified",
+        "mapping": {
+          "input": "usage.input_tokens",
+          "output": "usage.output_tokens",
+          "cache_read": "usage.input_tokens_details.cached_tokens",
+          "cache_write": "usage.input_tokens_details.cache_write_tokens",
+          "reasoning": "usage.output_tokens_details.reasoning_tokens",
+          "cost": null
+        }
+      },
+      "status": {
+        "configuration": "unconfigured",
+        "adapter": "planned",
+        "validation": "not-established",
+        "live": "not-established",
+        "study": "not-admitted"
+      },
+      "missing": [
+        "fresh paid authorization and aggregate budget",
+        "current price validation",
+        "same-profile live compatibility",
+        "experiment admission",
+        "course product/access confirmation",
+        "selected model and accepted returned identities",
+        "explicit private credential binding",
+        "model-specific capabilities",
+        "retention review",
+        "adapter implementation"
+      ]
+    },
+    {
+      "id": "bedrock-unconfigured-v1",
+      "version": 1,
+      "model": {
+        "origin": null,
+        "family": null,
+        "wire_id": null,
+        "revision": null,
+        "sdk_route": null,
+        "accepted_returned_ids": []
+      },
+      "provider": {
+        "host": "bedrock",
+        "upstream": null,
+        "endpoint": null,
+        "region": null,
+        "credential_ref": "AWS_PROFILE",
+        "credential_path": null,
+        "auth": "explicit-aws-context",
+        "routing": {}
+      },
+      "protocol": "unselected",
+      "adapter_version": "planned",
+      "generation": {},
+      "limits": {
+        "output_tokens": 4096,
+        "timeout_seconds": 45,
+        "input_bytes": 523264,
+        "output_bytes": 262144,
+        "retries": 0,
+        "redirects": false,
+        "fallback": false
+      },
+      "retention": "provider retention unverified; no server session requested",
+      "history": "full-native-profile-bound",
+      "required": [
+        "native_tools",
+        "full_native_history",
+        "local_schema_validation"
+      ],
+      "capabilities": [
+        {
+          "name": "native_tools",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "full_native_history",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "local_schema_validation",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "server_strict_schemas",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "encrypted_reasoning",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        },
+        {
+          "name": "usage",
+          "supported": null,
+          "evidence": "unknown",
+          "source": "docs/PROVIDER_PROFILES.md"
+        }
+      ],
+      "accounting": {
+        "source": null,
+        "date": null,
+        "price_status": "unverified",
+        "mapping": {
+          "input": "usage.input_tokens",
+          "output": "usage.output_tokens",
+          "cache_read": "usage.input_tokens_details.cached_tokens",
+          "cache_write": "usage.input_tokens_details.cache_write_tokens",
+          "reasoning": "usage.output_tokens_details.reasoning_tokens",
+          "cost": null
+        }
+      },
+      "status": {
+        "configuration": "unconfigured",
+        "adapter": "planned",
+        "validation": "not-established",
+        "live": "not-established",
+        "study": "not-admitted"
+      },
+      "missing": [
+        "fresh paid authorization and aggregate budget",
+        "current price validation",
+        "same-profile live compatibility",
+        "experiment admission",
+        "course product/access confirmation",
+        "selected model and accepted returned identities",
+        "explicit private credential binding",
+        "model-specific capabilities",
+        "region/endpoint approval",
+        "adapter implementation"
+      ]
+    }
+  ]
+}

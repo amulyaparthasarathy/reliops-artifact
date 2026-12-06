@@ -1,0 +1,28 @@
+{
+  "experiment_id": "example-only",
+  "session_id": "example-session",
+  "initialization_id": "example-initialization",
+  "episode_id": "example-episode",
+  "namespace": "p3-example",
+  "actor": "deterministic_client",
+  "phase": "p3_validation",
+  "time_floor": "1970-01-01T00:00:00+00:00",
+  "expires_at": "1970-01-01T00:00:00+00:00",
+  "capability_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "precondition_key": "0000000000000000000000000000000000000000000000000000000000000000",
+  "resources": {
+    "service_0": {
+      "kind": "Service",
+      "name": "canary",
+      "uid": "replace-with-current-service-uid",
+      "role": "stateless",
+      "labels": {},
+      "ports": {"tcp": 8080},
+      "mutable": false
+    }
+  },
+  "public_label_keys": ["app", "app.kubernetes.io/name"],
+  "prohibited_labels": [],
+  "helper_namespace": "p3-example",
+  "helper_name": "replace-with-owned-helper-name"
+}

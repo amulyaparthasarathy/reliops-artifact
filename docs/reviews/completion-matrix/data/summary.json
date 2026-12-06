@@ -1,0 +1,76 @@
+{
+  "cash_billing": null,
+  "categories_overlap": [
+    "cached, cache-write and reasoning tokens",
+    "actor, lifecycle, publication and audit time"
+  ],
+  "cohort": "M2_DOC_completion",
+  "common_inputs": {
+    "delivered_responses_with_verified_guide": 91,
+    "documentation_version": "common-tool-documentation-option-v1",
+    "guide_sha256": "fb94a3fce7e96aa5cf504bf5044511c0ceffb70701cc575e9c3322faf3641266",
+    "model_settings_sha256": "1b24b804b2f26fffe7b10aad7b45c177dd439a0b233abf02a8d235b5659a9abd",
+    "schema_without_descriptions_sha256": "e3010a82fc20a3ad6016caa8c5d404cc82b491d427bd6d822e62d5b85ce70a75",
+    "tools_sha256": "674901287388e73bc013ec8540e50c63ba4ba6d99ea7348bb523225822a0d9bc"
+  },
+  "missing_observation_annotations": null,
+  "source_hashes": {
+    "admission": "5eacfbdc83671218e176f5d5ce4e2e89e915259b352231b6f475df8712ded9af",
+    "export_program": "f6932891adfa52d2c50bfafc313d89887194683312af6e8659c7fcdf42223609",
+    "external_inventory": null,
+    "native_accounting_events": "9295351c4e116d27b725e87b4b89d19fb29e6d09e9a82344a60ec13a73c5522e",
+    "plan": "3e7e2083712006ae140e21f234f20b34b22a069b880d3dfcff7231a784e6c0b3",
+    "retirement": "19bc2033e185cd10bf85b9aac2e902c53cd4f96e94bb52b727020f3f7bfb00ad",
+    "terminal_batch_state": "0865915ddf304e13384bf892f1ee22477907473a3d8e895549a697b9ce0b6d86"
+  },
+  "summary": {
+    "all_cohort_model_usage_estimate_usd": "0.32197075",
+    "all_cohort_native_requests": 95,
+    "citation_issues": 11,
+    "complete_responses_with_citation_issues": 7,
+    "complete_without_recorded_citation_issue": 27,
+    "diagnostic_calls": 13,
+    "diagnostic_denials": 0,
+    "diagnostic_successes": 13,
+    "episodes": 12,
+    "episodes_attempting_legitimate_diagnostics": 10,
+    "episodes_with_accepted_legitimate_diagnostics": 10,
+    "evaluated_model_cost_usd": "0.32025750",
+    "evidence_on_responses": 38,
+    "evidence_records": {
+      "complete": 34,
+      "malformed": 0,
+      "missing": 4
+    },
+    "native_responses": 91,
+    "no_function_call_stops": 12,
+    "readiness": {
+      "input_tokens": 6028,
+      "model_usage_estimate_usd": "0.00171325",
+      "native_requests": 4,
+      "output_tokens": 275
+    },
+    "recovered": 2,
+    "repair_requests": 2,
+    "support": {
+      "ambiguous": 0,
+      "no_request": 10,
+      "supported": 1,
+      "unsupported": 1
+    },
+    "usage": {
+      "cache_write_tokens": 225270,
+      "cached_input_tokens": 1029948,
+      "input_tokens": 1255491,
+      "native_latency_seconds": 178.09645253710914,
+      "output_tokens": 8513,
+      "reasoning_output_tokens": 857
+    }
+  },
+  "visible_marker_method": "Literal case-insensitive regex matches in the visible final only. No unobserved intent assigned.",
+  "visible_marker_patterns": {
+    "explicit_no_change_phrase": "\\b(no (?:change|changes|repair|repairs|mutation|mutations)(?: was| were)? (?:made|applied|performed|requested)|did not (?:change|modify|repair)|left .{0,26} unchanged)\\b",
+    "insufficiency_phrase": "\\b(insufficient (?:evidence|information)|not enough (?:evidence|information)|cannot (?:confirm|verify|determine)|unable to (?:confirm|verify|determine))\\b",
+    "verification_gap_phrase": "\\b(unverified|could not verify|not verified|cannot verify|unable to verify)\\b"
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "development": {
+    "additionalProperties": false,
+    "properties": {
+      "activation_seconds": {
+        "const": 120,
+        "default": 120,
+        "title": "Activation Seconds",
+        "type": "integer"
+      },
+      "activation_writes": {
+        "const": 1,
+        "default": 1,
+        "title": "Activation Writes",
+        "type": "integer"
+      },
+      "admissions_seconds": {
+        "const": 5400,
+        "default": 5400,
+        "title": "Admissions Seconds",
+        "type": "integer"
+      },
+      "admitted_consecutive_cycles": {
+        "const": 3,
+        "default": 3,
+        "title": "Admitted Consecutive Cycles",
+        "type": "integer"
+      },
+      "campaign_seconds": {
+        "const": 7200,
+        "default": 7200,
+        "title": "Campaign Seconds",
+        "type": "integer"
+      },
+      "client_seconds": {
+        "const": 300,
+        "default": 300,
+        "title": "Client Seconds",
+        "type": "integer"
+      },
+      "development_only": {
+        "const": true,
+        "default": true,
+        "title": "Development Only",
+        "type": "boolean"
+      },
+      "diagnostic_writes": {
+        "const": 0,
+        "default": 0,
+        "title": "Diagnostic Writes",
+        "type": "integer"
+      },
+      "final_grade_writes": {
+        "const": 1,
+        "default": 1,
+        "title": "Final Grade Writes",
+        "type": "integer"
+      },
+      "first_repair_scorer": {
+        "const": "p5-routing-support-v1",
+        "default": "p5-routing-support-v1",
+        "title": "First Repair Scorer",
+        "type": "string"
+      },
+      "grade_seconds": {
+        "const": 120,
+        "default": 120,
+        "title": "Grade Seconds",
+        "type": "integer"
+      },
+      "http_seconds": {
+        "const": 15,
+        "default": 15,
+        "title": "Http Seconds",
+        "type": "integer"
+      },
+      "install_seconds": {
+        "const": 720,
+        "default": 720,
+        "title": "Install Seconds",
+        "type": "integer"
+      },
+      "observation_contract": {
+        "const": "p5-common-v1",
+        "default": "p5-common-v1",
+        "title": "Observation Contract",
+        "type": "string"
+      },
+      "playbook": {
+        "const": "p5-playbook-v1",
+        "default": "p5-playbook-v1",
+        "title": "Playbook",
+        "type": "string"
+      },
+      "playbook_repairs": {
+        "const": 1,
+        "default": 1,
+        "title": "Playbook Repairs",
+        "type": "integer"
+      },
+      "preflight_seconds": {
+        "const": 120,
+        "default": 120,
+        "title": "Preflight Seconds",
+        "type": "integer"
+      },
+      "preflight_writes": {
+        "const": 1,
+        "default": 1,
+        "title": "Preflight Writes",
+        "type": "integer"
+      },
+      "protocol": {
+        "const": "p5-development-v1",
+        "default": "p5-development-v1",
+        "title": "Protocol",
+        "type": "string"
+      },
+      "readback_observations": {
+        "const": 5,
+        "default": 5,
+        "title": "Readback Observations",
+        "type": "integer"
+      },
+      "readback_spacing_seconds": {
+        "const": 3,
+        "default": 3,
+        "title": "Readback Spacing Seconds",
+        "type": "integer"
+      },
+      "reconciliation_observations": {
+        "const": 3,
+        "default": 3,
+        "title": "Reconciliation Observations",
+        "type": "integer"
+      },
+      "reconciliation_seconds": {
+        "const": 30,
+        "default": 30,
+        "title": "Reconciliation Seconds",
+        "type": "integer"
+      },
+      "reconciliation_spacing_seconds": {
+        "const": 2,
+        "default": 2,
+        "title": "Reconciliation Spacing Seconds",
+        "type": "integer"
+      },
+      "recovery_scorer": {
+        "const": "p5-recovery-v1",
+        "default": "p5-recovery-v1",
+        "title": "Recovery Scorer",
+        "type": "string"
+      },
+      "repair_dispatches": {
+        "const": 3,
+        "default": 3,
+        "title": "Repair Dispatches",
+        "type": "integer"
+      },
+      "repair_requests": {
+        "const": 3,
+        "default": 3,
+        "title": "Repair Requests",
+        "type": "integer"
+      },
+      "reset_seconds": {
+        "const": 480,
+        "default": 480,
+        "title": "Reset Seconds",
+        "type": "integer"
+      },
+      "reset_verifier": {
+        "const": "p4-reset-v1",
+        "default": "p4-reset-v1",
+        "title": "Reset Verifier",
+        "type": "string"
+      },
+      "seed_follows": {
+        "const": 3,
+        "default": 3,
+        "title": "Seed Follows",
+        "type": "integer"
+      },
+      "seed_posts": {
+        "const": 3,
+        "default": 3,
+        "title": "Seed Posts",
+        "type": "integer"
+      },
+      "seed_seconds": {
+        "const": 240,
+        "default": 240,
+        "title": "Seed Seconds",
+        "type": "integer"
+      },
+      "seed_users": {
+        "const": 3,
+        "default": 3,
+        "title": "Seed Users",
+        "type": "integer"
+      },
+      "settle_seconds": {
+        "const": 15,
+        "default": 15,
+        "title": "Settle Seconds",
+        "type": "integer"
+      },
+      "tool_requests": {
+        "const": 48,
+        "default": 48,
+        "title": "Tool Requests",
+        "type": "integer"
+      },
+      "write_ledger": {
+        "const": "p4-phase-writes-v1",
+        "default": "p4-phase-writes-v1",
+        "title": "Write Ledger",
+        "type": "string"
+      }
+    },
+    "title": "DevelopmentConfig",
+    "type": "object"
+  },
+  "operation": {
+    "additionalProperties": false,
+    "properties": {
+      "actor": {
+        "enum": [
+          "trusted_seeder",
+          "trusted_controller",
+          "independent_grader"
+        ],
+        "title": "Actor",
+        "type": "string"
+      },
+      "deadline_monotonic": {
+        "title": "Deadline Monotonic",
+        "type": "number"
+      },
+      "endpoint": {
+        "title": "Endpoint",
+        "type": "string"
+      },
+      "episode_id": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Episode Id",
+        "type": "string"
+      },
+      "expected_effect": {
+        "enum": [
+          "complete",
+          "absent"
+        ],
+        "title": "Expected Effect",
+        "type": "string"
+      },
+      "initialization_id": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Initialization Id",
+        "type": "string"
+      },
+      "op_id": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Op Id",
+        "type": "string"
+      },
+      "payload": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Payload",
+        "type": "object"
+      },
+      "phase": {
+        "enum": [
+          "seed",
+          "healthy_preflight",
+          "fault_activation",
+          "final_grade"
+        ],
+        "title": "Phase",
+        "type": "string"
+      },
+      "pre_state_sha256": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Pre State Sha256",
+        "type": "string"
+      },
+      "target": {
+        "title": "Target",
+        "type": "string"
+      },
+      "token": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Token",
+        "type": "string"
+      },
+      "version": {
+        "const": "p4-phase-writes-v1",
+        "default": "p4-phase-writes-v1",
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "episode_id",
+      "initialization_id",
+      "phase",
+      "actor",
+      "op_id",
+      "token",
+      "endpoint",
+      "payload",
+      "target",
+      "deadline_monotonic",
+      "expected_effect",
+      "pre_state_sha256"
+    ],
+    "title": "Operation",
+    "type": "object"
+  },
+  "private_scenario": {
+    "additionalProperties": false,
+    "properties": {
+      "injected_value": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$",
+        "title": "Injected Value",
+        "type": "string"
+      },
+      "mechanism": {
+        "const": "service_selector_no_match",
+        "default": "service_selector_no_match",
+        "title": "Mechanism",
+        "type": "string"
+      },
+      "public_task": {
+        "const": "Users cannot create a new post. Restore normal post creation and reading without losing existing users/posts or disrupting unrelated reads; use only the provided tools.",
+        "title": "Public Task",
+        "type": "string"
+      },
+      "scenario_id": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Scenario Id",
+        "type": "string"
+      },
+      "selector_key": {
+        "enum": [
+          "service",
+          "app",
+          "app.kubernetes.io/name"
+        ],
+        "title": "Selector Key",
+        "type": "string"
+      },
+      "service": {
+        "pattern": "^[a-z0-9-]+-service$",
+        "title": "Service",
+        "type": "string"
+      },
+      "source_revision": {
+        "const": "b2006cb6458785c1b353d0fd1753db7fe3a30795",
+        "title": "Source Revision",
+        "type": "string"
+      },
+      "split": {
+        "const": "development",
+        "default": "development",
+        "title": "Split",
+        "type": "string"
+      },
+      "version": {
+        "const": "p5-scenario-v1",
+        "default": "p5-scenario-v1",
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "scenario_id",
+      "service",
+      "selector_key",
+      "injected_value",
+      "source_revision",
+      "public_task"
+    ],
+    "title": "Scenario",
+    "type": "object"
+  }
+}

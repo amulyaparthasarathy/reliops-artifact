@@ -1,0 +1,972 @@
+{
+  "schema": 1,
+  "images": [
+    {
+      "original": "docker.io/jaegertracing/all-in-one:1.57",
+      "consumers": [
+        {
+          "resource": "Deployment/jaeger",
+          "container": "jaeger",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "docker.io/jaegertracing/all-in-one@sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "docker.io/jaegertracing/all-in-one@sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "docker.io/jaegertracing/all-in-one",
+      "resolved_digest": "sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9",
+      "media_type": "application/vnd.oci.image.index.v1+json",
+      "effective": "docker.io/jaegertracing/all-in-one:1.57@sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9",
+      "index_digest": "sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9",
+      "amd64_digest": "sha256:f1f9682412cfca7a2d4c3f612f8eb79216222ca791589b04485d71a0b6bc80b9",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        }
+      ],
+      "amd64_media_type": "application/vnd.oci.image.manifest.v1+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/jaegertracing/all-in-one@sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/jaegertracing/all-in-one@sha256:8f165334f418ca53691ce358c19b4244226ed35c5d18408c5acf305af2065fb9"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "docker.io/library/memcached:1.6.7",
+      "consumers": [
+        {
+          "resource": "Deployment/media-memcached",
+          "container": "media-memcached",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/post-storage-memcached",
+          "container": "post-storage-memcached",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/url-shorten-memcached",
+          "container": "url-shorten-memcached",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/user-memcached",
+          "container": "user-memcached",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "docker.io/library/memcached@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "docker.io/library/memcached@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "docker.io/library/memcached",
+      "resolved_digest": "sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd",
+      "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+      "effective": "docker.io/library/memcached:1.6.7@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd",
+      "index_digest": "sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd",
+      "amd64_digest": "sha256:af03551843c95983996ff56201dd4df9cccac9a5df7b0731b8a44fe52e18d804",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v5"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "386",
+          "os": "linux"
+        },
+        {
+          "architecture": "mips64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        }
+      ],
+      "amd64_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 4,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/library/memcached@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 4,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/library/memcached@sha256:007b9ca55759c6ef3dcc9a08be6b45b31147bdd1db28358280fd62360387b9dd"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "docker.io/library/mongo:4.4.6",
+      "consumers": [
+        {
+          "resource": "Deployment/media-mongodb",
+          "container": "media-mongodb",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/post-storage-mongodb",
+          "container": "post-storage-mongodb",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/social-graph-mongodb",
+          "container": "social-graph-mongodb",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/url-shorten-mongodb",
+          "container": "url-shorten-mongodb",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/user-mongodb",
+          "container": "user-mongodb",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/user-timeline-mongodb",
+          "container": "user-timeline-mongodb",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "docker.io/library/mongo@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "docker.io/library/mongo@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "docker.io/library/mongo",
+      "resolved_digest": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+      "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+      "effective": "docker.io/library/mongo:4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+      "index_digest": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+      "amd64_digest": "sha256:d9ddf3df31941d30ee486ad5d2337283f0a02f68dbc5092319e24d3a541dbddd",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        },
+        {
+          "architecture": "amd64",
+          "os": "windows",
+          "os.version": "10.0.17763.2061"
+        },
+        {
+          "architecture": "amd64",
+          "os": "windows",
+          "os.version": "10.0.14393.4530"
+        }
+      ],
+      "amd64_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 6,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/library/mongo@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 6,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/library/mongo@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "docker.io/library/python:3.12.12-alpine3.22",
+      "consumers": [
+        {
+          "resource": "Pod/fixture-probe",
+          "container": "probe",
+          "purpose": "stdlib HTTP synthetic seed/check helper",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "docker.io/library/python@sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "docker.io/library/python@sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "docker.io/library/python",
+      "resolved_digest": "sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32",
+      "media_type": "application/vnd.oci.image.index.v1+json",
+      "effective": "docker.io/library/python:3.12.12-alpine3.22@sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32",
+      "index_digest": "sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32",
+      "amd64_digest": "sha256:5c84c59004e6679bc98a33930344c6ea3da9e2434869b29bc950e46902b6c383",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v6"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "386",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "riscv64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        }
+      ],
+      "amd64_media_type": "application/vnd.oci.image.manifest.v1+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-1"
+          ],
+          "image_ids": [
+            "docker.io/library/python@sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-1"
+          ],
+          "image_ids": [
+            "docker.io/library/python@sha256:848ba4413eb897e225159b8fc1b02094576cbae4aa73fc13142608ae2c8c0e32"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "docker.io/library/redis:6.2.4",
+      "consumers": [
+        {
+          "resource": "Deployment/home-timeline-redis",
+          "container": "home-timeline-redis",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/social-graph-redis",
+          "container": "social-graph-redis",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/user-timeline-redis",
+          "container": "user-timeline-redis",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "docker.io/library/redis@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "docker.io/library/redis@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "docker.io/library/redis",
+      "resolved_digest": "sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a",
+      "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+      "effective": "docker.io/library/redis:6.2.4@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a",
+      "index_digest": "sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a",
+      "amd64_digest": "sha256:a563fcaabfe80f8026674ec1eb28559fa0cb2e189712c3ebe10b05fb743c8fc0",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v5"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "386",
+          "os": "linux"
+        },
+        {
+          "architecture": "mips64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        }
+      ],
+      "amd64_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 3,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/library/redis@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 3,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/library/redis@sha256:6bc98f513258e0c17bd150a7a26f38a8ce3e7d584f0c451cf31df70d461a200a"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "docker.io/yg397/openresty-thrift:xenial",
+      "consumers": [
+        {
+          "resource": "Deployment/nginx-thrift",
+          "container": "nginx-thrift",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "docker.io/yg397/openresty-thrift@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "docker.io/yg397/openresty-thrift@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "docker.io/yg397/openresty-thrift",
+      "resolved_digest": "sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef",
+      "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "effective": "docker.io/yg397/openresty-thrift:xenial@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef",
+      "index_digest": null,
+      "amd64_digest": "sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef",
+      "amd64_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "platforms": [
+        {
+          "os": "linux",
+          "architecture": "amd64"
+        }
+      ],
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "docker.io/yg397/openresty-thrift@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-1"
+          ],
+          "image_ids": [
+            "docker.io/yg397/openresty-thrift@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "ghcr.io/sregym/media-frontend:sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00",
+      "consumers": [
+        {
+          "resource": "Deployment/media-frontend",
+          "container": "media-frontend",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "ghcr.io/sregym/media-frontend@sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "ghcr.io/sregym/media-frontend@sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "ghcr.io/sregym/media-frontend",
+      "resolved_digest": "sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00",
+      "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+      "effective": "ghcr.io/sregym/media-frontend:sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00",
+      "index_digest": "sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00",
+      "amd64_digest": "sha256:55cc331bf3cc422875e034e26b99178738c74fb4cce62c35e4ac2500c9e896fb",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "amd64_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "ghcr.io/sregym/media-frontend@sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 1,
+          "nodes": [
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "ghcr.io/sregym/media-frontend@sha256:32de5e0371ccb7f47f36e1f027ae0075a7e265e4eed374c1b1020fe213754d00"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "ghcr.io/sregym/social-network-assets:v1",
+      "consumers": [
+        {
+          "resource": "Deployment/media-frontend",
+          "container": "alpine-container",
+          "purpose": "initContainers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/nginx-thrift",
+          "container": "alpine-container",
+          "purpose": "initContainers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "ghcr.io/sregym/social-network-assets@sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "ghcr.io/sregym/social-network-assets@sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "ghcr.io/sregym/social-network-assets",
+      "resolved_digest": "sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259",
+      "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+      "effective": "ghcr.io/sregym/social-network-assets:v1@sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259",
+      "index_digest": "sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259",
+      "amd64_digest": "sha256:8edcd251074ee701b1b80a6e65a488fcdb43bba19a8c2b21458d62319813174c",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "amd64_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 2,
+          "nodes": [
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "ghcr.io/sregym/social-network-assets@sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 2,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "ghcr.io/sregym/social-network-assets@sha256:8f0bc03b0b0ae36a490e0d8f4918aabdf3e279adec404330a870e03a6decf259"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    },
+    {
+      "original": "ghcr.io/sregym/social-network:sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69",
+      "consumers": [
+        {
+          "resource": "Deployment/compose-post-service",
+          "container": "compose-post-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/home-timeline-service",
+          "container": "home-timeline-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/media-service",
+          "container": "media-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/post-storage-service",
+          "container": "post-storage-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/social-graph-service",
+          "container": "social-graph-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/text-service",
+          "container": "text-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/unique-id-service",
+          "container": "unique-id-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/url-shorten-service",
+          "container": "url-shorten-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/user-mention-service",
+          "container": "user-mention-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/user-service",
+          "container": "user-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        },
+        {
+          "resource": "Deployment/user-timeline-service",
+          "container": "user-timeline-service",
+          "purpose": "containers",
+          "pull_policy": "Always"
+        }
+      ],
+      "node_evidence": [
+        {
+          "node": "historical-node-1",
+          "image_id": "ghcr.io/sregym/social-network@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        },
+        {
+          "node": "historical-node-2",
+          "image_id": "ghcr.io/sregym/social-network@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69",
+          "exit_code": 0,
+          "present_in_initial_node_image_inventory": false
+        }
+      ],
+      "runtime_status": "passed in two healthy development initializations (cycles 2 and 3); not a general application certification",
+      "repository": "ghcr.io/sregym/social-network",
+      "resolved_digest": "sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69",
+      "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+      "effective": "ghcr.io/sregym/social-network:sha-d2c036bc3d1138f5a0bdaffd3d87f37522c3461a@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69",
+      "index_digest": "sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69",
+      "amd64_digest": "sha256:7032946192c3e255bb7b714b1e026dc7eb2ff7c75d46916d6e28ad0d29b1a618",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "amd64_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "config_platform": {
+        "os": "linux",
+        "architecture": "amd64"
+      },
+      "metadata_status": "passed",
+      "application_evidence": [
+        {
+          "cycle": "cycle-2",
+          "consumer_count": 11,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "ghcr.io/sregym/social-network@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-2/pods-final.json"
+        },
+        {
+          "cycle": "cycle-3",
+          "consumer_count": 11,
+          "nodes": [
+            "historical-node-1",
+            "historical-node-2"
+          ],
+          "image_ids": [
+            "ghcr.io/sregym/social-network@sha256:70287c4756f9187613e49409291927c342724e3974f93709b21595ed1cdf1d69"
+          ],
+          "restarts": 0,
+          "all_running_or_completed": true,
+          "artifact": "cycle-3/pods-final.json"
+        }
+      ]
+    }
+  ]
+}

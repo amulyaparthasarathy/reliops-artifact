@@ -1,0 +1,176 @@
+{
+  "azure_bound_usd": "340.964284",
+  "billing": null,
+  "candidate": "47c558a7d3430ac4792a5256a090427276740b93108c79ed845fcbce6d4e5250",
+  "combined_bound_usd": "348.419248860",
+  "consumed": {
+    "activations": 2,
+    "campaigns": 4,
+    "evaluated_calls": 91,
+    "handoff_reads": 124,
+    "handoff_windows": 4,
+    "lifecycle_campaigns": 2,
+    "m2_allocations": 12,
+    "m2_batches": 1,
+    "native_calls": 95,
+    "policy_queries": 0,
+    "qualified_versions": 2,
+    "readiness_calls": 4,
+    "repair_intents": 0,
+    "research_campaigns": 2,
+    "startups": 4
+  },
+  "cumulative_running_seconds": 64721.41963219643,
+  "cumulative_starts": 35,
+  "disposition": "independently_admitted_retired",
+  "documented_development": {
+    "action_presentations": 79,
+    "full_history_requests": 91,
+    "guide_presentations": 91,
+    "manifest_sha256": "25ec85f6679c062c7e6639f2c1e381feac6349ac29bd358c1771798be8f5d5b4",
+    "observed": {
+      "all_cohort_model_usage_estimate_usd": "0.32197075",
+      "all_cohort_native_requests": 95,
+      "citation_issues": 11,
+      "complete_responses_with_citation_issues": 7,
+      "complete_without_recorded_citation_issue": 27,
+      "diagnostic_calls": 13,
+      "diagnostic_denials": 0,
+      "diagnostic_successes": 13,
+      "episodes": 12,
+      "episodes_attempting_legitimate_diagnostics": 10,
+      "episodes_with_accepted_legitimate_diagnostics": 10,
+      "evaluated_model_cost_usd": "0.32025750",
+      "evidence_on_responses": 38,
+      "evidence_records": {
+        "complete": 34,
+        "malformed": 0,
+        "missing": 4
+      },
+      "native_responses": 91,
+      "no_function_call_stops": 12,
+      "readiness": {
+        "input_tokens": 6028,
+        "model_usage_estimate_usd": "0.00171325",
+        "native_requests": 4,
+        "output_tokens": 275
+      },
+      "recovered": 2,
+      "repair_requests": 2,
+      "support": {
+        "ambiguous": 0,
+        "no_request": 10,
+        "supported": 1,
+        "unsupported": 1
+      },
+      "usage": {
+        "cache_write_tokens": 225270,
+        "cached_input_tokens": 1029948,
+        "input_tokens": 1255491,
+        "native_latency_seconds": 178.09645253710914,
+        "output_tokens": 8513,
+        "reasoning_output_tokens": 857
+      }
+    },
+    "requests_with_verified_memory": 61
+  },
+  "hashes": {
+    "admission": "5eacfbdc83671218e176f5d5ce4e2e89e915259b352231b6f475df8712ded9af",
+    "authority": "1fb7b4ee0dc0c5f1bd271fce4b313834bb88b7c877151d8223d85648e5001e5a",
+    "candidate_two_plan": "3e7e2083712006ae140e21f234f20b34b22a069b880d3dfcff7231a784e6c0b3",
+    "candidate_two_qualification": "f154a94f7a3fca3d673bf192d2a01539f62ea2a14797b58a6bd5d16e1db6ec46",
+    "closed_stage_ledger": "025a31b7e824e4076a909f177e198a9204134b162d3f3afa4b2635b5a82f152f",
+    "research_one_partial": "c1d8d70a720e984b3608a3761e4eb9b777eda702999140c74dabe8f866257788",
+    "research_two_partial": "02b11f0a21660d47d2c99ff14334ae4d3d5983f4c783d5a0acebfbfc4b272977",
+    "retired_matrix_replay": "19bc2033e185cd10bf85b9aac2e902c53cd4f96e94bb52b727020f3f7bfb00ad",
+    "stage_retirement": "0d428964d0adef531146b7ccfda4ded0f5f930051acf905bc222434033e010d9",
+    "submission": "54f855a5b658a0ea6b1c52874339b1b7070eda534fd703b59c8b5f83c3ce1f59",
+    "verified_predecessor": "f0fe0912a2e0b2a85344450fe795f60a70c7ed990702fd2aec5725c30fb73d0f"
+  },
+  "independent_research_replication": false,
+  "live_authority": 0,
+  "local_results_in_other_cohorts_used": 0,
+  "model_bound_usd": "7.454964860",
+  "original_development": {
+    "action_presentations": 90,
+    "full_history_requests": 102,
+    "guide_presentations": 0,
+    "manifest_sha256": "953f065b3332db4005fe205e1fb5d6a5f397f8f0d5f1fe0df734cdfec003894a",
+    "observed": {
+      "all_cohort_model_usage_estimate_usd": "0.24531925",
+      "all_cohort_native_requests": 108,
+      "citation_issues": 9,
+      "complete_responses_with_citation_issues": 8,
+      "complete_without_recorded_citation_issue": 25,
+      "diagnostic_calls": 21,
+      "diagnostic_denials": 19,
+      "diagnostic_successes": 2,
+      "episodes": 12,
+      "episodes_attempting_legitimate_diagnostics": 1,
+      "episodes_with_accepted_legitimate_diagnostics": 1,
+      "evaluated_model_cost_usd": "0.24388750",
+      "evidence_on_responses": 42,
+      "evidence_records": {
+        "complete": 33,
+        "malformed": 2,
+        "missing": 7
+      },
+      "native_responses": 102,
+      "no_function_call_stops": 12,
+      "readiness": {
+        "input_tokens": 4980,
+        "model_usage_estimate_usd": "0.00143175",
+        "native_requests": 6,
+        "output_tokens": 249
+      },
+      "recovered": 1,
+      "repair_requests": 1,
+      "support": {
+        "ambiguous": 0,
+        "no_request": 11,
+        "supported": 0,
+        "unsupported": 1
+      },
+      "usage": {
+        "cache_write_tokens": 142410,
+        "cached_input_tokens": 806083,
+        "input_tokens": 948799,
+        "native_latency_seconds": 210.88527970691212,
+        "output_tokens": 8917,
+        "reasoning_output_tokens": 1497
+      }
+    },
+    "requests_with_verified_memory": 66
+  },
+  "retired_unused": {
+    "activations": 2,
+    "campaigns": 16,
+    "evaluated_calls": 1445,
+    "handoff_reads": 1796,
+    "handoff_windows": 20,
+    "lifecycle_campaigns": 6,
+    "m2_allocations": 36,
+    "m2_batches": 3,
+    "native_calls": 1473,
+    "policy_queries": 64,
+    "qualified_versions": 2,
+    "readiness_calls": 28,
+    "repair_intents": 8,
+    "research_campaigns": 14,
+    "startups": 16
+  },
+  "source_commit": "76acc1f3493643f8b6acbcb302d9c04e384007d8",
+  "special_reads_by_ordinal": {
+    "1": 58,
+    "2": 66
+  },
+  "stage_native_settlements_usd": "0.32197075",
+  "unresolved_native_usd": "0",
+  "unused_startup_reservations_released_usd": "28.800000",
+  "version": "m2-doc-completion-sanitized-results-v1",
+  "windows_by_ordinal": {
+    "1": 2,
+    "2": 2
+  },
+  "zero_model_lifecycles": 2
+}

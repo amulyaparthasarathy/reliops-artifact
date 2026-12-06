@@ -1,0 +1,70 @@
+name: Offline reader
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      READER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PR_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.READER_SHA }}
+          persist-credentials: false
+      - name: Verify head and prepare runner
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$READER_SHA"
+          test "$(uname -m)" = '${{ matrix.arch }}'
+          echo "Checkout $(git rev-parse HEAD), PR head $PR_HEAD, run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"
+          if ! command -v bwrap >/dev/null || ! /usr/bin/python3.12 -c 'import ensurepip'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap python3.12-venv
+          fi
+          if ! unshare -Urn true; then
+            # Allow user namespaces for the isolation tool on this ephemeral VM.
+            cat > "$RUNNER_TEMP/reliops-ci-unshare" <<'PROFILE'
+          abi <abi/4.0>,
+          profile reliops-ci-unshare /usr/bin/unshare flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+            sudo apparmor_parser -r "$RUNNER_TEMP/reliops-ci-unshare"
+          fi
+          unshare -Urn true
+      - name: Download pinned public wheels
+        run: |
+          /usr/bin/python3.12 -m venv "$RUNNER_TEMP/download"
+          "$RUNNER_TEMP/download/bin/python" -m pip download --only-binary=:all: \
+            -d "$RUNNER_TEMP/wheels" -r requirements-reader.lock
+      - name: Install and run the isolated reader
+        id: verify
+        run: bash reproducibility/verify-export.sh "$READER_SHA" "$RUNNER_TEMP/wheels" "$RUNNER_TEMP/reader"
+      - name: Record results and select figures
+        if: ${{ !cancelled() && steps.verify.outcome != 'skipped' }}
+        run: |
+          "$RUNNER_TEMP/reader/venv/bin/python" -IB reproducibility/hosted-results.py \
+            "$RUNNER_TEMP/reader/results" "$RUNNER_TEMP/reader-report"
+      - name: Retain selected reader evidence
+        if: ${{ !cancelled() && steps.verify.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reader-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reader-report/
+          retention-days: 14
+          if-no-files-found: error

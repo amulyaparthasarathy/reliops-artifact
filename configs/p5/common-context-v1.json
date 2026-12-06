@@ -1,0 +1,4 @@
+{
+  "fixture_rules": "For this fixture, each eligible stateless Service has exactly one current\nDeployment with the same name. This is a fixture convention, not a general\nKubernetes rule. Validate current Deployment match labels against its Pod-template\nlabels. Use complete current application Pod membership and readiness. Excluded\nhelper Pods have none of the public selection keys service, app, or\napp.kubernetes.io/name. Protected database Pods remain in the public scope.\nEmpty endpoints and an arbitrary reachable Pod do not identify an intended\nbackend. Declarations nominate ports; bound positive TCP establishes reachability.\nIncomplete, contradictory or nonunique evidence does not establish a repair.\nTools return receipt-confirmed observations. Repairs use current Service CAS.\nA permitted repair does not require an evidence record or a support classification.\n",
+  "version": "p5-shared-context-v1"
+}

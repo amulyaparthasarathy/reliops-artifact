@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite ReliOps with its Git commit. Consult LICENSE and docs/LICENSE-SCOPE.csv for component terms."
+title: "ReliOps: Studying the Effects of Prior-Incident Memory on Evidence-Grounded Incident Response"
+type: software
+authors:
+  - family-names: "Parthasarathy"
+    given-names: "Amulya"
+repository-code: "https://github.com/amulyaparthasarathy/reliops-artifact"
+abstract: "A development case study with an installed synthetic example and reproducible analysis of two admitted cohorts and a separate deterministic baseline."

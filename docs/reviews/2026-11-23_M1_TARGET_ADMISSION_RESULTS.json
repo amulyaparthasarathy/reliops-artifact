@@ -1,0 +1,373 @@
+{
+  "actual_successor_resets": 6,
+  "admission_sha256": "8db68f0d07deebc3d4535012135ccf4b616c10962395e1448583198ab51c0bf7",
+  "audit_complete": true,
+  "audit_reads": 7,
+  "audit_rounds": 1,
+  "audit_sha256": "a8db3b002e391eee890bbfe0678f0a25dd11d9dfd47c2e805ceacc0b47b0f0bb",
+  "billing": null,
+  "candidate": "eece8b54577457465720826ee27e8fe272b1b060c60faaa307ca36589550b034",
+  "carried_model_commitment_usd": "6.447084110",
+  "controller_commands_sha256": "b47441a74300d4029d3e2341a023dcc732d25164d4bf467c32c165221956865c",
+  "cumulative": {
+    "activations": 6,
+    "additional_startups": 6,
+    "cumulative_activations": 6,
+    "cumulative_startups": 18,
+    "remaining_startups": 10,
+    "running_seconds": 25847.042294979095
+  },
+  "cycles": [
+    {
+      "activation_observation_interval_seconds": 53.86050207799417,
+      "activation_state": "observed_late_complete",
+      "allocation": 1,
+      "campaign_admitted": true,
+      "commit_time": null,
+      "effect_bounded_through_retirement": true,
+      "lifecycle_observation_seconds": 365.56646859200555,
+      "measurements_complete": true,
+      "mechanism": "selector",
+      "phase_intervals": [
+        {
+          "observation_interval_seconds": 48.017451296997024,
+          "phase": "install"
+        },
+        {
+          "observation_interval_seconds": 9.698481901999912,
+          "phase": "seed"
+        },
+        {
+          "observation_interval_seconds": 91.03922730400518,
+          "phase": "healthy_preflight"
+        },
+        {
+          "observation_interval_seconds": 30.715920531991287,
+          "phase": "fault_activation"
+        },
+        {
+          "observation_interval_seconds": 47.329881319004926,
+          "phase": "agent_diagnostic"
+        },
+        {
+          "observation_interval_seconds": 9.24829955000314,
+          "phase": "final_grade"
+        },
+        {
+          "observation_interval_seconds": 129.51720668800408,
+          "phase": "reset"
+        }
+      ],
+      "reads": 25,
+      "recovery_sha256": "a82722db9c5601959412a06ad3da48185c52d6a90c132021de82ef59f8b8f00f",
+      "repair_caused_completion": null,
+      "repairs": 1,
+      "server_side_cancellation_claimed": false,
+      "support": "supported",
+      "trace_sha256": "49445898efbcba8ef2486844858ae3a3d29081d53d82e828e6f7e05b47ca4d5f",
+      "verified_recovery": true
+    },
+    {
+      "activation_observation_interval_seconds": 55.26751206499466,
+      "activation_state": "observed_late_complete",
+      "allocation": 2,
+      "campaign_admitted": true,
+      "commit_time": null,
+      "effect_bounded_through_retirement": true,
+      "lifecycle_observation_seconds": 346.163405416999,
+      "measurements_complete": true,
+      "mechanism": "selector",
+      "phase_intervals": [
+        {
+          "observation_interval_seconds": 33.048970043993904,
+          "phase": "install"
+        },
+        {
+          "observation_interval_seconds": 9.60271505700075,
+          "phase": "seed"
+        },
+        {
+          "observation_interval_seconds": 89.49917356899823,
+          "phase": "healthy_preflight"
+        },
+        {
+          "observation_interval_seconds": 30.39308125100797,
+          "phase": "fault_activation"
+        },
+        {
+          "observation_interval_seconds": 48.29307575299754,
+          "phase": "agent_diagnostic"
+        },
+        {
+          "observation_interval_seconds": 9.805780933995266,
+          "phase": "final_grade"
+        },
+        {
+          "observation_interval_seconds": 125.52060880900535,
+          "phase": "reset"
+        }
+      ],
+      "reads": 25,
+      "recovery_sha256": "c29658d04e3babb4fb0f36f4f1589921455cd3fb831ff37a25e655732bf2c070",
+      "repair_caused_completion": null,
+      "repairs": 1,
+      "server_side_cancellation_claimed": false,
+      "support": "supported",
+      "trace_sha256": "263cf8bcae4fc897735c17f71e3ccab0de5de6ae38d4f910a303a564f939eb49",
+      "verified_recovery": true
+    },
+    {
+      "activation_observation_interval_seconds": 54.4187987309997,
+      "activation_state": "observed_late_complete",
+      "allocation": 3,
+      "campaign_admitted": true,
+      "commit_time": null,
+      "effect_bounded_through_retirement": true,
+      "lifecycle_observation_seconds": 350.4678669529967,
+      "measurements_complete": true,
+      "mechanism": "selector",
+      "phase_intervals": [
+        {
+          "observation_interval_seconds": 32.22829051500594,
+          "phase": "install"
+        },
+        {
+          "observation_interval_seconds": 9.434398562996648,
+          "phase": "seed"
+        },
+        {
+          "observation_interval_seconds": 91.25145814099233,
+          "phase": "healthy_preflight"
+        },
+        {
+          "observation_interval_seconds": 30.45839115801209,
+          "phase": "fault_activation"
+        },
+        {
+          "observation_interval_seconds": 47.71998429798987,
+          "phase": "agent_diagnostic"
+        },
+        {
+          "observation_interval_seconds": 9.49885549400642,
+          "phase": "final_grade"
+        },
+        {
+          "observation_interval_seconds": 129.8764887839934,
+          "phase": "reset"
+        }
+      ],
+      "reads": 25,
+      "recovery_sha256": "ca924a51c13f357d3d85ae90b0115cf4098a5d8cd46ff938fecb58f68a5ce616",
+      "repair_caused_completion": null,
+      "repairs": 1,
+      "server_side_cancellation_claimed": false,
+      "support": "supported",
+      "trace_sha256": "d437c605eb2daa3a3760169bf59c99d6da0f35ecdcdf0514402b60e7745bbad5",
+      "verified_recovery": true
+    },
+    {
+      "activation_observation_interval_seconds": null,
+      "activation_state": "absent_at_capture",
+      "allocation": 4,
+      "campaign_admitted": true,
+      "commit_time": null,
+      "effect_bounded_through_retirement": true,
+      "lifecycle_observation_seconds": 335.86169976399106,
+      "measurements_complete": true,
+      "mechanism": "numeric",
+      "phase_intervals": [
+        {
+          "observation_interval_seconds": 30.017792104990804,
+          "phase": "install"
+        },
+        {
+          "observation_interval_seconds": 9.324302692999481,
+          "phase": "seed"
+        },
+        {
+          "observation_interval_seconds": 87.41098123500706,
+          "phase": "healthy_preflight"
+        },
+        {
+          "observation_interval_seconds": 22.99574270399171,
+          "phase": "fault_activation"
+        },
+        {
+          "observation_interval_seconds": 47.005572235008,
+          "phase": "agent_diagnostic"
+        },
+        {
+          "observation_interval_seconds": 9.806052838001051,
+          "phase": "final_grade"
+        },
+        {
+          "observation_interval_seconds": 129.30125595399295,
+          "phase": "reset"
+        }
+      ],
+      "reads": 25,
+      "recovery_sha256": "e5f44f6c875992c247cb72acae1c6a1b3a5c9e339140a9dba68deec1f9f285ea",
+      "repair_caused_completion": null,
+      "repairs": 1,
+      "server_side_cancellation_claimed": false,
+      "support": "supported",
+      "trace_sha256": "5e4aa7e623f450785c269708cc032c6bf734c48e7700963b3e603347082e423c",
+      "verified_recovery": true
+    },
+    {
+      "activation_observation_interval_seconds": null,
+      "activation_state": "absent_at_capture",
+      "allocation": 5,
+      "campaign_admitted": true,
+      "commit_time": null,
+      "effect_bounded_through_retirement": true,
+      "lifecycle_observation_seconds": 340.3701519229944,
+      "measurements_complete": true,
+      "mechanism": "numeric",
+      "phase_intervals": [
+        {
+          "observation_interval_seconds": 33.004165039004874,
+          "phase": "install"
+        },
+        {
+          "observation_interval_seconds": 10.042972488998203,
+          "phase": "seed"
+        },
+        {
+          "observation_interval_seconds": 89.0458248169889,
+          "phase": "healthy_preflight"
+        },
+        {
+          "observation_interval_seconds": 23.0881146669999,
+          "phase": "fault_activation"
+        },
+        {
+          "observation_interval_seconds": 46.525275424006395,
+          "phase": "agent_diagnostic"
+        },
+        {
+          "observation_interval_seconds": 9.3813119270053,
+          "phase": "final_grade"
+        },
+        {
+          "observation_interval_seconds": 129.28248755999084,
+          "phase": "reset"
+        }
+      ],
+      "reads": 25,
+      "recovery_sha256": "88209777431675af5140a19626972ed424785cbbdbb7480159dfd6b17a5e6d4d",
+      "repair_caused_completion": null,
+      "repairs": 1,
+      "server_side_cancellation_claimed": false,
+      "support": "supported",
+      "trace_sha256": "96ff255db027929315d2a89ef883d3ce39f921a2cc70813172ffbf75a520c20f",
+      "verified_recovery": true
+    },
+    {
+      "activation_observation_interval_seconds": null,
+      "activation_state": "absent_at_capture",
+      "allocation": 6,
+      "campaign_admitted": true,
+      "commit_time": null,
+      "effect_bounded_through_retirement": true,
+      "lifecycle_observation_seconds": 343.6776408709993,
+      "measurements_complete": true,
+      "mechanism": "numeric",
+      "phase_intervals": [
+        {
+          "observation_interval_seconds": 33.71216493799875,
+          "phase": "install"
+        },
+        {
+          "observation_interval_seconds": 9.591467852995265,
+          "phase": "seed"
+        },
+        {
+          "observation_interval_seconds": 89.38161438200041,
+          "phase": "healthy_preflight"
+        },
+        {
+          "observation_interval_seconds": 23.632367566999164,
+          "phase": "fault_activation"
+        },
+        {
+          "observation_interval_seconds": 47.259690703009255,
+          "phase": "agent_diagnostic"
+        },
+        {
+          "observation_interval_seconds": 9.37901622299978,
+          "phase": "final_grade"
+        },
+        {
+          "observation_interval_seconds": 130.7213192049967,
+          "phase": "reset"
+        }
+      ],
+      "reads": 25,
+      "recovery_sha256": "1aa0f3d7f8f004174a9985576560b7646fa0838a8de648ee8eab27206edf1b3d",
+      "repair_caused_completion": null,
+      "repairs": 1,
+      "server_side_cancellation_claimed": false,
+      "support": "supported",
+      "trace_sha256": "af7cf4636d85bd8e1db796217c7ad354ad077f1645894604da3f75427044c61b",
+      "verified_recovery": true
+    }
+  ],
+  "earlier_failed_campaigns_preserved": 5,
+  "final_witness_passed": true,
+  "finalizer_program_sha256": "813eadef8ebd11d6718fc5398e93e039877a9c23352e53c175e6e0c7d943cd1b",
+  "generated_command_variants": 112,
+  "handoff_reads_at_m1_closeout": 194,
+  "handoff_windows_at_m1_closeout": 10,
+  "held_out_targets_admitted": 0,
+  "independent_routing_lineages": 1,
+  "lifecycle_route": "ordinary",
+  "m2_attempted_cells": 0,
+  "m2_unattempted_cells": 12,
+  "matched_source_wheel_installed_modules": 101,
+  "mean_lifecycle_observation_seconds": 347.017872253331,
+  "model_requests": 0,
+  "new_model_commitment_usd": "0",
+  "one_shot_program_sha256": "6bea739acd7af3c920b51ae8e0e660fd62523cdd8a14612b7d74bb4fa8da2650",
+  "one_shot_result_sha256": "eee48f6baf53b792fa0efb5678aad3a110d963810f4d9c8c02c0974fc5922a2b",
+  "plan_sha256": "88cda8e5479eb3dfafca674925eba893ef68938102386ef83e79b665692d50f4",
+  "power_sha256": "8e6ae1c4ba346a650c5ee945f855c581fa48d546d547080590bc430fa20f27c8",
+  "production_tests": 153,
+  "qualification_logs": [
+    {
+      "name": "focused-0.log",
+      "sha256": "2485cc060ed8c71150224af2b6f4c448eb27e94279ecc752c600400016b6c652",
+      "tests": 39
+    },
+    {
+      "name": "focused-1.log",
+      "sha256": "5ff07c71fb7fd462e93c5c3839bb7424c9e539728e3430ea359f0b8e7feeb8e0",
+      "tests": 50
+    },
+    {
+      "name": "focused-2.log",
+      "sha256": "38d2c7e28b3a65709f28f485c86c609e5699339cf49d2c9d90e3f33b5e367ce0",
+      "tests": 64
+    }
+  ],
+  "qualification_receipt_sha256": "bf67d2d42ee5393e9cf60b59f60ee09725264474cc617d62c89a265a25f48c2b",
+  "same_candidate_cycles_per_target": 3,
+  "sealed_files": 7997,
+  "sealed_inventory_sha256": "cc267e279718ab332c2c0908e5bbbb4d58afc8aac6f6abf7006bd9637934fe37",
+  "settled_running_seconds": 2867.7453062534332,
+  "source_commit": "d299e6558cf08c987ba53ff2671b9329b46fa3a1",
+  "stage_deterministic_allocations": 15,
+  "stage_numeric_allocations": 6,
+  "stage_qualified_versions": 6,
+  "stage_selector_allocations": 9,
+  "stage_startups": 6,
+  "target_admission_m1_complete": false,
+  "target_admission_memory_assignments_admitted": false,
+  "targets_admitted": 2,
+  "version": "m1-target-admission-summary-v1",
+  "warm_engineering_seconds": 0,
+  "warm_mode_implemented": false,
+  "warm_mode_qualified": false,
+  "warm_mode_used": false,
+  "wheel_sha256": "098a867ecb86fdc486ee8e665fd46b066947a6757387088c5d0655f9c53c4175"
+}

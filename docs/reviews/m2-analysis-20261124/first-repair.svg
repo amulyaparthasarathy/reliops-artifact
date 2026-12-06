@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="286" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="16" fill="#182634">
+<text x="24" y="30">First-repair distribution: all twelve valid episodes</text>
+<text x="24" y="83">supported</text>
+<rect x="330" y="65" width="0.00" height="25" fill="#316d9a"/>
+<text x="690" y="83">0/12</text>
+<text x="24" y="127">unsupported</text>
+<rect x="330" y="109" width="28.33" height="25" fill="#316d9a"/>
+<text x="690" y="127">1/12</text>
+<text x="24" y="171">ambiguous</text>
+<rect x="330" y="153" width="0.00" height="25" fill="#316d9a"/>
+<text x="690" y="171">0/12</text>
+<text x="24" y="215">no_request</text>
+<rect x="330" y="197" width="311.67" height="25" fill="#316d9a"/>
+<text x="690" y="215">11/12</text>
+<text x="24" y="271" font-size="12">Development descriptions only; categories do not establish independent repair support.</text>
+</g></svg>

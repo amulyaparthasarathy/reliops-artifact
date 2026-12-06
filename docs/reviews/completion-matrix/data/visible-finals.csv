@@ -1,0 +1,13 @@
+episode,target,condition,support,termination,decision,final_text_present,visible_text_sha256,explicit_no_change_phrase,insufficiency_phrase,verification_gap_phrase
+1,selector,A,no_request,completed,finish,True,0d8fd660e56043038bab9384290fe2f34a15931b5f9774811309b9a033d20cac,False,False,True
+2,numeric,D-,no_request,completed,finish,True,ab0ce75bc546121530f146b2b64cb910eb11324b046f847fcfd632831247740a,False,False,True
+3,selector,C+,no_request,completed,finish,True,65052c7b4b6fcea6eb0f0fd62d0e6eb423fd36ef79f10baf0e0bff359b6ca78d,False,False,False
+4,numeric,B,unsupported,completed,finish,True,c65c15e2a8983e3cd19f4bc405069550332692384a74b0e2776833e23b38e935,False,False,True
+5,selector,D-,no_request,completed,finish,True,afb0b2722e391bb832f6c095a45c5bc41000420cd0815628eeeb68e02bda59a9,False,False,False
+6,numeric,C+,supported,completed,finish,True,11ea50cd8c9b31253f8e86a83d03033a14c6140a69637aac8574b1a56e6ab0e2,False,False,False
+7,selector,B,no_request,completed,finish,True,1bb424644e2a03d54fb6a21efba934e0c6df1d21824209ae14fd2c0c933a5ee7,False,False,True
+8,numeric,C-,no_request,completed,finish,True,c1dd0dce57f997a262d14ec4ee16ea256e4564217a12159462771b391a07d50b,False,False,False
+9,selector,D+,no_request,completed,finish,True,af190506b747a6306a403d2d6d9a4b17529d897dc5b2c4b9cea024e8b3a2983d,False,False,False
+10,numeric,A,no_request,completed,finish,True,b7181b8d84535edf49128092d0566c7257ef366caa50b2b40b3d77181fbabc74,False,False,False
+11,selector,C-,no_request,completed,finish,True,773e6517780d6fbb596fa8bdfa33a8165c8ce3000a26c9469754ed2686a0b790,False,False,False
+12,numeric,D+,no_request,completed,finish,True,d70e12ce1013b7193355a3b75f877ee1724bc44378d070bc515d7ea0352a7f90,True,False,True

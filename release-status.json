@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "artifact_kind": "independent-offline-research-artifact",
+  "destination_repository_url": "https://github.com/amulyaparthasarathy/reliops-artifact",
+  "branch": "main",
+  "source_review": {
+    "repository": "amulyaparthasarathy/reliops",
+    "commit": "fd5d5de3b7dcc5c79779821a53e650448c4bfbe0"
+  },
+  "public_release_tag": null,
+  "validation_record": "docs/VALIDATION.md",
+  "license_scope": "docs/LICENSE-SCOPE.csv",
+  "original_component_terms": [
+    "Apache-2.0",
+    "CC-BY-4.0"
+  ],
+  "publication_validation": {
+    "workflow": "https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/offline-reader.yml",
+    "identity_record": "Per-architecture results.json and commit-specific Actions checks"
+  },
+  "staging": {
+    "repository": "amulyaparthasarathy/reliops-public",
+    "main": "0f2f95f82f07ffa04905a5485739c39862a8cd64",
+    "tree": "8548378e5c67624a0a8ee2f9fccaabad0a3aba09",
+    "qualification": {
+      "tested_commit": "99477f77328f7806eb2c4a6b70ec62a4e89be168",
+      "run_url": "https://github.com/amulyaparthasarathy/reliops-public/actions/runs/47612756569",
+      "attempt": 1,
+      "focused_tests_per_architecture": 50,
+      "integrity_tests_per_architecture": 6
+    },
+    "final_pr_head": "3241c2120a45edeaad2cee675ac450dd839e1d27",
+    "final_pr_run": 47612974633,
+    "merge_run": 47613754881,
+    "capabilities": {
+      "installed_example": "passed_linux_aarch64_and_x86_64",
+      "analysis_reproduction": "8_reader_and_13_historical_hashes_matched_linux_aarch64_and_x86_64",
+      "reader_tests": "9_passed",
+      "additional_focused_tests": "41_passed",
+      "github_actions_run": "both_native_reader_jobs_passed",
+      "private_historical_regrading": "requires_sealed_evidence",
+      "fresh_azure_validation": "not_run",
+      "fresh_live_agent_validation": "not_run",
+      "destination_x86_64": "passed"
+    }
+  },
+  "capabilities": {
+    "supported": "installed offline example and historical analysis",
+    "exact_candidate_results": "see publication_validation",
+    "private_historical_regrading": "requires_sealed_evidence",
+    "fresh_azure_validation": "not_run",
+    "fresh_live_agent_validation": "not_run",
+    "license_selection": "owner_approved_component_terms"
+  }
+}

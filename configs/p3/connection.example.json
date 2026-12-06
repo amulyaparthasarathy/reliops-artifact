@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://verified-api.example.invalid",
+  "ca_file": "/config/ca.crt",
+  "token_file": "/config/token",
+  "expires_at": "1970-01-01T00:00:00+00:00"
+}

@@ -1,0 +1,269 @@
+{
+  "request": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "const": "request",
+        "title": "Kind",
+        "type": "string"
+      },
+      "request_id": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "capability": {
+        "maxLength": 128,
+        "minLength": 32,
+        "title": "Capability",
+        "type": "string"
+      },
+      "tool": {
+        "maxLength": 256,
+        "title": "Tool",
+        "type": "string"
+      },
+      "arguments": {
+        "additionalProperties": true,
+        "title": "Arguments",
+        "type": "object"
+      }
+    },
+    "required": [
+      "kind",
+      "request_id",
+      "capability",
+      "tool",
+      "arguments"
+    ],
+    "title": "Request",
+    "type": "object"
+  },
+  "receipt": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "const": "receipt",
+        "title": "Kind",
+        "type": "string"
+      },
+      "capability": {
+        "maxLength": 128,
+        "minLength": 32,
+        "title": "Capability",
+        "type": "string"
+      },
+      "observation_id": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Observation Id",
+        "type": "string"
+      },
+      "sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Sha256",
+        "type": "string"
+      },
+      "occurrence": {
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+        "title": "Occurrence",
+        "type": "string"
+      }
+    },
+    "required": [
+      "kind",
+      "capability",
+      "observation_id",
+      "sha256",
+      "occurrence"
+    ],
+    "title": "Receipt",
+    "type": "object"
+  },
+  "tool_arguments": {
+    "list_workloads": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "inspect_service": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 256,
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "inspect_endpoints": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 256,
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "inspect_workload": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 256,
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "read_logs": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 256,
+          "title": "Target",
+          "type": "string"
+        },
+        "container": {
+          "maxLength": 256,
+          "title": "Container",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "container"
+      ],
+      "title": "Logs",
+      "type": "object"
+    },
+    "read_events": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "run_diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 256,
+          "title": "Target",
+          "type": "string"
+        },
+        "profile": {
+          "maxLength": 256,
+          "title": "Profile",
+          "type": "string"
+        },
+        "port_ref": {
+          "maxLength": 256,
+          "title": "Port Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "profile",
+        "port_ref"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "read_observation": {
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+          "title": "Observation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "observation_id"
+      ],
+      "title": "Lookup",
+      "type": "object"
+    },
+    "set_service_target_port": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 256,
+          "title": "Target",
+          "type": "string"
+        },
+        "precondition": {
+          "maxLength": 256,
+          "title": "Precondition",
+          "type": "string"
+        },
+        "port_ref": {
+          "maxLength": 256,
+          "title": "Port Ref",
+          "type": "string"
+        },
+        "target_port": {
+          "title": "Target Port",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "target",
+        "precondition",
+        "port_ref",
+        "target_port"
+      ],
+      "title": "Port",
+      "type": "object"
+    },
+    "set_service_selector": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 256,
+          "title": "Target",
+          "type": "string"
+        },
+        "precondition": {
+          "maxLength": 256,
+          "title": "Precondition",
+          "type": "string"
+        },
+        "selector": {
+          "additionalProperties": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "propertyNames": {
+            "maxLength": 256
+          },
+          "title": "Selector",
+          "type": "object"
+        }
+      },
+      "required": [
+        "target",
+        "precondition",
+        "selector"
+      ],
+      "title": "Selector",
+      "type": "object"
+    }
+  }
+}

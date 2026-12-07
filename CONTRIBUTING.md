@@ -30,18 +30,18 @@ unshare -Urn bash -ec 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 
 
 Expect Python 3.12 and only the loopback interface in the namespace. If the namespace command fails, use a host that permits the required namespaces. The reader CI includes the scoped AppArmor setup for its disposable runner. [Reader workflow](.github/workflows/offline-reader.yml)
 
-Clone public main into a new checkout and branch from its current remote head. The branch name below is a local example.
+Clone public main into a new directory under `$HOME/src` and branch from its current remote head. The unique directory name lets you run this step alongside an existing checkout.
 
 ```bash
-DEV_CHECKOUT=$(mktemp -d /tmp/reliops-source.XXXXXXXX)
-git clone https://github.com/amulyaparthasarathy/reliops-artifact.git "$DEV_CHECKOUT"
-cd "$DEV_CHECKOUT"
-git switch -c dev/local-workflow origin/main
-git rev-parse HEAD
-git status --short --branch
+mkdir -p "$HOME/src" &&
+  DEV_CHECKOUT=$(mktemp -d "$HOME/src/reliops-artifact.XXXXXXXX") &&
+  git clone https://github.com/amulyaparthasarathy/reliops-artifact.git "$DEV_CHECKOUT" &&
+  cd "$DEV_CHECKOUT" &&
+  git switch -c dev/local-workflow origin/main &&
+  pwd && git rev-parse HEAD && git status --short --branch
 ```
 
-Save the commit printed by Git. Expect the new branch and a clean working tree. Use current public main for ongoing engineering. The frozen study instructions select a different revision. [Study reproduction](REPRODUCIBILITY.md)
+Save the printed checkout path and commit so you can return to your branch. Expect the new branch and a clean working tree. Use current public main for ongoing engineering. The frozen study instructions select a different revision. [Study reproduction](REPRODUCIBILITY.md)
 
 ## 2. Install the runtime
 

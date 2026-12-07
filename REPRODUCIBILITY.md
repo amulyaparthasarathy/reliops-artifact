@@ -127,7 +127,7 @@ inspection.csv 24
 documented.svg original.svg system.svg
 ```
 
-Open `$READER_WORK/analysis/TABLES.md` for denominators and `panels/documented.svg` for the expanded-guidance comparison. Each cell shows one target and condition. The two recovered cells in the numeric row are the two repairs you inspected on the homepage. The other ten cells ended without a repair request.
+Open `$READER_WORK/analysis/TABLES.md` for denominators and `$READER_WORK/analysis/panels/documented.svg` for the expanded-guidance comparison. Each cell shows one target and condition. The two recovered cells in the numeric row are the two repairs you inspected on the homepage. The other ten cells ended without a repair request.
 
 ![Expanded-guidance outcomes by target and condition. Numeric B recovered with an unsupported repair, and numeric C+ recovered with a supported repair.](docs/final/panels/documented.svg)
 

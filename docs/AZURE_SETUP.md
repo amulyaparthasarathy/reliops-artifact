@@ -301,15 +301,38 @@ jq -e '.state == "removed" and .pending == {}' "$INSTALL_ROOT/installation-evide
 Both checks must print `true`. To confirm the two group names independently against Azure, use the saved IDs in the private record for **read-only** existence checks.
 
 ```bash
-cd "$REPO"
-for kind in group nodes; do
-  group_name=$(jq -er --arg kind "$kind" '.resource_ids[$kind] | split("/") | last' "$INSTALL_ROOT/installation.json")
-  az group exists --name "$group_name" --subscription "$(jq -er .subscription_id "$CONFIG")" \
-    --output json | jq -e '. == false'
-done
+(
+  record="$INSTALL_ROOT/installation.json"
+  if ! subscription=$(jq -er '.subscription_id | strings |
+      select(test("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"))' "$CONFIG"); then
+    printf 'Cannot read the saved subscription ID from %s\n' "$CONFIG" >&2
+    exit 1
+  fi
+
+  failed=0
+  for kind in group nodes; do
+    if ! name=$(jq -er --arg sub "$subscription" --arg kind "$kind" '
+        select(.subscription_id == $sub and .resource_ids.group != .resource_ids.nodes)
+        | ("/subscriptions/" + $sub + "/resourceGroups/") as $prefix
+        | .resource_ids[$kind] | strings | select(startswith($prefix)) | ltrimstr($prefix)
+        | select(test("^[a-z0-9-]+$"))' "$record"); then
+      printf 'Invalid saved resource group ID for %s in %s\n' "$kind" "$record" >&2
+      exit 1
+    fi
+
+    if ! exists=$(az group exists --name "$name" --subscription "$subscription" --output json); then
+      printf 'Azure read failed for %s\n' "$name" >&2
+      failed=1
+    elif ! jq -es '. == [false]' <<< "$exists" > /dev/null; then
+      printf 'Absence unconfirmed for %s (expected one JSON false)\n' "$name" >&2
+      failed=1
+    fi
+  done
+  (( failed == 0 ))
+) && printf 'Azure confirmed both resource groups are absent.\n'
 ```
 
-Expect `true` for each absence check. After independent confirmation and final export, sign out of the isolated Azure CLI profile if your work on this account is finished.
+Continue only when the final confirmation appears. A failed check names the affected group and leaves Bash open so you can inspect the saved record and Azure’s response. After independent confirmation and final export, sign out of the isolated Azure CLI profile if your work on this account is finished.
 
 ```bash
 cd "$REPO"

@@ -26,7 +26,9 @@ Episode 4 | recovered=True | first repair=unsupported
 Episode 6 | recovered=True | first repair=supported
 ```
 
-Both repairs restored the application. In episode 4, a log reported a dependency error and the agent inspected the Service. When it requested the new port, it lacked a connection check for the selected backend. In episode 6, before asking for the change, it had traced the Service to a ready endpoint, inspected the selected Pod's declared port and received a successful TCP check for that backend. The application grader verified recovery separately in each case. [Inspect the observations at each repair request](docs/final/TRACE_REVIEW.md#three-repair-packets).
+Both repairs restored posting. In **episode 4**, the agent had instructions to record evidence and no incident memory. It inspected the affected Service, but the first missing check was an inspection of that Service’s endpoints. It also lacked a TCP check for the selected backend.
+
+In **episode 6**, the agent had a matching prior incident and no instruction to record evidence. Before requesting the repair, it verified the Service configuration, a ready endpoint, the selected Pod’s declared port and a successful TCP connection to that Pod. With one episode per condition on this target, the comparison cannot establish a memory effect. [Inspect the observations at each repair request](docs/final/TRACE_REVIEW.md#three-repair-packets).
 
 ## Choose your lab
 

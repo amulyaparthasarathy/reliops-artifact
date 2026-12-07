@@ -2,7 +2,7 @@
 
 The admitted populations, protocols and evaluation code are available in this checkout. The source memory texts and sealed episode data remain private. [Accepted scope](DECISIONS.md)
 
-The historical source reviewed is `amulyaparthasarathy/reliops` at `fd5d5de3b7dcc5c79779821a53e650448c4bfbe0`. The [source references](SOURCE_REFERENCES.md) identify the original proposal, decisions and evidence records. Codex must reconcile this summary with the migrated release and make the necessary sources publicly inspectable.
+The historical source reviewed is `amulyaparthasarathy/reliops` at `fd5d5de3b7dcc5c79779821a53e650448c4bfbe0`. The original proposal and planning records are private. The source guide identifies the public decision excerpt, graders and admitted evidence for each comparison. [Sources available to readers](SOURCE_REFERENCES.md).
 
 ## Research questions
 

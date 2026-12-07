@@ -2,7 +2,7 @@
 
 ## Overview
 
-Build a dedicated Azure Kubernetes Service (AKS) installation for one engineering acceptance. You will have two ready workers, the pinned SocialNetwork application and an installation record that the run controller can verify. Continue to the incident tutorial while the cluster is running, then return here to remove it.
+Install SocialNetwork on a dedicated Azure Kubernetes Service (AKS) cluster so an agent can investigate a failed post. Start by previewing the resources from the pinned source on your operator host. You will have two ready workers, the pinned SocialNetwork application and an installation record that the run controller can verify. Continue to the incident tutorial while the cluster is running, then return here to remove it.
 
 ```mermaid
 flowchart LR
@@ -23,11 +23,13 @@ flowchart LR
 | Network and capacity | Obtain a stable public egress IPv4 `/32` and unused RFC 1918 private CIDRs from your network administrator (within `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`). Require reachable package repositories, GitHub, Helm downloads, Azure/Entra APIs, the AKS API and locked image registries. Confirm current, non-preview **1.36.5** availability, two regular **Standard_D4ads_v6** AMD64 workers with ephemeral disks, plus surge quota. East US was exercised. Other locations and future availability require their own validation. |
 | Per installation | Agree on the account, region, operation window, cleanup owner and cost limit. Estimate both workers for the entire window plus load balancer, IP, storage and transfer. Local deadlines and estimates cannot cap a bill. The later model run requires separate, current provider terms, key and spending authority. Neither resource creation nor inference is part of local planning. [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/) · [AKS quotas and regional limits](https://learn.microsoft.com/en-us/azure/aks/quotas-skus-regions) |
 
+You can complete the local preview in step 4 before signing in or creating any resources. For an actual deployment, have the run ID, project credential and person authorized to review pricing available before the installation timer starts. [Paid run prerequisites](LIVE_RUN.md#before-you-begin).
+
 The installer creates its own Azure resources. Account selection, group membership, provider registration and quota changes belong to the operator and account administrator. Reserve time for run closeout and infrastructure removal even if the incident stops early.
 
 ## 1. Prepare the host and pin the source
 
-Use a fresh Bash shell in your home directory to install the Ubuntu tools and clone the exact public engineering source. No Python environment is active yet. Use new sibling paths on the local filesystem. The first holds the checkout and the second holds private files. Keep this guide open on GitHub while running the pinned checkout.
+Use a fresh Bash shell in your home directory to install the Ubuntu tools and clone the exact public engineering source. No Python environment is active yet. Use new sibling paths on the local filesystem. The first holds the checkout and the second holds private files. Keep this guide open on GitHub **main** while running the pinned checkout. The older checkout contains earlier instructions.
 
 ```bash
 cd "$HOME"
@@ -39,7 +41,8 @@ sudo apt-get install -y git bash python3.12 python3.12-venv bubblewrap util-linu
   libc-bin coreutils tar gzip unzip curl jq openssl iproute2 ca-certificates nano
 export REPO="$HOME/reliops-engineering"
 export OPERATOR_ROOT="$HOME/reliops-operator"
-test ! -e "$REPO" && test ! -e "$OPERATOR_ROOT"
+test ! -e "$REPO"
+test ! -e "$OPERATOR_ROOT"
 mkdir -m 700 "$OPERATOR_ROOT"
 git clone https://github.com/amulyaparthasarathy/reliops-artifact "$REPO"
 cd "$REPO"
@@ -57,7 +60,7 @@ mkdir -m 700 "$AZURE_CONFIG_DIR"
 
 The two identity checks select the source executed on December 6. PR #3 subsequently published its results on main at `1a60d6c`. The frozen study release `v1.0.0` at `39be37d` predates the installer. Keep the same clean checkout, Python environments and config through final removal. [Live validation record](VALIDATION.md#corrected-gateway-on-dedicated-aks)
 
-## 2. Verify local isolation and install the clients
+## 2. Verify local isolation
 
 Check that this host can start the isolated child processes used during acceptance. From `$REPO`, use the system tools before creating either Python environment.
 
@@ -72,6 +75,47 @@ unshare -Urn true
 ```
 
 Expect Python 3.12.x, exit zero and `true`. If the namespace or bubblewrap probe fails, use a host whose administrator permits these features. The release workflow includes an Ubuntu runner-specific namespace setup. [Portable CI](../.github/workflows/portable-integration.yml) · [Bubblewrap](https://github.com/containers/bubblewrap)
+
+## 3. Create the runtime and provider environments
+
+Install both dependency sets before provisioning, so application installation can import PyYAML and staging can use its separate provider Python. From `$REPO`, use the Ubuntu system interpreter to create the two venvs and their absolute interpreters for every install command.
+
+```bash
+cd "$REPO"
+/usr/bin/python3.12 -m venv "$OPERATOR_ROOT/runtime"
+/usr/bin/python3.12 -m venv "$OPERATOR_ROOT/provider"
+"$RUNTIME_PY" -m pip install --only-binary=:all: -r requirements-p3.lock
+"$PROVIDER_PY" -m pip install --only-binary=:all: --require-hashes -r requirements-p6-provider.lock
+"$RUNTIME_PY" -m pip install --no-index --no-deps --no-build-isolation .
+"$RUNTIME_PY" -m pip check
+"$PROVIDER_PY" -m pip check
+"$RUNTIME_PY" -IB -c 'import yaml, kubernetes, reliops.gateway'
+test -z "$(git status --porcelain --untracked-files=all)"
+```
+
+Both dependency checks should report `No broken requirements found.` The runtime hosts trusted controllers and the Kubernetes client. The project wheel depends on Kubernetes and belongs in that environment. Staging copies only the provider role's required modules from source into its locked provider runtime. Keep the whole project wheel out of the provider venv.
+
+## 4. Check the example, then select your account
+
+First see what the installer would create using only the example on disk. Run these local commands in `$REPO` with the runtime Python. No account, credentials, output directory or network access is needed for either command.
+
+```bash
+cd "$REPO"
+sample="$REPO/configs/examples/azure-installation.example.json"
+"$RUNTIME_PY" -IB scripts/portable/installation.py check --config "$sample" |
+  jq '.application_pins.image_count'
+"$RUNTIME_PY" -IB scripts/portable/installation.py plan --config "$sample" |
+  jq -r '[.node_pool.name, .config.node_count, .config.architecture, .config.node_vm_size] | @tsv'
+```
+
+```text
+9
+system	2	amd64	Standard_D4ads_v6
+```
+
+The nine image pins target the workers. The plan calls for two AMD64 workers in the system node pool. The Python environments you just built run on the ARM64 operator. You can stop here after a local preview. If you continue, the following steps connect the operator to your account.
+
+### Install the Azure and Kubernetes clients
 
 On a fresh host, follow steps 1–3 of Microsoft’s **Option 2: Step-by-step installation instructions** for Ubuntu apt to install the repository prerequisites, signing key and ARM64 package feed. Then run the versioned installation below. Azure CLI **2.91.0** was observed in the December 6 engineering work. On Ubuntu Noble with the Microsoft repo enabled, select that package if available. [Azure CLI installation and version selection](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt)
 
@@ -108,37 +152,7 @@ kubelogin --version
 
 Both downloads must pass checksum verification. Confirm the installed versions on a trusted PATH. These version commands require no cluster login.
 
-## 3. Create the runtime and provider environments
-
-Install both dependency sets before provisioning, so application installation can import PyYAML and staging can use its separate provider Python. From `$REPO`, use the Ubuntu system interpreter to create the two venvs and their absolute interpreters for every install command.
-
-```bash
-cd "$REPO"
-/usr/bin/python3.12 -m venv "$OPERATOR_ROOT/runtime"
-/usr/bin/python3.12 -m venv "$OPERATOR_ROOT/provider"
-"$RUNTIME_PY" -m pip install --only-binary=:all: -r requirements-p3.lock
-"$PROVIDER_PY" -m pip install --only-binary=:all: --require-hashes -r requirements-p6-provider.lock
-"$RUNTIME_PY" -m pip install --no-index --no-deps --no-build-isolation .
-"$RUNTIME_PY" -m pip check
-"$PROVIDER_PY" -m pip check
-"$RUNTIME_PY" -IB -c 'import yaml, kubernetes, reliops.gateway'
-test -z "$(git status --porcelain --untracked-files=all)"
-```
-
-Both dependency checks should report `No broken requirements found.` The runtime hosts trusted controllers and the Kubernetes client. The project wheel depends on Kubernetes and belongs in that environment. Staging copies only the provider role's required modules from source into its locked provider runtime. Keep the whole project wheel out of the provider venv.
-
-## 4. Check the example, then select your account
-
-First see what the installer would create using only the example on disk. Run these local commands in `$REPO` with the runtime Python. No account, credentials, output directory or network access is needed for either command.
-
-```bash
-cd "$REPO"
-sample="$REPO/configs/examples/azure-installation.example.json"
-"$RUNTIME_PY" -IB scripts/portable/installation.py check --config "$sample"
-"$RUNTIME_PY" -IB scripts/portable/installation.py plan --config "$sample"
-```
-
-Look for nine image pins, one `system` VM scale set pool and planned names containing `ALLOCATION`. Preflight supplies the unique suffix later. Only local configuration and pins have been checked.
+### Verify the account and group
 
 For an authorized installation, sign in as your Entra user with the isolated CLI profile prepared in step 1. In `$REPO`, use the host CLI and enter the three IDs obtained from the account administrator. The sign-in and membership lookup contact Microsoft. The selection updates the local CLI profile. Complete any browser/MFA prompts. [Interactive Azure CLI sign-in](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli-interactively) · [Group membership check](https://learn.microsoft.com/en-us/cli/azure/ad/group/member#az-ad-group-member-check)
 
@@ -221,11 +235,11 @@ cd "$REPO"
 "$RUNTIME_PY" -IB scripts/portable/installation.py status --config "$CONFIG"
 ```
 
-Expect `state: created`, `power: Running`, `provisioning: Succeeded` and an empty `pending` object. The controller creates the RG, VNet/subnet, identity, subnet-scoped role assignment and AKS cluster. AKS creates its own ReadOnly-locked node resource group. The cluster uses Azure CNI Overlay/Cilium, a Standard Load Balancer, one outbound IPv4 and a public API restricted to the operator's /32. Keep these groups dedicated.
+If creation stops partway, keep the config and installation record and inspect [reconciliation](#reconciliation) before another mutation. Expect `state: created`, `power: Running`, `provisioning: Succeeded` and an empty `pending` object. The controller creates the RG, VNet/subnet, identity, subnet-scoped role assignment and AKS cluster. AKS creates its own ReadOnly-locked node resource group. The cluster uses Azure CNI Overlay/Cilium, a Standard Load Balancer, one outbound IPv4 and a public API restricted to the operator's /32. Keep these groups dedicated.
 
 ## 7. Verify the workers and install the pinned application
 
-Verify the cluster and its system workloads before deploying ReliOps' application fixture. Use the same private account context, config, checkout root and runtime Python. `ready` performs remote reads, retrieves scoped **user** access into private local storage, validates the API identity and saves a private kubeconfig. `install` acquires the pinned Helm client, upstream chart and packaged dependencies, verifies the render and **creates Kubernetes objects**. Workers download the locked AMD64 images.
+Verify the cluster and its system workloads before deploying ReliOps' application fixture. Use the same private account context, config, checkout root and runtime Python. `ready` performs remote reads, retrieves scoped **user** access into private local storage, validates the API identity and saves a private kubeconfig. `install` acquires the pinned Helm client, upstream chart and packaged dependencies, verifies the render and **creates Kubernetes objects**. Workers download the locked AMD64 images. See the [SocialNetwork chart and image pins](../infra/socialnetwork/README.md) and [historical worker configuration](../infra/azure/README.md).
 
 ```bash
 cd "$REPO"
@@ -240,13 +254,25 @@ test -s "$INSTALL_ROOT/installation-evidence.json"
 
 The readiness check requires two schedulable Ready workers at the exact patch and ready system Deployments and DaemonSets. After installation the journal binds the namespace and 81 application objects to their UIDs. `export` writes an allowlisted summary locally. Keep the detailed record, journal, kubeconfig, acquired application and evidence private. Installation proves rollout. Incident grades come from separate observations.
 
-**Continue now to [run and inspect one acceptance](LIVE_RUN.md)**. Use the same operator and account context, complete the run's explicit closeout, then return below. If you provisioned only the application, proceed directly to removal.
+**Continue now to [run and inspect one acceptance](LIVE_RUN.md)**. Leave the cluster and application running and keep the Azure CLI session signed in. Carry forward the same `$REPO`, both Python environments, byte-identical `$CONFIG`, `$AZURE_CONFIG_DIR` and the entire `$INSTALL_ROOT` (including its kubeconfig and journals). The run chapter restores those paths in Bash. Complete its baseline, reset, paid incident and closeout within the installation window, then return here. **Stopping after setup?** Skip the run chapter and [remove the installation now](#remove-the-installation) while the original account and ownership records are available.
 
 <a id="remove-the-installation"></a>
 
 ## 8. Remove the installation and verify absence
 
-Finish any admitted run's [scientific closeout](LIVE_RUN.md#close-the-run) while the cluster still runs. Preserve its recorded outcome even if reset was incomplete. From `$REPO`, use the runtime Python and the original config to export the installation summary locally.
+Finish any admitted run's [scientific closeout](LIVE_RUN.md#close-the-run) while the cluster still runs. Preserve its recorded outcome even if reset was incomplete. If you kept the setup shell open, its paths are ready. If you closed it, open Bash on the same operator and restore the paths below. Use the original values if you chose different directories during setup.
+
+```bash
+export REPO="$HOME/reliops-engineering" OPERATOR_ROOT="$HOME/reliops-operator"
+export CONFIG="$OPERATOR_ROOT/installation-config.json" INSTALL_ROOT="$OPERATOR_ROOT/installation"
+export AZURE_CONFIG_DIR="$OPERATOR_ROOT/azure-cli" RUNTIME_PY="$OPERATOR_ROOT/runtime/bin/python"
+cd "$REPO"
+test "$(git rev-parse HEAD)" = 7580dc8761e3ef41676266227df665b09c610b60 &&
+  test -x "$RUNTIME_PY" && test -s "$CONFIG" && test -s "$INSTALL_ROOT/installation.json" &&
+  printf 'Original checkout and installation files found\n'
+```
+
+Continue when you see `Original checkout and installation files found`. From `$REPO`, export the installation summary locally.
 
 ```bash
 cd "$REPO"
@@ -275,15 +301,38 @@ jq -e '.state == "removed" and .pending == {}' "$INSTALL_ROOT/installation-evide
 Both checks must print `true`. To confirm the two group names independently against Azure, use the saved IDs in the private record for **read-only** existence checks.
 
 ```bash
-cd "$REPO"
-for kind in group nodes; do
-  group_name=$(jq -er --arg kind "$kind" '.resource_ids[$kind] | split("/") | last' "$INSTALL_ROOT/installation.json")
-  az group exists --name "$group_name" --subscription "$(jq -er .subscription_id "$CONFIG")" \
-    --output json | jq -e '. == false'
-done
+(
+  record="$INSTALL_ROOT/installation.json"
+  if ! subscription=$(jq -er '.subscription_id | strings |
+      select(test("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"))' "$CONFIG"); then
+    printf 'Cannot read the saved subscription ID from %s\n' "$CONFIG" >&2
+    exit 1
+  fi
+
+  failed=0
+  for kind in group nodes; do
+    if ! name=$(jq -er --arg sub "$subscription" --arg kind "$kind" '
+        select(.subscription_id == $sub and .resource_ids.group != .resource_ids.nodes)
+        | ("/subscriptions/" + $sub + "/resourceGroups/") as $prefix
+        | .resource_ids[$kind] | strings | select(startswith($prefix)) | ltrimstr($prefix)
+        | select(test("^[a-z0-9-]+$"))' "$record"); then
+      printf 'Invalid saved resource group ID for %s in %s\n' "$kind" "$record" >&2
+      exit 1
+    fi
+
+    if ! exists=$(az group exists --name "$name" --subscription "$subscription" --output json); then
+      printf 'Azure read failed for %s\n' "$name" >&2
+      failed=1
+    elif ! jq -es '. == [false]' <<< "$exists" > /dev/null; then
+      printf 'Absence unconfirmed for %s (expected one JSON false)\n' "$name" >&2
+      failed=1
+    fi
+  done
+  (( failed == 0 ))
+) && printf 'Azure confirmed both resource groups are absent.\n'
 ```
 
-Expect `true` for each absence check. After independent confirmation and final export, sign out of the isolated Azure CLI profile if your work on this account is finished.
+Continue only when the final confirmation appears. A failed check names the affected group and leaves Bash open so you can inspect the saved record and Azure’s response. After independent confirmation and final export, sign out of the isolated Azure CLI profile if your work on this account is finished.
 
 ```bash
 cd "$REPO"

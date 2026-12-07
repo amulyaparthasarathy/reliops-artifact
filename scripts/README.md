@@ -5,7 +5,7 @@ Run these commands from the public checkout with the environment specified by th
 | Entry point | Inputs and output |
 | --- | --- |
 | [verify-reader.sh](verify-reader.sh) | Installed reader environment and a new external output directory → scripted examples, study analysis, eight hash checks and focused tests. [Clone-to-results guide](../REPRODUCIBILITY.md) |
-| [final/reproduce.py](final/reproduce.py) | Authenticates the released study inputs and generates the claim ledger, inspection rows, tables and figures in a new directory. |
+| [final/reproduce.py](final/reproduce.py) | Authenticates the released study inputs and generates the claim ledger, inspection rows, tables and figures in a new directory. The [panel renderer](final/report_figures.py) draws the two cohort panels and the system diagram. |
 | [portable/installation.py](portable/installation.py) | Validates an operator config locally with `check` and `plan`. The separately invoked lifecycle operations bind an account, application and removal record to one dedicated installation. [AKS setup](../docs/AZURE_SETUP.md) |
 | [portable/run.py](portable/run.py) | Uses the installed application's record to freeze one run, stage five roles, control admissions, grade incidents and record closeout. [First acceptance](../docs/LIVE_RUN.md) |
 | [portable/propose.py](portable/propose.py) | Takes a freeze via the installation and run ID, a private pricing snapshot and a new output filename. Writes an unapproved draft. |

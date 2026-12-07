@@ -1,3 +1,5 @@
-# Evidence reproduction
+# Historical reader verification
+
+On November 28 the canonical reader ran from a fresh export of `7645d860` on Ubuntu 24.04.3 ARM64. The three scripted grades, 89 claims, 24 inspection rows and eight portable output hashes matched. The owner confirmed the [six-case review](TRACE_REVIEW.md#owner-checklist). The archived outputs alone leave the identity of the person who ran the original walkthrough unknown. The earlier PR #56 verification covered a 75-row ledger. [Private walkthrough record at the delivery revision](https://github.com/amulyaparthasarathy/reliops/blob/fd5d5de3b7dcc5c79779821a53e650448c4bfbe0/docs/final/REPRODUCIBILITY.md) · [Public frozen release check](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144).
 
 The [destination validation](../VALIDATION.md) documents the fresh installation. The [November 27 source record](FD3_REPRODUCIBILITY.md) preserves the historical output contract. The [public commands](../../REPRODUCIBILITY.md) use the sanitized evidence in this checkout.

@@ -260,7 +260,19 @@ The readiness check requires two schedulable Ready workers at the exact patch an
 
 ## 8. Remove the installation and verify absence
 
-Finish any admitted run's [scientific closeout](LIVE_RUN.md#close-the-run) while the cluster still runs. Preserve its recorded outcome even if reset was incomplete. From `$REPO`, use the runtime Python and the original config to export the installation summary locally.
+Finish any admitted run's [scientific closeout](LIVE_RUN.md#close-the-run) while the cluster still runs. Preserve its recorded outcome even if reset was incomplete. If you kept the setup shell open, its paths are ready. If you closed it, open Bash on the same operator and restore the paths below. Use the original values if you chose different directories during setup.
+
+```bash
+export REPO="$HOME/reliops-engineering" OPERATOR_ROOT="$HOME/reliops-operator"
+export CONFIG="$OPERATOR_ROOT/installation-config.json" INSTALL_ROOT="$OPERATOR_ROOT/installation"
+export AZURE_CONFIG_DIR="$OPERATOR_ROOT/azure-cli" RUNTIME_PY="$OPERATOR_ROOT/runtime/bin/python"
+cd "$REPO"
+test "$(git rev-parse HEAD)" = 7580dc8761e3ef41676266227df665b09c610b60 &&
+  test -x "$RUNTIME_PY" && test -s "$CONFIG" && test -s "$INSTALL_ROOT/installation.json" &&
+  printf 'Original checkout and installation files found\n'
+```
+
+Continue when you see `Original checkout and installation files found`. From `$REPO`, export the installation summary locally.
 
 ```bash
 cd "$REPO"

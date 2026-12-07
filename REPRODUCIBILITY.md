@@ -1,6 +1,6 @@
 # Reproduce the offline study
 
-Compare two scripted repairs. Watch what happens to its grade when the backend connection check arrives one step later. Then use the published study records to rebuild the tables and figures.
+Compare two scripted repairs. Watch what happens to the support grade when the backend connection check arrives one step later. Then use the published study records to rebuild the tables and figures.
 
 Start with [Inspect two repairs](README.md#inspect-two-repairs). Keep this page open on GitHub main. In the same Bash terminal, you should now be in the root of the `reliops-study` clone at `v1.0.0`. The tag contains the older documentation. Use one Bash session throughout so the paths you set carry forward.
 

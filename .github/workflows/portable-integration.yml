@@ -8,7 +8,15 @@ permissions:
   contents: read
 jobs:
   integration:
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     env:
       CHECK_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -21,7 +29,7 @@ jobs:
         shell: bash
         run: |
           test "$(git rev-parse HEAD)" = "$CHECK_SHA"
-          test "$(uname -m)" = aarch64
+          test "$(uname -m)" = "${{ matrix.arch }}"
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends bubblewrap iproute2 jq openssl python3.12-venv
           if ! unshare -Urn true; then
@@ -38,7 +46,8 @@ jobs:
           /usr/bin/python3.12 -m venv "$RUNNER_TEMP/download"
           py="$RUNNER_TEMP/download/bin/python"
           "$py" -m pip download --only-binary=:all: -d "$RUNNER_TEMP/gateway-wheels" -r requirements-p3.lock
-          "$py" -m pip download --only-binary=:all: --require-hashes -d "$RUNNER_TEMP/provider-wheels" -r requirements-p6-provider.lock
+          provider_lock=$("$py" -IB scripts/portable/operator_host.py)
+          "$py" -m pip download --only-binary=:all: --require-hashes -d "$RUNNER_TEMP/provider-wheels" -r "$provider_lock"
           "$py" -m pip install --no-index --find-links="$RUNNER_TEMP/gateway-wheels" -r requirements-p3.lock
           "$py" -IB scripts/portable/application.py "$RUNNER_TEMP/public-fixture" > "$RUNNER_TEMP/prepared.json"
       - name: Run isolated transport-boundary tests at exact head

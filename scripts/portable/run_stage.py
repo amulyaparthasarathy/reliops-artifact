@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from operator_host import RUNTIME_LOCK, provider_lock
 from reliops.gateway.contract import digest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,7 +44,12 @@ def tree_id(directory):
 def stage(directory, provider_python):
     directory.mkdir(mode=0o700)
     env = {'PATH':'/usr/bin:/bin', 'PYTHONPATH':str(ROOT/'src'), 'PYTHONDONTWRITEBYTECODE':'1', 'LANG':'C.UTF-8'}
-    for python, lock in [(sys.executable,'requirements-p3.lock'),(str(provider_python),'requirements-p6-provider.lock')]:
+    lock_name = provider_lock()
+    provider_host_lock = subprocess.check_output(
+        [provider_python, '-IB', ROOT/'scripts/portable/operator_host.py'], text=True, timeout=20, env=env).strip()
+    if provider_host_lock != lock_name:
+        raise ValueError('provider interpreter architecture differs from the runtime')
+    for python, lock in [(sys.executable, RUNTIME_LOCK), (str(provider_python), lock_name)]:
         versions = {line.split('==')[0]:line.split('==')[1].split()[0] for line in (ROOT/lock).read_text().splitlines()
                     if line and not line.startswith('#') and '==' in line}
         probe = ('import sys,json,importlib.metadata as m; assert sys.version_info[:2] == (3,12); '

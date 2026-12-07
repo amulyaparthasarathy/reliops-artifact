@@ -1,5 +1,7 @@
 # Install the application on a fresh AKS cluster
 
+**Choose your source before setup.** The commands below reproduce the operator setup at `7580dc8761e3ef41676266227df665b09c610b60`. That live acceptance used an ARM64 operator, two AMD64 workers and one fixed incident. For local Python installation, role staging with simulated services, or a local installer preview on **x86_64 or ARM64**, use the newer revision and commands in the [contributor guide](../CONTRIBUTING.md). A live AKS acceptance from an x86_64 operator remains unvalidated.
+
 ## Overview
 
 Install SocialNetwork on a dedicated Azure Kubernetes Service (AKS) cluster so an agent can investigate a failed post. Run the installer and its local `check` and `plan` commands on the ARM64 operator host. Step 6 provisions AKS. Step 7 deploys the containers on its two Linux AMD64 workers and verifies rollout. Continue to the incident tutorial while the cluster is running, then return here to remove it.
@@ -19,7 +21,7 @@ flowchart LR
 
 | Prepare once | What you need |
 | --- | --- |
-| Operator host | Ubuntu 24.04 on **Linux aarch64**, Bash, CPython 3.12 with venv and working user, mount, PID, IPC, UTS and network namespaces. The provider wheel hashes are specific to this platform. The x86_64 reader result covers the offline study only. Use an operator-owned local Linux filesystem supporting `flock`, atomic rename and `fsync`. |
+| Operator host | Ubuntu 24.04 on **Linux aarch64**, Bash, CPython 3.12 with venv and working user, mount, PID, IPC, UTS and network namespaces. The provider wheel hashes are specific to this platform. This pinned checkout predates the x86_64 operator lock. Use an operator-owned local Linux filesystem supporting `flock`, atomic rename and `fsync`. |
 | Account | An enabled Azure public-cloud subscription, an interactive Entra user and an existing Entra administrator group that includes that user. Obtain the subscription ID and tenant ID from **Subscriptions → Overview** and the group object ID from **Microsoft Entra ID → Groups**. Keep them private. |
 | Permissions | The account owner must authorize reads for preflight and ownership checks, creation and deletion of the dedicated resource group, VNet/subnet, managed identity and AKS, cluster-user credential retrieval, stopping AKS, and creating, listing and deleting a subnet-scoped Network Contributor assignment. The group's Kubernetes RBAC access must permit application deployment and the full acceptance/cleanup. Check policy, deny assignments and locks with the owner. Use an exclusive scope with one writer throughout. |
 | Network and capacity | Obtain a stable public egress IPv4 `/32` and unused RFC 1918 private CIDRs from your network administrator (within `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`). Require reachable package repositories, GitHub, Helm downloads, Azure/Entra APIs, the AKS API and locked image registries. Confirm current, non-preview **1.36.5** availability, two regular **Standard_D4ads_v6** AMD64 workers with ephemeral disks, plus surge quota. East US was exercised. Other locations and future availability require their own validation. |
@@ -119,7 +121,7 @@ The nine image pins target the workers. The plan calls for two AMD64 workers in 
 
 ### Install the Azure and Kubernetes clients
 
-On a fresh host, follow steps 1–3 of Microsoft’s **Option 2: Step-by-step installation instructions** for Ubuntu apt to install the repository prerequisites, signing key and ARM64 package feed. Then run the versioned installation below. Azure CLI **2.91.0** was observed in the December 6 engineering work. On Ubuntu Noble with the Microsoft repo enabled, select that package if available. [Azure CLI installation and version selection](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt)
+On a fresh host, follow steps 1–3 of Microsoft’s **Option 2: Step-by-step installation instructions** for Ubuntu apt to install the repository prerequisites, signing key and the package feed matching the host (`dpkg --print-architecture`). Then run the versioned installation below. Azure CLI **2.91.0** was observed in the December 6 engineering work. On Ubuntu Noble with the Microsoft repo enabled, select that package if available. [Azure CLI installation and version selection](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt)
 
 ```bash
 cd "$REPO"
@@ -129,23 +131,27 @@ sudo apt-get install -y azure-cli=2.91.0-1~noble
 az version --query '"azure-cli"' --output tsv
 ```
 
-For a new host, the following installs matching-minor kubectl and the Azure kubelogin exec plugin from versioned upstream releases. Run from the repository root with system tools. The installer checks for kubectl 1.35, 1.36 or 1.37, the required Azure CLI switches and a responsive kubelogin client. The public live record leaves the kubelogin patch unspecified. The ARM64 downloads below were checksum- and version-checked locally. [Kubernetes Linux client and checksum instructions](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) · [Azure kubelogin installation](https://azure.github.io/kubelogin/install.html)
+For a new host, the following installs matching-minor kubectl and the Azure kubelogin exec plugin from versioned upstream releases. Run from the repository root with system tools. The installer checks for kubectl 1.35, 1.36 or 1.37, the required Azure CLI switches and a responsive kubelogin client. The public live record leaves the kubelogin patch unspecified. Select downloads using the operator host architecture. The ARM64 clients were checksum- and version-checked for this walkthrough. [Kubernetes Linux client and checksum instructions](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) · [Azure kubelogin installation](https://azure.github.io/kubelogin/install.html)
 
 ```bash
 cd "$REPO"
 mkdir -m 700 "$OPERATOR_ROOT/client-downloads"
 (
   cd "$OPERATOR_ROOT/client-downloads"
-  kubectl_url=https://dl.k8s.io/release/v1.36.5/bin/linux/arm64/kubectl
+  arch=$(dpkg --print-architecture)
+  case "$arch" in arm64|amd64) ;; *) echo "Unsupported client architecture: $arch" >&2; exit 1 ;; esac
+  kubectl_url="https://dl.k8s.io/release/v1.36.5/bin/linux/$arch/kubectl"
   curl -fsSLo kubectl "$kubectl_url"
   curl -fsSLo kubectl.sha256 "$kubectl_url.sha256"
   printf '%s  kubectl\n' "$(cat kubectl.sha256)" | sha256sum -c -
   plugin_url=https://github.com/Azure/kubelogin/releases/download/v0.2.10
-  curl -fsSLO "$plugin_url/kubelogin-linux-arm64.zip"
-  curl -fsSLO "$plugin_url/kubelogin-linux-arm64.zip.sha256"
-  sha256sum -c kubelogin-linux-arm64.zip.sha256
-  unzip -q kubelogin-linux-arm64.zip bin/linux_arm64/kubelogin
-  sudo install -m 0755 kubectl bin/linux_arm64/kubelogin /usr/local/bin/
+  archive="kubelogin-linux-$arch.zip"
+  binary="bin/linux_${arch}/kubelogin"
+  curl -fsSLO "$plugin_url/$archive"
+  curl -fsSLO "$plugin_url/$archive.sha256"
+  sha256sum -c "$archive.sha256"
+  unzip -q "$archive" "$binary"
+  sudo install -m 0755 kubectl "$binary" /usr/local/bin/
 )
 command -v az kubectl kubelogin
 kubectl version --client --output json | jq -er '.clientVersion.gitVersion'

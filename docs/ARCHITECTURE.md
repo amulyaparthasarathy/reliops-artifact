@@ -102,7 +102,7 @@ A completed local repair does not by itself establish admission into a cohort. F
 | Lab | Execution environment |
 | --- | --- |
 | [Offline study](../REPRODUCIBILITY.md) | The actor, relay, gateway and P4 graders use a scripted provider and in-memory resources. The analysis reads released study records and generates figures. |
-| [Local Python development](../CONTRIBUTING.md) | Component tests use fixtures. The ARM64 integration suite stages five roles and simulates Azure, Kubernetes/application and provider responses. |
+| [Local Python development](../CONTRIBUTING.md) | Component tests use fixtures. On native ARM64 and x86_64 the integration suite stages five roles and simulates Azure, Kubernetes/application and provider responses. |
 | [SocialNetwork on AKS](AZURE_SETUP.md) | The ARM64 host runs the operator tools. The Kubernetes application in the diagram runs on two AMD64 AKS workers. The evaluated incident uses a live provider. |
 
 The original proposal considered a local or cloud server. The historical architecture and fixture execution records describe an ARM64 client operating an AMD64 AKS cluster. A complete deployment on local Kubernetes remains unvalidated. [Source provenance](SOURCE_REFERENCES.md) · [Fixture pins](../infra/socialnetwork/README.md)

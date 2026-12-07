@@ -12,7 +12,7 @@ Only the AKS lab deploys SocialNetwork. Its application containers run on two Li
 | --- | --- | --- |
 | Reproduce the study offline | [Inspect two repairs](#inspect-two-repairs) below, then follow the [offline lab](REPRODUCIBILITY.md) at `v1.0.0`. Use Ubuntu 24.04 on x86_64 or ARM64 with Python 3.12 and working namespaces. | The example uses a scripted provider and an in-memory environment. The analysis rebuilds 89 claims, 24 inspection rows and the figures from published study records. |
 | Deploy SocialNetwork on AMD64 AKS | [AKS lab](docs/AZURE_SETUP.md) at engineering revision `7580dc8`. Use an ARM64 operator host and authorized Azure resources. | Preview the plan locally, then provision AKS and verify the application rollout. The incident walkthrough adds a deterministic baseline and a separately authorized paid model run before cluster removal. |
-| Run local Python development tests | [Contributor lab](CONTRIBUTING.md) on current public main. Install the Python package on Ubuntu 24.04 with Python 3.12. | Test the graders with fixtures. The ARM64 integration suite renders the chart and simulates Azure, Kubernetes/application and provider responses. |
+| Run local Python development tests | [Contributor lab](CONTRIBUTING.md) on native Ubuntu 24.04 x86_64 or ARM64 with Python 3.12. | Install the Python package, test the graders and preview the operator plan locally. On both hosts the integration suite renders the chart and simulates Azure, Kubernetes/application and provider responses. |
 
 ## Inspect two repairs
 

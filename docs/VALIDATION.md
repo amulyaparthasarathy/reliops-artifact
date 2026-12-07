@@ -9,14 +9,31 @@ Only the AKS lab has run the SocialNetwork containers. The study walkthrough use
 | [Frozen offline reader](../REPRODUCIBILITY.md) | Native Ubuntu 24.04, x86_64 and ARM64 | Installed example with a scripted provider and in-memory environment. Analysis of released data reproduced 89 claims, 24 inspection rows, eight reader hashes and thirteen historical hashes. | Executed at [v1.0.0](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0), [`39be37d` reader run](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144). |
 | [Development reader regression](../reproducibility/verify-export.sh) | Native Ubuntu 24.04, x86_64 and ARM64 | Both clean exports passed the same reader, figure comparisons, 50 focused tests and six input-rejection tests. | Executed in [`abcf8af` reader CI](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47730847477). |
 | [Local Python component tests](../CONTRIBUTING.md#3-run-a-first-local-test) | Ubuntu 24.04.3 ARM64, CPython 3.12.3 | Installed package and fixture-based scoring suite. All 30 scoring tests passed, including the successful repair with insufficient prior evidence. | Executed at `1a60d6c32f0a325c1c16fbaf92fd24b500bc1000`. [Developer walkthrough record](#public-walkthrough-checks). |
-| [ARM64 integration tests](../CONTRIBUTING.md#5-run-integration-tests-with-simulated-services-on-arm64) | Native Ubuntu 24.04 ARM64, loopback-only export | Prepared the pinned chart, staged five roles and exercised controllers and graders with simulated Azure, Kubernetes/application and provider responses. All 52 tests passed. | Executed in [`abcf8af` integration CI](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47730847397). |
+| [Native operator qualification](#native-python-operator-qualification) | Ubuntu 24.04 x86_64 and ARM64, CPython 3.12 | Installed both environments, ran the example and focused tests, checked and planned the example config offline, staged five roles and passed all 53 simulated integration tests on each host. | Executed at `8645fd3`. [x86_64 job](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47758500933/job/146427246748) · [ARM64 job](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47758500933/job/146427247165). |
+| [Earlier ARM64 integration suite](https://github.com/amulyaparthasarathy/reliops-artifact/blob/abcf8afa7bd6461f5816111976cf07f870dc908b/CONTRIBUTING.md#5-run-integration-tests-with-simulated-services-on-arm64) | Native Ubuntu 24.04 ARM64, loopback-only export | Prepared the pinned chart, staged five roles and exercised controllers and graders with simulated Azure, Kubernetes/application and provider responses. All 52 tests passed. | Executed in [`abcf8af` integration CI](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47730847397). |
 | [Local installer preview](AZURE_SETUP.md#4-check-the-example-then-select-your-account) | Ubuntu 24.04.3 ARM64 operator | `check` and `plan` read the example configuration and locks. The plan listed nine image identities and one system pool without contacting Azure or Kubernetes. | Executed at `7580dc8`. [Operator walkthrough record](#public-walkthrough-checks). |
 | Synthetic run preparation | Ubuntu 24.04.3 ARM64 operator, isolated network | `init`, `stage`, `status` and proposal generation used a synthetic installation record. Five roles staged and the unapproved draft matched its source hash. | Executed at `7580dc8`. [Run preparation record](#public-walkthrough-checks). |
 | [Optional Kubernetes API-server test](../tests/portable/test_application_envtest.py) | Ubuntu 24.04.3 ARM64, Kubernetes v1.36.2 and etcd | The API server admitted 82 objects. Resuming after interruption preserved bound object identities. With no workers or workload controllers, rollout timed out as expected. Application readiness was untested. | Executed. The [record](#api-server-only-check) identifies the tested files by hash. |
 | [AKS application deployment](AZURE_SETUP.md#7-verify-the-workers-and-install-the-pinned-application) | ARM64 operator, two East US Linux AMD64 AKS workers, Kubernetes 1.36.5 | The locked application reached 27 ready Deployments. The deterministic baseline and one live-provider incident recovered, and both resets passed. | Executed December 6 at `7580dc8`. Walkthrough inspected against the [live record](#corrected-gateway-on-dedicated-aks). |
-| Full local Kubernetes/SocialNetwork deployment | Local cluster with workers, any architecture | No matching execution record for rollout and application behavior. The ARM64 Python tests and API-server check cover only the workflows above. | Unvalidated. No tested revision or walkthrough. [Fixture platform restriction](../infra/socialnetwork/README.md). |
+| Full local Kubernetes/SocialNetwork deployment | Local cluster with workers, any architecture | No matching execution record for rollout and application behavior. The native Python tests and the ARM64 API-server check cover only the workflows above. | Unvalidated. No tested revision or walkthrough. [Fixture platform restriction](../infra/socialnetwork/README.md). |
 
-The frozen reader is `39be37d539518aefbcd0030358dedb59fe278550`. The December 6 engineering walkthrough uses `7580dc8761e3ef41676266227df665b09c610b60`. The later CI runs above tested PR #5's merge, `abcf8afa7bd6461f5816111976cf07f870dc908b`. For another development revision, match the checkout SHA in its workflow run. Each reader job publishes its measured results and source identity in `results.json`.
+The frozen reader is `39be37d539518aefbcd0030358dedb59fe278550`. The December 6 engineering walkthrough uses `7580dc8761e3ef41676266227df665b09c610b60`. The `abcf8af` CI runs tested PR #5's merge, `abcf8afa7bd6461f5816111976cf07f870dc908b`. For another development revision, match the checkout SHA in its workflow run. Each reader job publishes its measured results and source identity in `results.json`.
+
+## Native Python operator qualification
+
+The [tested source](https://github.com/amulyaparthasarathy/reliops-artifact/tree/8645fd3af718512dea6f523cc97aee38beb30d03) was `8645fd3af718512dea6f523cc97aee38beb30d03`. Both native hosts ran the same [workflow](../.github/workflows/portable-integration.yml) and [clean-export harness](../scripts/portable/verify-export.sh) using CPython 3.12 on Ubuntu 24.04. Follow the [contributor commands](../CONTRIBUTING.md) to build the two wheelhouses and run that revision.
+
+| Dependency lock | SHA-256 of the tested file |
+| --- | --- |
+| [Shared runtime version pins](../requirements-p3.lock) | `9b02ac4b90efd729b4b734583a8f0efcdbb4edf23901ea259b0133ae218b26e1` |
+| [ARM64 provider wheels](../requirements-p6-provider.lock) | `e6549fe65a9acf245acea8f4db499d8aef114995a57c79840213b713f4fbb179` |
+| [x86_64 provider wheels](../requirements-p6-provider-x86_64.lock) | `3efaa9eb1c0622083bb1a14c9ac2ed76a01b0d5181c702299ccfb41ee7415f3d` |
+
+Both provider locks pin the same 74 package versions. Nineteen wheel hashes differ by architecture. Each job downloaded binary wheels, verified the selected provider hashes at download and offline installation, and passed `pip check` in both environments. In the runtime alone, the late-probe example recovered with an unsupported first repair. All 30 scoring, seven recovery and two memory tests passed. Installer `check` and `plan` read the public example in a loopback-only namespace and verified nine image pins and a two-worker AMD64 system pool.
+
+The integration suite includes the previous 52 tests plus one enrollment test that checks the frozen host and selected lock digests and rejects an unsupported host. The staged roles exercised their existing isolation and credential boundaries with simulated external responses. In separate jobs on the same source, both native readers reproduced the scientific outputs, including all eight reader hashes, thirteen historical hashes and both matrix byte comparisons. [Simulated integration logs](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47758500933) · [Native reader logs](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47758501005)
+
+Live AKS acceptance from an x86_64 operator remains unvalidated. The live record below covers its single fixed incident on the ARM64-operated installation.
 
 ## Live engineering validation
 
@@ -84,19 +101,7 @@ Independent newcomer review followed the reader and contributor setup and traced
 
 The [portable workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/portable-integration.yml) is a separate check. Inspect its checkout SHA and individual test results before attributing a pass to any revision. It uses private temporary directories and synthetic external responses; it does not exercise Azure IAM, cloud quotas, worker scheduling or a real provider. No new live acceptance episode is part of the published study.
 
-To repeat it on a Linux ARM64 operator host, use Python 3.12, `bwrap`, `unshare`, `ip`, `git`, `jq`, `openssl`, `curl` and the standard Linux build/archive tools. Run from the public repository root. The downloads and application preparation fetch public dependencies only; the test itself has only loopback. Use the repository and a trusted operator-controlled wheelhouse, not a bundle received from an unknown source.
-
-```bash
-umask 077
-work=$(mktemp -d)
-python3.12 -m venv "$work/download"
-py="$work/download/bin/python"
-"$py" -m pip download --only-binary=:all: -d "$work/runtime-wheels" -r requirements-p3.lock
-"$py" -m pip download --only-binary=:all: --require-hashes -d "$work/provider-wheels" -r requirements-p6-provider.lock
-"$py" -m pip install --no-index --find-links="$work/runtime-wheels" -r requirements-p3.lock
-"$py" -IB scripts/portable/application.py "$work/fixture" > "$work/prepared.json"
-bash scripts/portable/verify-export.sh "$(git rev-parse HEAD)" "$work/runtime-wheels" "$work/provider-wheels" "$work/prepared.json" "$work/result"
-```
+For the native Linux operator checks, follow the [contributor walkthrough](../CONTRIBUTING.md#5-run-integration-tests-with-simulated-services). It prepares the public chart and wheelhouses before starting the disconnected export. The runtime uses the shared version pins in `requirements-p3.lock`. The provider install requires the exact wheel hashes for the host. Each export retains pip's runtime and provider installation reports alongside the checkout.
 
 ### API-server-only check
 

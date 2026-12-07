@@ -1,6 +1,6 @@
 # Reproduce the offline study
 
-Compare two scripted repairs. Watch what happens to the support grade when the backend connection check arrives one step later. Then use the published study records to rebuild the tables and figures.
+The frozen reader installs a Python package. Its actor, relay, gateway and graders run locally with a scripted provider and an in-memory environment. Compare two repairs to see how the timing of a connection check changes the support grade, then rebuild the tables and figures from the published study records. Only the [AKS lab](docs/AZURE_SETUP.md) deploys SocialNetwork.
 
 Start with [Inspect two repairs](README.md#inspect-two-repairs). Keep this page open on GitHub main. In the same Bash terminal, you should now be in the root of the `reliops-study` clone at `v1.0.0`. The tag contains the older documentation. Use one Bash session throughout so the paths you set carry forward.
 

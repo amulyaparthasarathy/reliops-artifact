@@ -1,6 +1,6 @@
 # Develop and test ReliOps locally
 
-Keep this lab open on GitHub main. Build the public Python package and run a scoring test in which a repair succeeds without prior evidence to support it. This gives you a working development loop before you need the full installer or staged runtimes. The portable integration check later in this guide exercises those components with simulated services.
+Build the public Python package from current main and run a scoring test in which a repair succeeds without prior evidence to support it. The ARM64 integration suite also runs the installer and staged roles with simulated Azure, Kubernetes/application and provider responses. It renders Kubernetes manifests locally. To run the SocialNetwork containers, follow the [AKS lab](docs/AZURE_SETUP.md) on AMD64 workers.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ mkdir -p "$HOME/src" &&
 
 Save the printed checkout path and commit so you can return to your branch. Expect the new branch and a clean working tree. Use current public main for ongoing engineering. The frozen study instructions select a different revision. [Study reproduction](REPRODUCIBILITY.md)
 
-## 2. Install the runtime
+## 2. Install the Python runtime
 
 From the checkout root, create an external workspace, acquire the runtime and build dependencies, and install the project from your branch. Keep this shell open for the following steps.
 
@@ -108,7 +108,7 @@ Stay in `$DEV_REPO` and use `$DEV_PY`. The [test map](tests/README.md) explains 
 | Enrollment, provider admission or interrupted operations | Run `unshare -Urn "$DEV_PY" -IB -m unittest discover -s tests/portable -p test_run.py -v`. Also run the portable harness for changes affecting runtime, fixture, provider or controller integration. |
 | Documentation and local links | Run `python3 scripts/check_scaffold.py` and follow the changed instructions in a new checkout. The scaffold check covers structure and file links only. |
 
-## 5. Exercise the complete portable path on ARM64
+## 5. Run integration tests with simulated services on ARM64
 
 From the same checkout and development environment, prepare the public inputs for the disconnected integration harness. The first block needs network access. Use a clean, **committed** candidate. The harness archives the named Git commit and excludes working-tree edits.
 

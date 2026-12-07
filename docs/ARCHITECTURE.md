@@ -97,13 +97,15 @@ This is a summary of the lifecycle responsibilities, not a replacement state mac
 
 A completed local repair does not by itself establish admission into a cohort. Final admission also requires the applicable setup, reset, isolation, closeout and audit checks. Preserve local outcomes and failed engineering attempts with their original disposition, including when terminal publication fails.
 
-## 6. Three public routes
+## 6. Where each lab runs
 
-| Route | What executes | What remains substituted or unavailable |
-| --- | --- | --- |
-| Offline example | Actual actor, relay, gateway and separate P4 graders | Scripted provider, in-memory resources, authored application checks and accounting |
-| Sanitized analysis | Real analysis and plotting code over released exports | Original sealed raw evidence is not authenticated by public summary regeneration |
-| Fresh live experiment | Actual provider, Kubernetes application, lifecycle and selected graders | Requires a new environment and new run identity; outcomes may differ |
+| Lab | Execution environment |
+| --- | --- |
+| [Offline study](../REPRODUCIBILITY.md) | The actor, relay, gateway and P4 graders use a scripted provider and in-memory resources. The analysis reads released study records and generates figures. |
+| [Local Python development](../CONTRIBUTING.md) | Component tests use fixtures. The ARM64 integration suite stages five roles and simulates Azure, Kubernetes/application and provider responses. |
+| [SocialNetwork on AKS](AZURE_SETUP.md) | The ARM64 host runs the operator tools. The Kubernetes application in the diagram runs on two AMD64 AKS workers. The evaluated incident uses a live provider. |
+
+The original proposal considered a local or cloud server. The historical architecture and fixture execution records describe an ARM64 client operating an AMD64 AKS cluster. A complete deployment on local Kubernetes remains unvalidated. [Source provenance](SOURCE_REFERENCES.md) · [Fixture pins](../infra/socialnetwork/README.md)
 
 Native x86_64 and ARM64 readers verified the frozen release. On December 6, 2026, public commit `7580dc8761e3ef41676266227df665b09c610b60` ran the dedicated East US deployment, deterministic baseline, provider readiness and one evaluated incident. Both lanes recovered. Only the baseline had supported first repair. Both verified protected state, reset through a healthy successor and denial of old access before infrastructure removal. The earlier interrupted baselines retain their incomplete dispositions. [Frozen reader and live validation](VALIDATION.md)
 

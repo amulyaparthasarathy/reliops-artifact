@@ -2,7 +2,9 @@
 
 ## Overview
 
-Install SocialNetwork on a dedicated Azure Kubernetes Service (AKS) cluster so an agent can investigate a failed post. Start by previewing the resources from the pinned source on your operator host. You will have two ready workers, the pinned SocialNetwork application and an installation record that the run controller can verify. Continue to the incident tutorial while the cluster is running, then return here to remove it.
+Install SocialNetwork on a dedicated Azure Kubernetes Service (AKS) cluster so an agent can investigate a failed post. Run the installer and its local `check` and `plan` commands on the ARM64 operator host. Step 6 provisions AKS. Step 7 deploys the containers on its two Linux AMD64 workers and verifies rollout. Continue to the incident tutorial while the cluster is running, then return here to remove it.
+
+The fixture pins an nginx-thrift image available only for Linux AMD64. The other eight locked images include ARM64. Running the operator tools or Python tests on ARM64 does not demonstrate that the application runs on ARM64 workers. [Application image and chart pins](../infra/socialnetwork/README.md)
 
 ```mermaid
 flowchart LR

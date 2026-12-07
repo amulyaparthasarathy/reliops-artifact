@@ -2,7 +2,7 @@
 
 The [documentation job](../.github/workflows/scaffold-check.yml) checks packaging, JSON and local paths in the active documentation index. It also guards the repository homepage against common README filenames in `.github/`, which GitHub would render ahead of the workshop. Check the signed-out homepage and follow its lab links when changing navigation.
 
-The [portable integration job](../.github/workflows/portable-integration.yml) acquires the pinned public application and dependencies before entering a clean Git export. Developer and operator inputs are not mounted. External API traffic is simulated; a passing job is not an AKS installation or model result. The native readers below remain the regression checks for the frozen scientific outputs.
+The [portable integration job](../.github/workflows/portable-integration.yml) acquires the pinned chart, Helm and Python dependencies before entering a clean Git export. Developer and operator inputs are not mounted. On native Ubuntu ARM64 it runs Python integration tests with simulated Azure, Kubernetes/application and provider responses. Helm renders the chart during preparation. Only the [AKS lab](AZURE_SETUP.md) starts the application containers. The native readers below remain the regression checks for the frozen scientific outputs.
 
 On a pull request, the reader jobs check out the PR head SHA on native Ubuntu x86_64 and ARM64 runners. Both jobs also run on pushes to main and manual dispatches. The scaffold workflow checks documentation and JSON on pushes and PRs. Its PR checkout uses GitHub's synthetic merge commit.
 

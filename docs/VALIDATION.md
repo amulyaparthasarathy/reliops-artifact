@@ -1,8 +1,22 @@
 # Validation and its limits
 
-For the publication commit, open its [native reader workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/workflows/offline-reader.yml) and select the run with the matching checkout SHA. Each architecture publishes the measured results and source/run identities in `results.json`, alongside the five figures, attribution and license texts. [Local reproduction](../REPRODUCIBILITY.md)
+## What each workflow validates
 
-The [frozen public reader run](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144) tested `39be37d539518aefbcd0030358dedb59fe278550` on both native architectures. The [offline release](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) names that commit, not the subsequent engineering implementation.
+Only the AKS lab has run the SocialNetwork containers. The study walkthrough uses the frozen release. The contributor walkthrough follows development revisions.
+
+| Workflow and entry point | Environment | What ran and what it established | Status, revision and evidence |
+| --- | --- | --- | --- |
+| [Frozen offline reader](../REPRODUCIBILITY.md) | Native Ubuntu 24.04, x86_64 and ARM64 | Installed example with a scripted provider and in-memory environment. Analysis of released data reproduced 89 claims, 24 inspection rows, eight reader hashes and thirteen historical hashes. | Executed at [v1.0.0](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0), [`39be37d` reader run](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144). |
+| [Development reader regression](../reproducibility/verify-export.sh) | Native Ubuntu 24.04, x86_64 and ARM64 | Both clean exports passed the same reader, figure comparisons, 50 focused tests and six input-rejection tests. | Executed in [`abcf8af` reader CI](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47730847477). |
+| [Local Python component tests](../CONTRIBUTING.md#3-run-a-first-local-test) | Ubuntu 24.04.3 ARM64, CPython 3.12.3 | Installed package and fixture-based scoring suite. All 30 scoring tests passed, including the successful repair with insufficient prior evidence. | Executed at `1a60d6c32f0a325c1c16fbaf92fd24b500bc1000`. [Developer walkthrough record](#public-walkthrough-checks). |
+| [ARM64 integration tests](../CONTRIBUTING.md#5-run-integration-tests-with-simulated-services-on-arm64) | Native Ubuntu 24.04 ARM64, loopback-only export | Prepared the pinned chart, staged five roles and exercised controllers and graders with simulated Azure, Kubernetes/application and provider responses. All 52 tests passed. | Executed in [`abcf8af` integration CI](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47730847397). |
+| [Local installer preview](AZURE_SETUP.md#4-check-the-example-then-select-your-account) | Ubuntu 24.04.3 ARM64 operator | `check` and `plan` read the example configuration and locks. The plan listed nine image identities and one system pool without contacting Azure or Kubernetes. | Executed at `7580dc8`. [Operator walkthrough record](#public-walkthrough-checks). |
+| Synthetic run preparation | Ubuntu 24.04.3 ARM64 operator, isolated network | `init`, `stage`, `status` and proposal generation used a synthetic installation record. Five roles staged and the unapproved draft matched its source hash. | Executed at `7580dc8`. [Run preparation record](#public-walkthrough-checks). |
+| [Optional Kubernetes API-server test](../tests/portable/test_application_envtest.py) | Ubuntu 24.04.3 ARM64, Kubernetes v1.36.2 and etcd | The API server admitted 82 objects. Resuming after interruption preserved bound object identities. With no workers or workload controllers, rollout timed out as expected. Application readiness was untested. | Executed. The [record](#api-server-only-check) identifies the tested files by hash. |
+| [AKS application deployment](AZURE_SETUP.md#7-verify-the-workers-and-install-the-pinned-application) | ARM64 operator, two East US Linux AMD64 AKS workers, Kubernetes 1.36.5 | The locked application reached 27 ready Deployments. The deterministic baseline and one live-provider incident recovered, and both resets passed. | Executed December 6 at `7580dc8`. Walkthrough inspected against the [live record](#corrected-gateway-on-dedicated-aks). |
+| Full local Kubernetes/SocialNetwork deployment | Local cluster with workers, any architecture | No matching execution record for rollout and application behavior. The ARM64 Python tests and API-server check cover only the workflows above. | Unvalidated. No tested revision or walkthrough. [Fixture platform restriction](../infra/socialnetwork/README.md). |
+
+The frozen reader is `39be37d539518aefbcd0030358dedb59fe278550`. The December 6 engineering walkthrough uses `7580dc8761e3ef41676266227df665b09c610b60`. The later CI runs above tested PR #5's merge, `abcf8afa7bd6461f5816111976cf07f870dc908b`. For another development revision, match the checkout SHA in its workflow run. Each reader job publishes its measured results and source identity in `results.json`.
 
 ## Live engineering validation
 
@@ -84,7 +98,11 @@ py="$work/download/bin/python"
 bash scripts/portable/verify-export.sh "$(git rev-parse HEAD)" "$work/runtime-wheels" "$work/provider-wheels" "$work/prepared.json" "$work/result"
 ```
 
-A separate local check used a real, disposable Kubernetes API server and etcd on ARM64 Ubuntu 24.04.3 (Python 3.12.3, Kubernetes v1.36.2). It admitted the namespace and 81 rendered objects, interrupted creation, resumed without replacing bound UIDs, rejected foreign/replaced/drifted resources, and timed out waiting for the 27 Deployments. There were **no nodes or workload controllers**, so the timeout was the expected result, not evidence of an application rollout. Exact tested SHA-256 identities: installer `04b68bc851db54fea8be71a27f23fbf60780662ba285912c5bcbb37ab6f332ca`, render `ba5ca1f2863ed4e89e8c4e79e5b9007aabfed38dbe094e68c0d28d2510812b66`. [Opt-in API-server check](../tests/portable/test_application_envtest.py)
+### API-server-only check
+
+A separate local check used a real, disposable Kubernetes API server and etcd on ARM64 Ubuntu 24.04.3 (Python 3.12.3, Kubernetes v1.36.2). It admitted the namespace and 81 rendered objects, interrupted creation, resumed without replacing bound UIDs, rejected foreign/replaced/drifted resources, and timed out waiting for the 27 Deployments. There were **no nodes or workload controllers**, so the timeout was the expected result, not evidence of an application rollout. The execution record binds the tested files by SHA-256. The installer and test harness match [revision `e1be71ae2c2b3c2ef049a5ec26972546b40c42d6`](https://github.com/amulyaparthasarathy/reliops-artifact/tree/e1be71ae2c2b3c2ef049a5ec26972546b40c42d6).
+
+The tested SHA-256 digests are installer `04b68bc851db54fea8be71a27f23fbf60780662ba285912c5bcbb37ab6f332ca`, test harness `1bfd5a78b2a0da51ed6db6a9f3b32e1f32b4b3589614f037fe306e8cfe16520f` and render `ba5ca1f2863ed4e89e8c4e79e5b9007aabfed38dbe094e68c0d28d2510812b66`. [Opt-in API-server check](../tests/portable/test_application_envtest.py)
 
 ## Private staging evidence
 

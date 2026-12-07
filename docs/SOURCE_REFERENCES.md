@@ -10,4 +10,4 @@
 | Generate and inspect figures | [Generator](../scripts/final/reproduce.py), [panels](../scripts/final/report_figures.py), [matrix plotter](../scripts/m2/plot_matrix.py), [reader tests](../tests/final/test_reader.py) |
 | Application provenance | [Chart source lock](../infra/socialnetwork/source.lock.json), [image lock](../infra/socialnetwork/images.lock.json) |
 
-The [canonical repository](https://github.com/amulyaparthasarathy/reliops) retains the full private archive, original planning documents and proposal. Some dated evidence contains references into that archive. All files used by the offline reader are local.
+The [private canonical repository](https://github.com/amulyaparthasarathy/reliops) retains the full private archive, original planning documents and proposal. Some dated evidence contains references into that archive. All files used by the offline reader are local.

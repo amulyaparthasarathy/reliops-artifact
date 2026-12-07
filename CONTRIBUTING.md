@@ -1,6 +1,6 @@
 # Develop and test ReliOps locally
 
-Build the public Python package and run a scoring test in which a repair succeeds without prior evidence to support it. This gives you a working development loop before you need the full installer or staged runtimes. The portable integration check later in this guide exercises those components with simulated services.
+Keep this lab open on GitHub main. Build the public Python package and run a scoring test in which a repair succeeds without prior evidence to support it. This gives you a working development loop before you need the full installer or staged runtimes. The portable integration check later in this guide exercises those components with simulated services.
 
 ```mermaid
 flowchart LR
@@ -33,9 +33,9 @@ Expect Python 3.12 and only the loopback interface in the namespace. If the name
 Clone public main into a new checkout and branch from its current remote head. The branch name below is a local example.
 
 ```bash
-mkdir -p "$HOME/src"
-git clone https://github.com/amulyaparthasarathy/reliops-artifact.git "$HOME/src/reliops-artifact"
-cd "$HOME/src/reliops-artifact"
+DEV_CHECKOUT=$(mktemp -d /tmp/reliops-source.XXXXXXXX)
+git clone https://github.com/amulyaparthasarathy/reliops-artifact.git "$DEV_CHECKOUT"
+cd "$DEV_CHECKOUT"
 git switch -c dev/local-workflow origin/main
 git rev-parse HEAD
 git status --short --branch
@@ -64,14 +64,26 @@ Expect `No broken requirements found.` and `Engine`. After changing code under `
 
 ## 3. Run a first local test
 
-From the checkout root, run the scoring suite with the installed runtime inside a new network namespace.
+From the checkout root, run the single scoring test that asks whether a successful guess was supported at the time. The fixture requests the repair before supplying the evidence. [Test and its two assertions](tests/p4/test_scoring.py#L17-L20) · [Support grader](src/reliops/evaluation/p4_support.py).
 
 ```bash
 cd "$DEV_REPO"
+unshare -Urn "$DEV_PY" -IB -m unittest discover -s tests/p4 -p test_scoring.py -k test_unsupported_guess_recovers_T17 -v
+```
+
+Look for this test name and a final `OK`.
+
+```text
+test_unsupported_guess_recovers_T17 (test_scoring.Scoring.test_unsupported_guess_recovers_T17) ... ok
+```
+
+The first assertion checks that the recorded events grade as `unsupported`. The second checks that the recovery fixture returns `verified_recovery=True`. A change that credits a lucky guess can fail the first assertion even if posting works. When editing the scorer, run the entire file next.
+
+```bash
 unshare -Urn "$DEV_PY" -IB -m unittest discover -s tests/p4 -p test_scoring.py -v
 ```
 
-Look for `test_unsupported_guess_recovers_T17 ... ok` (unittest also prints the class) and final `OK`. That case submits the repair without the observations the rule requires. The synthetic application recovers, while the support grader returns `unsupported`. At the December 6 public engineering revision the suite contains 30 tests. [Test case and adjacent scoring rules](tests/p4/test_scoring.py)
+At the reviewed main revision this runs 30 tests. If an edit to the installed package seems to have no effect, reinstall it from the checkout using the last install command in step 2 before retrying.
 
 For a short traced example in the same environment, run the installed entry point outside the checkout. Use a new output name each time.
 

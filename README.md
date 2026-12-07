@@ -1,34 +1,49 @@
 # ReliOps
 
-ReliOps studies whether prior incident memory helps a model repair a service and whether observations delivered before the first repair support that repair. A separate grader checks whether the application actually recovered.
+People cannot create a post and read it back. An agent changes the destination port on a Kubernetes Service and people can post again. **What evidence did the agent have when it chose that port?**
 
-**Course reference:** [v1.0.0: offline research artifact](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) fixes the reader and study evidence at `39be37d539518aefbcd0030358dedb59fe278550`. Use that tag to cite the study. The dedicated installer and fresh-run commands are on the later engineering revision, not in `v1.0.0`; they do not add episodes to the study.
+A past incident might tell the agent where to look. If the same symptom once came from a Service selecting the wrong Pods, reusing that fix could send today's traffic to the wrong backend. ReliOps gives the agent tools to inspect the current system. One grader checks which observations reached the agent before its first repair request. Another checks that people can create and read posts again and that existing data survived.
 
-## Start here
+## Inspect two repairs
 
-[Choose a route in Getting started](docs/getting-started.md). Each walkthrough starts at a public clone and ends with a check you can perform yourself.
+Start in an empty directory in Bash with Git, Python 3 and access to GitHub. This reads the published grades using Python's standard library. Keep this workshop open on GitHub main. Your terminal will use the frozen study release.
 
-| Route | What you need | What you finish with |
+```bash
+git clone --depth 1 --branch v1.0.0 https://github.com/amulyaparthasarathy/reliops-artifact.git reliops-study &&
+cd reliops-study &&
+python3 - <<'PY'
+import csv
+
+with open("docs/reviews/completion-matrix/data/episodes.csv", newline="") as source:
+    for row in csv.DictReader(source):
+        if int(row["repair_requests"]) > 0:
+            print(f"Episode {row['episode']} | recovered={row['recovery']} | first repair={row['support']}")
+PY
+```
+
+```text
+Episode 4 | recovered=True | first repair=unsupported
+Episode 6 | recovered=True | first repair=supported
+```
+
+Both repairs restored the application. In episode 4, a log reported a dependency error and the agent inspected the Service. When it requested the new port, it lacked a connection check for the selected backend. In episode 6, before asking for the change, it had traced the Service to a ready endpoint, inspected the selected Pod's declared port and received a successful TCP check for that backend. The application grader verified recovery separately in each case. [Inspect the observations at each repair request](docs/final/TRACE_REVIEW.md#three-repair-packets).
+
+## Choose your lab
+
+| Goal | Start here | What you'll see |
 | --- | --- | --- |
-| [Reproduce the study](REPRODUCIBILITY.md) | Frozen `v1.0.0`, Ubuntu 24.04 x86_64 or aarch64, Python 3.12 and namespaces. Download public wheels once. | Three scripted example grades, 89 claims, 24 inspection rows and verified figures. No live account or sealed-trace regrading. |
-| [Install on AKS](docs/AZURE_SETUP.md) and [run one acceptance](docs/LIVE_RUN.md) | Engineering checkout `7580dc8`, Linux aarch64 operator, Python 3.12, role isolation, Azure tools and approved Azure and direct OpenAI access. | One baseline, at most one evaluated incident, independent grades, recorded closeout and confirmed resource removal. Separate from the study. |
-| [Develop and extend](CONTRIBUTING.md) | Branch from current public main. Use Ubuntu 24.04, Python 3.12, public dependencies and namespaces. Full portable integration runs on ARM64. | Focused test results and an isolated integration check using simulated external services. No cloud or paid inference. |
+| Run the scripted example and reproduce the study | [Offline lab](REPRODUCIBILITY.md) · Keep your `reliops-study` clone. Use Ubuntu 24.04, x86_64 or ARM64, Python 3.12 and working namespaces. | Compare two scripted traces where the connection check changes position. Regenerate 89 claims, 24 inspection rows and the figures from published inputs. |
+| Operate a dedicated AKS installation | [AKS lab](docs/AZURE_SETUP.md) · Use engineering revision `7580dc8`, an ARM64 operator, two AMD64 workers and authorized Azure and OpenAI spending. | Check a deterministic baseline and reset, inspect one evaluated incident's grades, then verify removal of both resource groups. |
+| Develop locally | [Contributor lab](CONTRIBUTING.md) · Branch from current public main on Ubuntu 24.04 with Python 3.12. | Run the scoring assertion for a repair that worked without supporting evidence. Use the ARM64 integration suite for changes that cross runtime boundaries. |
 
-## What happened in the development study
+## Put the two repairs in context
 
-| Population | Recovered | Supported first repair | Unsupported first repair | No request |
+| Population | Recovered | Supported first repair | Unsupported first repair | No repair request |
 | --- | ---: | ---: | ---: | ---: |
-| Original model cohort, 12 episodes | 1 | 0 | 1 | 11 |
-| Expanded common tool guidance, 12 episodes | 2 | 1 | 1 | 10 |
-| Separate deterministic playbook, 6 cycles | 6 | 6 | 0 | 0 |
+| Original guidance, 12 model episodes | 1 | 0 | 1 | 11 |
+| Expanded guidance, 12 model episodes | 2 | 1 | 1 | 10 |
+| Deterministic diagnostic playbook, 6 cycles | 6 | 6 | 0 | 0 |
 
-Each model cohort covered the same two development targets and six memory/evidence conditions, with one observation per cell. The targets share one routing lineage. The sequential cohorts do not identify a causal effect of the guidance or a general memory benefit. Earlier failed campaigns retain their own dispositions. The owner accepted a development case study and deferred the held-out, retrieval and external-comparator studies. [Cases and grades](docs/final/TRACE_REVIEW.md) · [Methods](docs/METHODS.md) · [Failed campaigns and interpretation](docs/RESULTS.md)
+Each model comparison used two development targets in the same routing family and six conditions, with one episode per cell. These observations leave the effect of memory open. Earlier failed campaigns have separate records. The December 6 engineering acceptance also stands alone. Its baseline recovered with a supported first repair. Its evaluated incident recovered with an unsupported first repair. [Study methods](docs/METHODS.md) · [Results and exclusions](docs/RESULTS.md) · [Engineering record](docs/VALIDATION.md#corrected-gateway-on-dedicated-aks).
 
-## Inspect the system
-
-- [Actor and relay](src/reliops/agent/README.md), [gateway](src/reliops/gateway/README.md), [graders](src/reliops/evaluation/README.md) and [memory assignment](src/reliops/memory/README.md).
-- [Evidence and figures](docs/final/README.md), [export inventory](reproducibility/export-inventory.csv) and [historical source identities](PROVENANCE.md).
-- [December 6 live engineering record](docs/VALIDATION.md#corrected-gateway-on-dedicated-aks) including grades, access retirement, reset and removal.
-- [Contributions](docs/CONTRIBUTIONS.md), [AI assistance](AI_USAGE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
-
-Original software and synthetic fixtures use Apache-2.0. Eligible original documentation, figures and dataset curation use CC BY 4.0. Component exceptions and attribution accompany the [license scope](docs/LICENSING.md). [Publication validation](docs/VALIDATION.md)
+Cite the frozen study at `39be37d`. The release includes the claim ledger, figures, source identities and component notices. [Release v1.0.0](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) · [Evidence and figures](docs/final/README.md) · [System architecture](docs/ARCHITECTURE.md) · [Provenance](PROVENANCE.md) · [Contributions](docs/CONTRIBUTIONS.md) · [AI assistance](AI_USAGE.md) · [License scope](docs/LICENSING.md).

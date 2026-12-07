@@ -53,6 +53,9 @@ def without_fenced_code(text: str) -> str:
 def main() -> int:
     errors: list[str] = []
     paths = sorted(path for path in ROOT.rglob("*") if in_scope(path))
+    for path in (ROOT / ".github").glob("*"):
+        if path.is_file() and path.name.lower() in {"readme", "readme.md", "readme.rst"}:
+            errors.append(f"{path.relative_to(ROOT)} takes precedence over the workshop homepage.")
     for path in paths:
         if path.is_symlink():
             errors.append(f"Symlink requires explicit review: {path.relative_to(ROOT)}")

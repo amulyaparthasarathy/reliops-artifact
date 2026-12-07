@@ -4,7 +4,7 @@ Start with the [contributor setup](../CONTRIBUTING.md) for the Python environmen
 
 | What you are checking | Tests and boundary |
 | --- | --- |
-| Installed reader and analysis | [Installed reader](final/test_reader.py) runs the package from outside the checkout. [Input rejection](final/test_input_contract.py) exercises disposable copies. The [reader harness](../reproducibility/verify-export.sh) adds both manifest checks and binary comparisons. |
+| Installed reader and analysis | [Installed reader](final/test_reader.py) runs the package from outside the checkout and checks network rejection, invalid joins, the ledger and tables, case boundaries and delivery denominators. [Input rejection](final/test_input_contract.py) exercises disposable copies. The [reader harness](../reproducibility/verify-export.sh) adds both manifest checks and binary comparisons. |
 | Gateway evidence and graders | [Scoring](p4/test_scoring.py) exercises delivery order, mutations and separate grades. [Delayed-write recovery](m12/test_recovery.py) checks functional grading with historical synthetic fixtures. |
 | Historical treatment and analysis | [Memory delivery](p7/test_memory_delivery.py) checks paired bytes and empty-memory conditions. [Comparison](analysis/test_m2_comparison.py) checks the development cohorts. |
 | Installation lifecycle | [Installer](portable/test_installation.py) simulates CLI responses to exercise account/ownership checks, pending operations, cleanup and reconciliation. [Image pins](portable/test_application_pins.py) checks the admitted container inventory. |

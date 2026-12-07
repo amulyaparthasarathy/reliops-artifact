@@ -26,7 +26,7 @@ flowchart LR
 | Account authority | Obtain permission for this incident, cluster mutations and closeout. Azure continues to accrue charges during the workshop. For the paid steps the provider account owner must authorize this run using current terms for direct OpenAI Responses. An OpenRouter configuration for developing with Codex has no effect on the evaluated route. |
 | Per-run inputs | Choose a run ID, prepare a private copy of the applicable pricing terms and designate an operator-owned OpenAI project key for the provider worker. Have these and the person authorized to review the proposal available **before starting the timed installation**. No historical grant, key or private research record is required. |
 
-Use a private interactive Bash terminal. Do each numbered step separately and inspect its checkpoint before moving on. All commands below run in the engineering checkout using the runtime Python set in step 1. The emitted records, staged role directories, approvals and credential stay on the operator host outside Git.
+Keep this chapter open on GitHub main. Use a private interactive Bash terminal on the ARM64 operator with the two AMD64 workers and SocialNetwork still running. Do each numbered step separately and inspect its checkpoint before moving on. All commands below run in the engineering checkout using the runtime Python set in step 1. The emitted records, staged role directories, approvals and credential stay on the operator host outside Git.
 
 ## 1. Bind the installed application to one run (local)
 
@@ -82,6 +82,12 @@ Exercise the fixed incident with the deterministic client before spending on inf
   .disposition == "valid" and .recovery == "recovered" and
   .support == "supported" and .reset_verified'
 jq '{recovery: .recovery.disposition, support: .support.classification}' "$RUN_DIR/baseline/grades.json"
+```
+
+The status check should print `true`, followed by these grades.
+
+```json
+{"recovery": "recovered", "support": "supported"}
 ```
 
 Advance only after the baseline command and the `true` checkpoint succeed. `recovered` means the functional checks passed. `supported` means the observations delivered **before the first repair request** justified that repair. A failed admitted baseline consumes the attempt. Continue to [explicit run closeout](#close-the-run) in that case.
@@ -195,7 +201,7 @@ Only after a successful check, admit the one evaluated incident with the same ap
 
 For a fully measured, closed episode, check for `disposition: "valid"`, `reset_verified: true` and zero unresolved reservations. An admitted request has a durable intent before dispatch. Unknown responses and interruptions retain that hold. The worker and controller never retry a dispatch.
 
-## 7. Inspect the independent grades (local)
+## 7. Inspect the first repair and recovery (local)
 
 Compare what the application did with what the actor could support at its first repair. Read only selected fields from the private outputs. A measured failure to recover, an unsupported repair or no repair can each be a valid scientific observation if the run passed its engineering and reset checks.
 
@@ -207,6 +213,8 @@ for lane in baseline episode; do
   jq '{cleanup_complete, reset_verified, old_access_denied, protected_state_verified}' "$RUN_DIR/$lane/closeout.json"
 done
 ```
+
+Read the baseline and episode grades independently. In each closeout file, check the reset, protected state and old access fields. If any proof is missing, preserve the records and continue to [close the run](#close-the-run).
 
 An illustrative projection of a completed `run.py status` shows how the dispositions and grade labels fit together. These selected values match the [December 6 record](VALIDATION.md#corrected-gateway-on-dedicated-aks).
 

@@ -52,6 +52,13 @@ unshare -Urn bash -eu -c 'ip link set dev lo up; exec "$@"' verify bwrap "${load
     /work/runtime/bin/python -m pip check
     /work/provider/bin/python -m pip check
     /work/provider/bin/python -IB -c "import importlib.util as u; assert u.find_spec(\"kubernetes\") is None and u.find_spec(\"reliops\") is None"
+    (cd /work && runtime/bin/reliops-example example)
+    jq -e ".first_request_support.classification == \"unsupported\" and .recovery_fixture_grade.verified_recovery == true" \
+      /work/example/probe-after-repair/result.json
+    for suite in "p4 test_scoring.py" "m12 test_recovery.py" "p7 test_memory_delivery.py"; do
+      read -r directory pattern <<< "$suite"
+      /work/runtime/bin/python -IB -m unittest discover -s "tests/$directory" -p "$pattern" -v
+    done
     sample=configs/examples/azure-installation.example.json
     installer=(/work/runtime/bin/python -IB scripts/portable/installation.py)
     "${installer[@]}" check --config "$sample" | jq -e ".application_pins.image_count == 9"

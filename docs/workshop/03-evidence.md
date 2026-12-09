@@ -1,4 +1,4 @@
-# 3. Read an evidence record and check what reached the agent
+# Read an evidence record and check what reached the agent
 
 > **Mode** Historical inspection, expanded tool guidance. **Revision** Workshop on public main. **Where** The root of your `reliops-workshop` checkout. **Requires** Python 3 and the [six-condition table](02-memory.md).
 

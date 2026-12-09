@@ -16,7 +16,7 @@ An assigned memory is a narrative of a prior incident. A matching narrative conc
 
 Each cohort ran the six conditions once on a port-number fault and once on a Service selector fault. The first cohort had original tool guidance, the second had expanded tool guidance. Each was admitted separately, with twelve episodes. The scripted baseline completed six separate cycles with zero model calls. Earlier failed engineering campaigns have their own dispositions. The accepted study covers development cases in one routing family. The proposed twenty held-out targets, retrieval study and external-agent comparison remain deferred. [Study methods](../METHODS.md) · [Population and exclusions](../RESULTS.md#failed-and-excluded-campaigns)
 
-To study the memory assignments, read down the left column with the evidence instruction off. To study evidence instructions, compare across one row. These are comparisons between reset episodes. The order on this page is a teaching choice. One episode per cell cannot establish a causal effect of memory, evidence instructions or tool guidance.
+To study the memory assignments, read down the **Evidence instruction off** column (A, C+, C-). To study evidence instructions, compare across one row. These are comparisons between reset episodes. The order on this page is a teaching choice. One episode per cell cannot establish a causal effect of memory, evidence instructions or tool guidance.
 
 ## Locate the decision
 
@@ -63,9 +63,11 @@ Episode 6 (C+)
 
 In episode 4 the agent inspected endpoints, but they belonged to a different Service. At response 6 it read the affected downstream Service. Its first missing check was a delivered endpoint inspection for **that same Service**. In episode 6 the prior Service read (response 9), ready endpoint, selected Pod declaration and successful TCP probe all concerned the proposed route. The independent application check found that posting and reading worked in both episodes. B versus C+ changes both the memory and evidence instructions. Use this comparison to learn the grading boundary. [Reviewed repair packets and grader evidence](../final/TRACE_REVIEW.md#three-repair-packets)
 
-## See the timing in the installed example
+## Optional Ubuntu lab for receipt timing
 
-For a hands-on replay with **scripted responses**, keep this workshop terminal open. In a second Bash terminal, start in an empty directory, follow the [homepage clone and two-repair command](../../README.md#inspect-two-repairs), then the [offline lab](../../REPRODUCIBILITY.md) through **Inspect the first repair**. If you already completed the lab, use its existing terminal and results. The installed command writes one `result.json` per case under `$READER_WORK/example/`. Each step pairs the tool request with its delivered result. The numbers below are **receipt sequence numbers** from those files.
+If you are following the Git and Python historical path, read the receipt table below and [continue to memory](02-memory.md).
+
+To generate those receipts yourself with **scripted responses** on supported Ubuntu, keep this workshop terminal open. In a second Bash terminal, start in an empty directory, follow the [homepage clone and two-repair command](../../README.md#inspect-two-repairs), then the [offline lab](../../REPRODUCIBILITY.md) through **Inspect the first repair**. If you already completed the lab, use its existing terminal and results. The installed command writes one `result.json` per case under `$READER_WORK/example/`. Each step pairs the tool request with its delivered result. The numbers below are **receipt sequence numbers** from those files.
 
 | Scripted case | Ordered receipts at the decision | First repair | Independent fixture recovery |
 | --- | --- | --- | --- |

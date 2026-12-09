@@ -1,4 +1,4 @@
-# 2. Follow an assigned memory into a request
+# Follow an assigned memory into a request
 
 > **Mode** Historical inspection, expanded tool guidance. **Revision** Workshop on public main, reading the published study CSVs. **Where** A terminal at the root of your `reliops-workshop` checkout. **Requires** Python 3 and [lesson 1](01-understand-the-experiment.md).
 

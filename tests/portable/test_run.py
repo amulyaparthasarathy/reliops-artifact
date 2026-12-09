@@ -46,6 +46,22 @@ class Enrollment(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'enrollment changed'):
             run.execute('status',self.path,'alpha')
 
+    def test_freeze_binds_native_provider_lock(self):
+        import platform
+        import operator_host
+
+        run.execute('init', self.path, 'alpha')
+        frozen = run.read(self.private/'runs/alpha/freeze.json')
+        machine = platform.machine()
+        lock = {'aarch64': 'requirements-p6-provider.lock',
+                'x86_64': 'requirements-p6-provider-x86_64.lock'}[machine]
+        self.assertEqual(frozen['operator_architecture'], machine)
+        self.assertEqual(frozen['dependency_locks'], {
+            name: run.identity(run.ROOT/name) for name in ('requirements-p3.lock', lock)})
+        with patch.object(operator_host.platform, 'machine', return_value='riscv64'):
+            with self.assertRaisesRegex(ValueError, 'operator requires native Linux'):
+                run.binding(self.record, 'alpha')
+
     def test_bind_rejects_wrong_source_or_artifact(self):
         for change in ({'source_commit':'c'*40}, {'application':dict(self.record['application'],images_lock_sha256='d'*64)}):
             run.install_config.write_json(self.path,dict(self.record,**change))

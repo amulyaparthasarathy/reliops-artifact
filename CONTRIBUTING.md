@@ -1,6 +1,8 @@
-# Develop and test ReliOps locally
+# Develop and test the ReliOps Python components locally
 
-Build the public Python package from current main and run a scoring test in which a repair succeeds without prior evidence to support it. The ARM64 integration suite also runs the installer and staged roles with simulated Azure, Kubernetes/application and provider responses. It renders Kubernetes manifests locally. To run the SocialNetwork containers, follow the [AKS lab](docs/AZURE_SETUP.md) on AMD64 workers.
+This guide installs Python components on your computer. The offline example runs the actor, relay, gateway and graders with a scripted provider and an in-memory environment. The integration suite stages five roles and simulates Azure, Kubernetes/application and provider responses. Neither exercise starts SocialNetwork containers.
+
+Use native Linux x86_64 or ARM64 for local development and operator preparation. Earlier releases supplied provider wheel hashes and integration evidence only for ARM64. The [AKS walkthrough](docs/AZURE_SETUP.md) retains the ARM64 operator and two AMD64 application workers used for the December 6 live acceptance. A live acceptance from an x86_64 operator and a complete local Kubernetes/SocialNetwork deployment both remain unvalidated. [Workflow evidence](docs/VALIDATION.md#what-each-workflow-validates)
 
 ```mermaid
 flowchart LR
@@ -13,7 +15,7 @@ flowchart LR
 
 ## Before you begin
 
-Use Bash on Ubuntu 24.04 with CPython 3.12 and working unprivileged user/network namespaces. Reader checks run on x86_64 and aarch64. Use **aarch64** for the portable integration harness because its provider wheels are locked for that architecture. Public access to GitHub and Python wheels is needed for setup. The integration preparation also downloads pinned Helm and application sources. All exercises below run without cloud accounts, kubeconfig, API keys or paid inference.
+Use Bash on Ubuntu 24.04 with CPython 3.12 and working unprivileged user/network namespaces. The native reader and simulated integration jobs cover both x86_64 and aarch64 (ARM64). Use the system interpreter for your host architecture. Public access to GitHub and Python wheels is needed for setup. The integration preparation also downloads pinned Helm and application sources. All exercises below run without cloud accounts, kubeconfig, API keys or paid inference.
 
 ## 1. Check the host and create a branch
 
@@ -30,18 +32,18 @@ unshare -Urn bash -ec 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 
 
 Expect Python 3.12 and only the loopback interface in the namespace. If the namespace command fails, use a host that permits the required namespaces. The reader CI includes the scoped AppArmor setup for its disposable runner. [Reader workflow](.github/workflows/offline-reader.yml)
 
-Clone public main into a new directory under `$HOME/src` and branch from its current remote head. The unique directory name lets you run this step alongside an existing checkout.
+Keep this guide open while using the tested checkout in your terminal. Clone into a new directory under `$HOME/src` and branch from the revision used to qualify both native hosts. For ongoing development you can substitute a later `origin/main` that contains this revision.
 
 ```bash
 mkdir -p "$HOME/src" &&
   DEV_CHECKOUT=$(mktemp -d "$HOME/src/reliops-artifact.XXXXXXXX") &&
   git clone https://github.com/amulyaparthasarathy/reliops-artifact.git "$DEV_CHECKOUT" &&
   cd "$DEV_CHECKOUT" &&
-  git switch -c dev/local-workflow origin/main &&
+  git switch -c dev/local-workflow 8645fd3af718512dea6f523cc97aee38beb30d03 &&
   pwd && git rev-parse HEAD && git status --short --branch
 ```
 
-Save the printed checkout path and commit so you can return to your branch. Expect the new branch and a clean working tree. Use current public main for ongoing engineering. The frozen study instructions select a different revision. [Study reproduction](REPRODUCIBILITY.md)
+Save the printed checkout path and commit so you can return to your branch. Expect the new branch and a clean working tree. The frozen study instructions select a different revision. [Study reproduction](REPRODUCIBILITY.md)
 
 ## 2. Install the Python runtime
 
@@ -108,17 +110,17 @@ Stay in `$DEV_REPO` and use `$DEV_PY`. The [test map](tests/README.md) explains 
 | Enrollment, provider admission or interrupted operations | Run `unshare -Urn "$DEV_PY" -IB -m unittest discover -s tests/portable -p test_run.py -v`. Also run the portable harness for changes affecting runtime, fixture, provider or controller integration. |
 | Documentation and local links | Run `python3 scripts/check_scaffold.py` and follow the changed instructions in a new checkout. The scaffold check covers structure and file links only. |
 
-## 5. Run integration tests with simulated services on ARM64
+## 5. Run integration tests with simulated services
 
 From the same checkout and development environment, prepare the public inputs for the disconnected integration harness. The first block needs network access. Use a clean, **committed** candidate. The harness archives the named Git commit and excludes working-tree edits.
 
 ```bash
 cd "$DEV_REPO"
-test "$(uname -m)" = aarch64
+PROVIDER_LOCK=$("$DEV_PY" -IB scripts/portable/operator_host.py) || exit 1
 test -z "$(git status --porcelain)"
 CHECK_SHA=$(git rev-parse HEAD)
 "$DEV_PY" -m pip download --index-url https://pypi.org/simple --only-binary=:all: --require-hashes \
-  -d "$DEV_ROOT/provider-wheels" -r requirements-p6-provider.lock
+  -d "$DEV_ROOT/provider-wheels" -r "$PROVIDER_LOCK"
 "$DEV_PY" -IB scripts/portable/application.py "$DEV_ROOT/fixture" > "$DEV_ROOT/prepared.json"
 jq -e '.chart_sha256 and .rendered_sha256 and .helm_sha256' "$DEV_ROOT/prepared.json"
 ```
@@ -130,7 +132,38 @@ bash scripts/portable/verify-export.sh "$CHECK_SHA" "$DEV_ROOT/runtime-wheels" \
   "$DEV_ROOT/provider-wheels" "$DEV_ROOT/prepared.json" "$DEV_ROOT/portable"
 ```
 
-Check the printed commit, architecture, two dependency checks and final unittest `OK`. The harness creates separate runtime and provider environments, runs in a clean export with only loopback, and stages five role-specific runtimes. Simulated Azure, Kubernetes/application and provider transports exercise enrollment, proposal creation, actor execution, grading and closeout. The separate opt-in Kubernetes API server test has its own instructions and is outside this no-cloud loop. [Harness](scripts/portable/verify-export.sh) · [CI job](.github/workflows/portable-integration.yml)
+Check the printed commit, host architecture, runtime and provider lock hashes, two dependency checks and final unittest `OK`. At the pinned revision, expect 30 scoring, seven recovery and two memory tests, followed by 53 simulated integration tests. The two pip install reports in `$DEV_ROOT/portable` identify the wheel files and SHA-256 hashes actually installed. The harness creates separate runtime and provider environments, runs in a clean export with only loopback, and stages five role-specific runtimes. Simulated Azure, Kubernetes/application and provider transports exercise enrollment, proposal creation, actor execution, grading and closeout. The separate opt-in Kubernetes API-server test uses a pinned ARM64 server archive and is outside this suite. [Harness](scripts/portable/verify-export.sh) · [CI job](.github/workflows/portable-integration.yml)
+
+### Keep a provider environment for operator preparation
+
+The harness builds its own disposable pair of environments. To keep a provider interpreter alongside the runtime from step 2, use the host-selected wheelhouse from step 5. Run from the same checkout in the same shell.
+
+```bash
+cd "$DEV_REPO"
+/usr/bin/python3.12 -m venv "$DEV_ROOT/provider"
+PROVIDER_PY="$DEV_ROOT/provider/bin/python"
+PROVIDER_LOCK=$("$PROVIDER_PY" -IB scripts/portable/operator_host.py) || exit 1
+"$PROVIDER_PY" -m pip install --only-binary=:all: --no-index --require-hashes \
+  --find-links="$DEV_ROOT/provider-wheels" -r "$PROVIDER_LOCK"
+"$PROVIDER_PY" -m pip check
+```
+
+Expect `No broken requirements found.` The project and Kubernetes client belong in the runtime. The provider has a separate dependency set. The staging command checks both interpreters against their respective locks.
+
+### Preview the operator configuration
+
+From `$DEV_REPO`, use the runtime Python from step 2 with the public example. These commands read local files inside a network namespace. They require no Azure or Kubernetes account.
+
+```bash
+cd "$DEV_REPO"
+sample=configs/examples/azure-installation.example.json
+unshare -Urn "$DEV_PY" -IB scripts/portable/installation.py check --config "$sample" |
+  jq '.application_pins.image_count'
+unshare -Urn "$DEV_PY" -IB scripts/portable/installation.py plan --config "$sample" |
+  jq -r '[.node_pool.name, .config.node_count, .config.architecture, .config.node_vm_size] | @tsv'
+```
+
+Expect `9`, then `system  2  amd64  Standard_D4ads_v6` on either operator host. The architecture in the plan belongs to the AKS workers. During enrollment the controller separately records the operator architecture and hashes of the two selected dependency locks in `freeze.json`.
 
 **Clean up.** There are no remote resources in this workflow. Keep any logs or example results you want. To discard the disposable environment, verify the printed path is your newly created temporary directory, then run the removal in the same shell.
 

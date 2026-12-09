@@ -2,6 +2,7 @@
 import argparse
 import os
 import re
+import platform
 import signal
 import sys
 import time
@@ -16,6 +17,7 @@ sys.path.insert(0, str(HERE.parents[1]/'src'))
 
 import install_config
 import installation
+from operator_host import RUNTIME_LOCK, provider_lock
 from reliops.agent.accounting import Ledger
 from reliops.agent.direct_profile import MODEL, URL
 from reliops.agent.m2_doc_protocol import request
@@ -70,7 +72,8 @@ def binding(record, run_id):
     return {key:record[key] for key in ('installation_id','source_commit','cluster_id','config_sha256','kubeconfig',
                                         'azure_cluster_uid','kube_system_uid','owner_nonce','api_binding')} | {
         'run_id':run_id,'application':record['application'],'scientific':scientific(),
-        'dependency_locks':{name:identity(ROOT/name) for name in ('requirements-p3.lock','requirements-p6-provider.lock')}}
+        'operator_architecture':platform.machine(),
+        'dependency_locks':{name:identity(ROOT/name) for name in (RUNTIME_LOCK, provider_lock())}}
 
 
 def authority_policy(path, record, frozen, purpose, *, synthetic=False):

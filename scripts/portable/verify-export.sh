@@ -40,15 +40,30 @@ unshare -Urn bash -eu -c 'ip link set dev lo up; exec "$@"' verify bwrap "${load
     python3.12 -c "import socket; assert [name for _, name in socket.if_nameindex()] == [\"lo\"]"
     printf "Portable integration, commit %s\n" "$PORTABLE_TEST_COMMIT"
     uname -smr
+    cat /etc/os-release
     python3.12 -V
+    provider_lock=$(python3.12 -IB scripts/portable/operator_host.py)
+    sha256sum requirements-p3.lock "$provider_lock"
     python3.12 -m venv /work/runtime
     python3.12 -m venv /work/provider
-    /work/runtime/bin/python -m pip install --quiet --no-index --find-links=/gateway-wheels -r requirements-p3.lock
-    /work/provider/bin/python -m pip install --quiet --no-index --find-links=/provider-wheels --require-hashes -r requirements-p6-provider.lock
+    /work/runtime/bin/python -m pip install --report /work/runtime-install.json --quiet --only-binary=:all: --no-index --find-links=/gateway-wheels -r requirements-p3.lock
+    /work/provider/bin/python -m pip install --report /work/provider-install.json --quiet --only-binary=:all: --no-index --find-links=/provider-wheels --require-hashes -r "$provider_lock"
     /work/runtime/bin/python -m pip install --quiet --no-deps --no-build-isolation --no-index .
     /work/runtime/bin/python -m pip check
     /work/provider/bin/python -m pip check
     /work/provider/bin/python -IB -c "import importlib.util as u; assert u.find_spec(\"kubernetes\") is None and u.find_spec(\"reliops\") is None"
+    (cd /work && runtime/bin/reliops-example example)
+    jq -e ".first_request_support.classification == \"unsupported\" and .recovery_fixture_grade.verified_recovery == true" \
+      /work/example/probe-after-repair/result.json
+    for suite in "p4 test_scoring.py" "m12 test_recovery.py" "p7 test_memory_delivery.py"; do
+      read -r directory pattern <<< "$suite"
+      /work/runtime/bin/python -IB -m unittest discover -s "tests/$directory" -p "$pattern" -v
+    done
+    sample=configs/examples/azure-installation.example.json
+    installer=(/work/runtime/bin/python -IB scripts/portable/installation.py)
+    "${installer[@]}" check --config "$sample" | jq -e ".application_pins.image_count == 9"
+    "${installer[@]}" plan --config "$sample" | jq -e \
+      ".node_pool.name == \"system\" and .config.node_count == 2 and .config.architecture == \"amd64\""
     export PORTABLE_PROVIDER_PYTHON=/work/provider/bin/python PORTABLE_PUBLIC_INPUTS=/public-inputs
     /work/runtime/bin/python -IB -m unittest discover -s tests/portable -p "test_*.py" -v
   '

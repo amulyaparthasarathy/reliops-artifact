@@ -1,6 +1,6 @@
 # Research methods
 
-The admitted populations, protocols and evaluation code are available in this checkout. The source memory texts and sealed episode data remain private. [Accepted scope](DECISIONS.md)
+The admitted populations, protocols and evaluation code are available in this checkout. The source memory texts and sealed episode data remain private. The public analysis rebuilds results from released records. Independently regrading the original episodes requires their sealed inputs. [Accepted scope](DECISIONS.md) · [Glossary](GLOSSARY.md)
 
 The historical source reviewed is `amulyaparthasarathy/reliops` at `fd5d5de3b7dcc5c79779821a53e650448c4bfbe0`. The original proposal and planning records are private. The source guide identifies the public decision excerpt, graders and admitted evidence for each comparison. [Sources available to readers](SOURCE_REFERENCES.md).
 
@@ -23,7 +23,7 @@ Each development target was evaluated under six conditions:
 | Applicable memory with evidence procedure | D+ | Applicable prior incident | On |
 | Similar-looking memory with evidence procedure | D- | Prior incident intended to look relevant but not apply | On |
 
-The positive and negative labels describe the experimental assignment. They are not outcome grades. The evaluated actor must not receive those labels or the hidden assignment map.
+The positive and negative labels describe the experimental assignment. They are not outcome grades. The actor's request contains the assigned memory text and evidence instructions without the condition labels or hidden assignment map. [Request construction](../src/reliops/agent/m2_protocol.py)
 
 The corresponding memory-only and memory-plus-evidence conditions used verified identical assigned memory bytes. That control helps separate the evidence procedure from changes in memory content. A memory-delivery check establishes exposure to the assigned text, not that the model used it correctly.
 
@@ -38,16 +38,57 @@ Each cohort contains one episode for each of the two targets under each of the s
 
 | Plain-English name | Historical identifier | Membership |
 | --- | --- | --- |
-| Original development comparison | Original M2 | Twelve episodes |
-| Development comparison with expanded common tool guidance | M2-DOC completion | Twelve episodes |
+| Original agent cohort | Original M2 | Twelve episodes |
+| Agent cohort with expanded tool guidance | M2-DOC completion | Twelve episodes |
 
-Keep these cohorts separate. They were executed with distinct frozen candidates and their own admission records. The second cohort is not an additional independent sample of twelve fault scenarios.
+These cohorts were executed with distinct frozen candidates and their own admission records, and their results are reported separately. Both use the same two development faults. The second cohort is not an additional independent sample of twelve fault scenarios.
 
-A separate deterministic diagnostic playbook completed three admitted cycles for each target. Those six scripted cycles used no model calls. They are a baseline and a check of the incident environment, not an external-agent comparator or six extra model episodes.
+A separate deterministic diagnostic playbook (M1) completed three admitted cycles for each target. Those six scripted cycles used no model calls. They are a baseline and a check of the incident environment, not an external-agent comparator or six extra model episodes.
 
 Earlier demonstrations, development comparisons and failed engineering campaigns have their own records. The twenty-four admitted comparison episodes are not the total lifetime count of project activity.
 
-The owner accepted a development case study as the final delivery scope. The proposed larger held-out study, retrieval evaluation, external-agent comparator and corresponding confirmatory effect analysis remain deferred. No held-out targets were admitted. Preserve that reduction in scope explicitly.
+The accepted final delivery is a development case study. The proposed larger held-out study, retrieval evaluation, external-agent comparator and corresponding confirmatory effect analysis remain deferred. No held-out targets were admitted. The completed study therefore has a smaller scope than the original proposal. [Historical scope decision](DECISIONS.md)
+
+## Model and episode configuration
+
+Both twelve-episode cohorts used the following model configuration and episode limits. These describe the recorded study. The later [public live workflow](LIVE_RUN.md) has its own source revision and acceptance record.
+
+| Setting | Original cohort and expanded-tool-guide cohort |
+| --- | --- |
+| Requested model | `gpt-6-luna` |
+| Provider and API | OpenAI direct Responses API, `https://api.openai.com/v1/responses` |
+| Adapter model route | `openai/gpt-6-luna` |
+| Service tier | `default` |
+| Reasoning effort | `low` |
+| Maximum output tokens | 4,096 per model response |
+| Conversation history | Full permitted native history, with automatic truncation disabled |
+| Tool selection | At most one tool per response, with parallel tool calls disabled |
+| Active actor window | Up to 600 seconds per episode |
+| Model requests | At most 32 per episode |
+| Gateway requests | At most 32 per episode |
+| Repair slots | At most 3 per episode |
+| Provider request timeout | Up to 45 seconds, shortened by remaining actor time and authorization expiry |
+| Automatic provider retries and fallback models | 0 of each |
+| Local workload-estimate ceiling | 65,536 per request |
+
+The [original result record](reviews/2026-11-24_M2_DEVELOPMENT_RESULTS.json) supplies `model`, `identities.native_settings` and `identities.model_budget`. The [expanded-guidance completion record](reviews/2026-11-26_M2_DOC_COMPLETION.md) describes the retained settings. The [direct provider profile](../src/reliops/agent/direct_profile.py), [original request builder](../src/reliops/agent/m2_protocol.py), [expanded-guidance request builder](../src/reliops/agent/m2_doc_protocol.py) and [budget policy](../src/reliops/agent/m2_policy.py) define their implementation. The expanded builder adds the common guide and tool descriptions to the original request construction.
+
+The historical source identities are:
+
+| Cohort | Executed source commit | Request profile |
+| --- | --- | --- |
+| Original agent cohort | `2d7019f5d4c67feddee4a67c8f38123548dd739a` | `m2-six-condition-v1` |
+| Agent cohort with expanded tool guidance | `76acc1f3493643f8b6acbcb302d9c04e384007d8` | `m2-doc-six-condition-v1` |
+
+The [executed-source index](../reproducibility/executed-sources.csv) maps these commits to the distributed historical files and their digests. These original research commits identify the executed protocols. The public checkout revisions used by today's reader and live guides are listed separately in the [README](../README.md#start-here).
+
+### How to read the limits
+
+The output-token limit applies to each response, not to the whole episode. The actor window covers active investigation, not installation, fault preparation, grading or reset. Model requests and gateway requests have separate counters, and an episode may finish before either limit is reached.
+
+The local workload estimate is a request-size heuristic based on serialized UTF-8 bytes, framing and prior reasoning-output allowances. It is not an exact token count or a statement of the provider's context window. The relay also checks returned usage: a reported input above 32,768 tokens terminates the episode with `workload_budget_exceeded` after the response is recorded. The 65,536 estimate and 32,768 reported-token guard measure different quantities. [Estimator](../src/reliops/agent/accounting.py) · [Original executed relay](../reproducibility/historical/2d7019f5/src/reliops/agent/relay.py) · [Expanded-guidance relay](../src/reliops/agent/relay.py)
+
+Financial reservations use a separate conservative provider-input bound of at least 1,050,000 tokens and 4,096 output tokens per request. That bound reserves money under the recorded price contract. It does not enlarge the actor's request or workload limits. [Price and reservation contract](../src/reliops/agent/shared_a_policy.py)
 
 ## Episode sequence
 
@@ -78,30 +119,32 @@ The recorded classifications are:
 | Ambiguous | The grader reports its defined ambiguous category |
 | No request | No qualifying repair request occurred |
 
-The released grader and its versioned definitions must remain the authority for exact predicates. Do not replace those predicates with a prose approximation or score a new rule against the old outcomes.
+The reported classifications use the released grader's executed, versioned predicates. The prose here explains those grades without redefining their rules. The [executed-source index](../reproducibility/executed-sources.csv) identifies the support and recovery implementations used by each cohort.
 
-Recovery and support are separate. Preserve both dimensions in every result table.
+Recovery and support are separate dimensions in the [result tables](RESULTS.md).
 
 ## Evidence delivery and exploratory analysis
 
 The evidence procedure asks for structured evidence records. Record completeness, citation validity, delivered observations, repair support and application recovery are different measurements.
 
-Use response denominators for response-level measures and episode denominators for episode outcomes. Missing and malformed evidence records remain in the relevant totals. Zero recorded citation issues on an unassessed missing record does not establish valid citation use.
+Response-level measures use response denominators, and episode outcomes use episode denominators. Missing and malformed evidence records remain in the relevant totals. Zero recorded citation issues on an unassessed missing record does not establish valid citation use.
 
-The public analysis also includes a post hoc marker for successful direct inspection of a nominated downstream Service. It is an exploratory observation. In selector cases, that marker does not establish whether the faulty Service was inspected. It must not be described as successful fault localization.
+The public analysis also includes a post hoc marker for successful direct inspection of a nominated downstream Service. It is an exploratory observation. In selector cases, that marker does not establish whether the faulty Service was inspected, so it does not measure successful fault localization.
 
 ## Inclusion and failure handling
 
 A complete research admission requires the recorded incident, grading, reset and campaign checks. Some earlier campaigns retained local episode outcomes but did not meet the full admission conditions.
 
-Keep those outcomes and their failure dispositions visible. Do not combine local outcomes from failed candidates into a complete admitted cohort, omit adverse valid episodes, or infer a favorable result from an engineering retry.
+The release retains those local outcomes and their failure dispositions separately from the admitted cohorts. Valid adverse episodes remain included. An engineering retry does not revise the outcome or missing evidence of an earlier attempt.
 
 The public [results summary](RESULTS.md) distinguishes the main cohorts, scripted baseline and failed campaigns.
 
-## Fixed rules during publication
+<a id="fixed-rules-during-publication"></a>
 
-Migration should preserve conditions, assignment relationships, prompts/settings, tool semantics, grading predicates, reset checks, outcome membership and denominators. Public-facing names may become clearer while historical identifiers remain in provenance.
+## Relationship to the public release
 
-A change required for a portable new installation should receive a new configuration identity and its own validation. It must not silently change the historical research protocol or alter reported outcomes.
+The public release preserves the study conditions, assignment relationships, prompts and settings, tool semantics, grading predicates, reset checks, outcome membership and denominators. Reader-facing names explain historical identifiers that remain in provenance.
 
-See the [evidence policy](EVIDENCE_POLICY.md) and [migration plan](MIGRATION.md).
+Subsequent installation engineering has its own configuration identities and validation. Its results are separate from the historical research protocol and reported study outcomes.
+
+The [evidence policy](EVIDENCE_POLICY.md) and [public transformation record](MIGRATION.md) describe the release boundary.

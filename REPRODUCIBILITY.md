@@ -1,6 +1,12 @@
-# Reproduce the offline study
+<a id="reproduce-the-offline-study"></a>
 
-The frozen reader installs a Python package. Its actor, relay, gateway and graders run locally with a scripted provider and an in-memory environment. Compare two repairs to see how the timing of a connection check changes the support grade, then rebuild the tables and figures from the published study records. Only the [AKS lab](docs/AZURE_SETUP.md) deploys SocialNetwork.
+# Run the offline lab and rebuild the published results
+
+This lab has two parts. First, install the Python package and run three scripted examples through its actor, relay, gateway and graders in an in-memory environment. Compare two repairs to see how the timing of a connection check changes the support grade. Then rebuild the published tables and figures from the released study records and check their output hashes.
+
+The examples use a scripted provider and require no model credentials. Rebuilding the analysis regenerates 89 claims and 24 inspection rows from public inputs; it does not independently regrade the original episodes. Historical regrading requires sealed evidence, and repeating the original 24-episode experiment also requires private memory texts and historical campaign inputs that this release does not supply. See the [public export boundary](docs/MIGRATION.md#public-transformations).
+
+For guided inspection of all six historical conditions, use the [workshop](docs/workshop/README.md). The separate [AKS lab](docs/AZURE_SETUP.md) deploys SocialNetwork and supports one fixed live incident: condition B, a port-number fault, zero memory bytes and expanded tool guidance.
 
 Keep this page open on GitHub main. The commands below create a separate `reliops-study` checkout at the frozen `v1.0.0` release, which contains the older documentation. Use one Bash session throughout so the paths you set carry forward.
 
@@ -13,6 +19,8 @@ sudo apt-get update
 sudo apt-get install -y git bash ca-certificates python3.12 python3.12-venv \
   util-linux coreutils diffutils tar bubblewrap fontconfig
 ```
+
+`bubblewrap` is needed only for the final [clean-export harness](#verify-a-clean-export). The earlier example and analysis commands use `unshare` from `util-linux` and need unprivileged user and network namespaces.
 
 From a directory where you can create a new checkout, clone the frozen study as your ordinary user. If you already have this tagged clone, open its root and continue with the checks below.
 
@@ -41,6 +49,19 @@ loopback only
 ```
 
 If the hashes differ, repeat the tagged clone step above in a fresh directory. For a missing `ensurepip`, install `python3.12-venv`. If `unshare` reports “Operation not permitted”, use a host that allows unprivileged user and network namespaces. Both architectures passed the [release reader workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144).
+
+Record the compression-library versions for the historical byte check later:
+
+```bash
+/usr/bin/python3.12 - <<'PY'
+import zlib
+
+print("zlib build:", zlib.ZLIB_VERSION)
+print("zlib runtime:", zlib.ZLIB_RUNTIME_VERSION)
+PY
+```
+
+The recorded rendering environments used zlib 1.3. Keep your reported versions with the other environment details. Version strings alone do not identify the complete rendering or compression stack. [Recorded rendering environment](docs/VALIDATION.md#recorded-rendering-environment).
 
 ## Install the reader
 
@@ -144,25 +165,50 @@ The original 12-episode comparison has its own panel, `original.svg`. The six de
 
 ## Check the output bytes
 
-From the clone root, compare the regenerated data and graphics with the released digests.
+There are two related checks. The eight portable outputs are the claim ledger, tables, inspection rows, figure-input JSON and four SVGs. The historical manifest contains those same eight files plus four PDFs and one PNG. These checks establish agreement with the released analysis outputs; they do not replay the sealed episode evidence.
+
+### Portable reader-output check
+
+From the clone root, compare the regenerated data, text and vector graphics with the [eight-file manifest](docs/final/READER_OUTPUTS.sha256).
 
 ```bash
 (cd "$READER_WORK/analysis" && sha256sum -c "$REPO/docs/final/READER_OUTPUTS.sha256")
+```
+
+Expect eight `OK` lines and exit status `0`.
+
+### Historical byte-for-byte check
+
+Compare all thirteen files with the [historical manifest](docs/final/FD3_OUTPUTS.sha256). The two `cmp` commands also compare the matrix PDF and PNG directly with the committed originals; those files are already included in the thirteen-file check.
+
+```bash
 (cd "$READER_WORK/analysis" && sha256sum -c "$REPO/docs/final/FD3_OUTPUTS.sha256")
 cmp docs/reviews/completion-matrix/figures/matrix.pdf "$READER_WORK/analysis/figures/matrix.pdf"
 cmp docs/reviews/completion-matrix/figures/matrix.png "$READER_WORK/analysis/figures/matrix.png"
 ```
 
-Expect eight `OK` lines for the portable files, thirteen for the historical rendering and silence from both comparisons. A rendering mismatch can depend on the plotting libraries, fonts and compression stack. Compare your environment with the [recorded reader environments](docs/VALIDATION.md#observed-outcomes).
+Expect thirteen `OK` lines, silence from both comparisons and exit status `0` from each command. Exact PDF and PNG bytes depend on the recorded plotting, font and compression stack. If the eight portable hashes pass but binary files differ, record the portable check as passed and the historical byte check as failed. Compare Matplotlib, FreeType, fonts and zlib, including any alternative compression implementation, with the [recorded rendering environment](docs/VALIDATION.md#recorded-rendering-environment). Identical-looking images do not satisfy the byte check, and the expected hashes remain unchanged.
 
-For a full reproduction, mount a clean Git export and the downloaded wheels in a new filesystem with an empty home and loopback only. This repeats installation and grading independently of your working tree.
+### Verify a clean export
+
+The final harness mounts a clean Git export and the downloaded wheels in a new filesystem with an empty home and loopback only. It repeats installation, the scripted example, analysis and verification independently of your working tree. This is the step that requires `bubblewrap`.
 
 ```bash
-cd "$REPO"
-bash reproducibility/verify-export.sh "$(git rev-parse HEAD)" "$READER_WORK/wheels" "$READER_WORK/clean-export"
+(
+  cd "$REPO" || exit
+  if bash reproducibility/verify-export.sh \
+    "$(git rev-parse HEAD)" "$READER_WORK/wheels" "$READER_WORK/clean-export"
+  then
+    printf 'Clean-export verification passed (exit 0).\n'
+  else
+    verification_status=$?
+    printf 'Clean-export verification failed (exit %s).\n' "$verification_status" >&2
+    exit "$verification_status"
+  fi
+)
 ```
 
-Expect 50 passing focused tests across five groups, six input-integrity rejection checks, the digest checks and both binary comparisons. Find the independent analysis under `$READER_WORK/clean-export/results/analysis`. The harness needs a new output directory for each run. [Harness source](reproducibility/verify-export.sh).
+Expect 50 passing focused tests across five groups, six input-integrity rejection checks, the digest checks and both binary comparisons. **The harness succeeds only when it exits with status `0`.** The wrapper prints a final status and preserves a failure's nonzero exit code. Earlier `OK` lines do not override a later failure. Find the independent analysis under `$READER_WORK/clean-export/results/analysis`. The harness needs a new output directory for each run. [Harness source](reproducibility/verify-export.sh).
 
 Your clone stays in place. To reclaim the temporary space after saving any results you want, inspect the path and remove the workspace you just created.
 

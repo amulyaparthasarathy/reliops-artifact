@@ -10,7 +10,26 @@ The system introduces controlled faults into a microservices application, gives 
 
 This repository contains the implementation, a guided workshop, and reproducible artifacts from a **24-episode development case study**. Start with the workshop to explore the experiments and results without a cloud account.
 
-**[Start the guided workshop](docs/workshop/README.md)** · [Explore the architecture](docs/ARCHITECTURE.md) · [Reproduce the study](REPRODUCIBILITY.md)
+**[Start the guided workshop](docs/workshop/README.md)** · [Explore the architecture](docs/ARCHITECTURE.md) · [Rebuild the published results](REPRODUCIBILITY.md)
+
+<a id="choose-your-lab"></a>
+
+## Start here
+
+You can inspect the released experiment records, run a scripted offline demonstration, and rebuild the published tables and figures. The public live lab runs one fixed incident configuration. Repeating the original 24-episode experiment requires private inputs and historical campaign setup that are not included in this release.
+
+Read the guides on current **main**, then use the source revision specified for your path. The frozen release, contributor baseline and recorded live acceptance identify different validated workflows.
+
+| Your goal | What the public workflow provides | Guide and source revision |
+| --- | --- | --- |
+| **Understand the experiment** | Compare all six conditions and inspect evidence delivery and repair decisions in released records. Git and Python are sufficient. | **[Guided workshop](docs/workshop/README.md)**. Recommended first visit. Use current `main` and record `git rev-parse HEAD`. |
+| **Run offline examples and rebuild results** | Run three scripted cases through the installed components in an in-memory environment, then regenerate the published analysis. | [Offline lab](REPRODUCIBILITY.md), frozen `v1.0.0` at `39be37d`. |
+| **Deploy and run one live incident** | Install SocialNetwork on AKS and run the port-number fault with condition B: evidence instructions on, zero memory bytes and expanded tool guidance. | [AKS setup](docs/AZURE_SETUP.md) → [environment tour](docs/workshop/05-explore-the-environment.md) → [live run](docs/LIVE_RUN.md). Recorded source: `7580dc8`. Finish with [removal](docs/AZURE_SETUP.md#remove-the-installation). |
+| **Explore or extend the implementation** | Install the Python components, test the graders and exercise role integration with simulated services. | [Contributor guide](CONTRIBUTING.md), baseline `8645fd3` or a later revision containing it, as described in the guide. |
+
+All six conditions are available for **historical inspection**. Rebuilding the analysis uses released summaries; independently regrading the original episodes requires their sealed evidence. The live lab is separate from the 24 study episodes. [Public release boundary](docs/MIGRATION.md#public-transformations).
+
+The offline and contributor paths support native Ubuntu 24.04 on x86_64 and ARM64. The recorded live configuration uses an ARM64 operator and AMD64 AKS workers. A complete local Kubernetes deployment and live acceptance from an x86_64 operator remain unvalidated. [Validation scope](docs/VALIDATION.md#what-each-workflow-validates).
 
 ## How ReliOps works
 
@@ -48,30 +67,17 @@ The episodes differ in both memory and evidence instructions. This example illus
 | --- | --- | --- |
 | None | A | B |
 | Matching incident | C+ | D+ |
-| Look-alike incident | C− | D− |
+| Look-alike incident | C- | D- |
 
-Memory off still preserves the current episode's conversation and observations. The paired C+/D+ and C−/D− conditions use identical assigned memory text. Original memory narratives remain private; the workshop explains their roles and lets readers inspect the released delivery records.
+Memory off still preserves the current episode's conversation and observations. The paired C+/D+ and C-/D- conditions use identical assigned memory text. Original memory narratives remain private; the workshop explains their roles and lets readers inspect the released delivery records.
 
 **Evidence instructions** ask the agent to record supporting observations, conflicting observations and unresolved questions. Logging and independent grading remain active in every condition. A complete evidence record does not by itself establish that a repair is supported.
 
 **Tool guidance** was studied in two separately admitted groups of 12 episodes. Both groups covered the six conditions on two related faults: a Service selector mismatch and a Service destination-port mismatch. The original guidance included tool names, schemas and common instructions. Expanded guidance added descriptions and calling conventions for the same tools, permissions and budgets.
 
-[Research methods](docs/METHODS.md) · [Compare memories](docs/workshop/02-memory.md) · [Inspect evidence](docs/workshop/03-evidence.md) · [Compare tool guidance](docs/workshop/04-tool-guidance.md)
+Both historical model cohorts used `gpt-6-luna` through the OpenAI Responses API, with the default service tier and low reasoning effort. The [model and episode configuration](docs/METHODS.md#model-and-episode-configuration) lists the request, token and time limits.
 
-<a id="choose-your-lab"></a>
-
-## Start here
-
-| Your goal | What you will do | Where to start |
-| --- | --- | --- |
-| **Understand the experiment** | Compare all six conditions, follow evidence delivery and inspect repair decisions in released records. Git and Python are sufficient. | **[Guided workshop](docs/workshop/README.md)**. Recommended first visit. |
-| **Install and reproduce offline** | Run three scripted examples through the installed agent components in an in-memory environment, then rebuild the published analysis. | [Offline lab](REPRODUCIBILITY.md). Follow its Ubuntu prerequisites and frozen-release checkout. |
-| **Deploy and run a live incident** | Install SocialNetwork on AKS, inspect the application and run the supported engineering acceptance with Azure and model access. | [AKS setup](docs/AZURE_SETUP.md) → [environment tour](docs/workshop/05-explore-the-environment.md) → [live run](docs/LIVE_RUN.md) → [removal](docs/AZURE_SETUP.md#remove-the-installation). |
-| **Explore or extend the implementation** | Install the Python components, test the graders and exercise role integration with simulated services. | [Contributor guide](CONTRIBUTING.md). |
-
-All six conditions are available for **historical inspection**. The public live workflow is fixed to condition B: evidence instructions on, zero memory bytes and expanded tool guidance. It is separate from the 24 study episodes.
-
-The offline and contributor paths support native Ubuntu 24.04 on x86_64 and ARM64. The recorded live configuration uses an ARM64 operator and AMD64 AKS workers. Only the AKS path deploys the SocialNetwork containers; a complete local Kubernetes deployment and live acceptance from an x86_64 operator remain unvalidated. Each guide specifies its tested revision and prerequisites. [Validation scope](docs/VALIDATION.md#what-each-workflow-validates).
+[Research methods](docs/METHODS.md) · [Compare memories](docs/workshop/02-memory.md) · [Inspect evidence](docs/workshop/03-evidence.md) · [Compare tool guidance](docs/workshop/04-tool-guidance.md) · [Terminology](docs/GLOSSARY.md)
 
 <a id="put-the-two-repairs-in-context"></a>
 
@@ -87,7 +93,7 @@ The development case study illustrates why application recovery and support for 
 
 The playbook used no model calls and provides a separate scripted baseline. Its cycles are not part of the 24 model episodes.
 
-The study covers two related development faults, with one episode per condition in each cohort. It provides an implemented system and inspectable case evidence, while leaving the broader effect of memory unresolved. The observed differences do not establish a causal effect of memory, evidence instructions or expanded tool guidance. The proposed larger held-out study remains deferred.
+The study covers two related development faults. Each cohort contains one episode for each condition on each fault. It provides an implemented system and inspectable case evidence, while leaving the broader effect of memory unresolved. The observed differences do not establish a causal effect of memory, evidence instructions or expanded tool guidance. The proposed larger held-out study remains deferred.
 
 [Results and exclusions](docs/RESULTS.md) · [Evidence and figures](docs/final/README.md) · [Reviewed cases](docs/final/TRACE_REVIEW.md). Earlier failed campaigns and the later live engineering acceptance have their own records and are excluded from the table above. [Live engineering record](docs/VALIDATION.md#corrected-gateway-on-dedicated-aks).
 
@@ -98,6 +104,7 @@ The study covers two related development faults, with one episode per condition 
 | [src/reliops/](src/reliops/) | Agent runtime, tool gateway, environment control, memory handling and independent graders. |
 | [docs/workshop/](docs/workshop/README.md) | Guided lessons and historical inspection exercises. |
 | [docs/final/](docs/final/README.md) | Released evidence index, case reviews, claims, tables and figures. |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | Evaluation terms and the historical labels used in records and scripts. |
 | [infra/](infra/) | Application preparation and infrastructure assets. |
 | [scripts/](scripts/README.md) | Operator workflows and analysis entry points. |
 | [tests/](tests/README.md) | Component and integration tests. |
@@ -107,6 +114,6 @@ The study covers two related development faults, with one episode per condition 
 
 The frozen study release is **[v1.0.0](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0)** at `39be37d539518aefbcd0030358dedb59fe278550`. Cite that release for the study. Current workshop documentation and subsequent engineering have their own revisions; each lab identifies the source to use.
 
-- **Verify and reproduce:** [offline lab](REPRODUCIBILITY.md), [validation record](docs/VALIDATION.md) and [source provenance](PROVENANCE.md).
+- **Rebuild and verify published outputs:** [offline lab](REPRODUCIBILITY.md), [validation record](docs/VALIDATION.md) and [source provenance](PROVENANCE.md).
 - **Understand the research:** [methods](docs/METHODS.md), [results](docs/RESULTS.md) and [evidence index](docs/final/README.md).
 - **Credit and licensing:** [project contributions](docs/CONTRIBUTIONS.md), [AI assistance](AI_USAGE.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [license scope](docs/LICENSING.md).

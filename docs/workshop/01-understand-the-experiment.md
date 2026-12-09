@@ -1,8 +1,18 @@
 # What did the agent know at its first repair?
 
-> **Historical inspection** · Read the workshop on main. Run Python 3 in Bash at the root of the main clone from the [workshop setup](README.md#start-the-historical-lessons). This exercise reads two released CSV files containing actions and outcomes. It writes no files.
+> **Goal:** Locate the first repair in two recorded episodes and explain why both recovered but received different support grades.
+>
+> **Mode:** Historical inspection of released records. The command reads files and prints results.
+>
+> **Before you start:** Complete the [workshop setup](README.md#start-the-historical-lessons). You need Bash and Python 3.7 or newer.
+>
+> **Revision:** Current public `main`, reading the study exports carried forward from `v1.0.0`. Keep the commit printed during setup.
+>
+> **Where to run:** The root of your `reliops-workshop` checkout.
+>
+> **Next:** [Compare assigned memories](02-memory.md).
 
-A user cannot create a post and read it back. A past incident can suggest a repair. Current observations can support or contradict that suggestion. Your goal is to locate the decision in two recorded episodes and explain how both recovered with different grades.
+A user cannot create a post and read it back. A past incident can suggest a repair. Current observations can support or contradict that suggestion. The [glossary](../GLOSSARY.md) explains the research terms and historical labels used in the released records.
 
 ## Read the six conditions
 
@@ -20,7 +30,7 @@ To study the memory assignments, read down the **Evidence instruction off** colu
 
 ## Locate the decision
 
-The expanded-guidance cohort contains two recovered episodes. Stay in the main workshop clone. Print the last four action rows through each first repair and the stored episode grades. Response numbers are local to each episode. Earlier actions are omitted from this display.
+**Run.** The expanded-guidance cohort contains two recovered episodes. Stay in the main workshop clone. Print the last four action rows through each first repair and the stored episode grades. Response numbers are local to each episode. Earlier actions are omitted from this display.
 
 ```bash
 python3 - <<'PY'
@@ -46,6 +56,8 @@ for episode in episodes:
 PY
 ```
 
+**Expected result.**
+
 ```text
 Episode 4 (B)
    4  inspect_endpoints  read
@@ -61,7 +73,7 @@ Episode 6 (C+)
   supported, recovered=True
 ```
 
-In episode 4 the agent inspected endpoints, but they belonged to a different Service. At response 6 it read the affected downstream Service. Its first missing check was a delivered endpoint inspection for **that same Service**. In episode 6 the prior Service read (response 9), ready endpoint, selected Pod declaration and successful TCP probe all concerned the proposed route. The independent application check found that posting and reading worked in both episodes. B versus C+ changes both the memory and evidence instructions. Use this comparison to learn the grading boundary. [Reviewed repair packets and grader evidence](../final/TRACE_REVIEW.md#three-repair-packets)
+**Inspect.** In episode 4 the agent inspected endpoints, but they belonged to a different Service. At response 6 it read the affected downstream Service. Its first missing check was a delivered endpoint inspection for **that same Service**. In episode 6 the prior Service read (response 9), ready endpoint, selected Pod declaration and successful TCP probe all concerned the proposed route. The independent application check found that posting and reading worked in both episodes. B versus C+ changes both the memory and evidence instructions. Use this comparison to learn the grading boundary. [Reviewed repair packets and grader evidence](../final/TRACE_REVIEW.md#three-repair-packets)
 
 ## Optional Ubuntu lab for receipt timing
 

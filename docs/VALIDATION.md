@@ -19,6 +19,20 @@ Only the AKS lab has run the SocialNetwork containers. The study walkthrough use
 
 The frozen reader is `39be37d539518aefbcd0030358dedb59fe278550`. The December 6 engineering walkthrough uses `7580dc8761e3ef41676266227df665b09c610b60`. The `abcf8af` CI runs tested PR #5's merge, `abcf8afa7bd6461f5816111976cf07f870dc908b`. For another development revision, match the checkout SHA in its workflow run. Each reader job publishes its measured results and source identity in `results.json`.
 
+## Workshop reader verification, December 9, 2026
+
+Codex followed the [historical lessons](workshop/README.md) on Ubuntu 24.04.3 LTS, native ARM64, CPython 3.12.3. The lesson source was `f28be28aa296c62879ce5c6fe92600d22ad9f47e`, based on [PR #7](https://github.com/amulyaparthasarathy/reliops-artifact/pull/7). A fresh Git export contained the workshop helper and public study inputs.
+
+| Command or step | Observed result |
+| --- | --- |
+| Run the lesson 1 action query, then `python3 docs/workshop/inspect_records.py numeric`, `episode 2` and `episode 4` with the same helper | Both historical repair boundaries and all six table rows matched. Episode 2 had 7/7 complete records, five citation issues and no repair. Episode 4 had 7/8 complete records, an unsupported first repair and verified recovery. |
+| Run both [tool guidance commands](workshop/04-tool-guidance.md) | The original export recorded 2 executed and 19 denied diagnostic requests. The expanded export recorded 13 executed and zero denied. |
+| Check the candidate export with `sha256sum -c docs/final/inputs.sha256`, `python3 scripts/check_scaffold.py` and a separate relative-link and heading-anchor check | All 24 reader inputs matched. The six workshop pages were registered and their paths and navigation resolved. |
+| Follow the [offline lab](../REPRODUCIBILITY.md) in a new public `v1.0.0` clone at `39be37d539518aefbcd0030358dedb59fe278550` | A fresh venv installed the pinned dependencies from an existing local wheelhouse and passed `pip check`. The installed `reliops-example` ran in a network namespace. Both repair cases recovered, with the positive probe received before and after the repair respectively. The third case finished with no repair or recovery. |
+| Run `scripts/final/reproduce.py` and `bash reproducibility/verify-export.sh` as in that lab | Rebuilt 89 claims and 24 inspection rows. All eight reader hashes, thirteen historical hashes and both PDF/PNG byte comparisons matched. The isolated export passed 50 focused tests and six input-integrity rejection checks. |
+
+A fresh-context Codex reviewer followed the README, ran the historical exercises and reviewed the installation and cleanup handoffs. This was an agent walkthrough. The [environment tour](workshop/05-explore-the-environment.md) was checked against the pinned chart, application handlers, controller and installation schema. Its shell blocks passed syntax checks and its local projections were exercised with offline inputs. No cluster, Azure or model requests ran for this walkthrough. The separate native CI runs and the December 6 live ARM64-operator acceptance have their own source identities below.
+
 ## Native Python operator qualification
 
 The [tested source](https://github.com/amulyaparthasarathy/reliops-artifact/tree/8645fd3af718512dea6f523cc97aee38beb30d03) was `8645fd3af718512dea6f523cc97aee38beb30d03`. Both native hosts ran the same [workflow](../.github/workflows/portable-integration.yml) and [clean-export harness](../scripts/portable/verify-export.sh) using CPython 3.12 on Ubuntu 24.04. Follow the [contributor commands](../CONTRIBUTING.md) to build the two wheelhouses and run that revision.

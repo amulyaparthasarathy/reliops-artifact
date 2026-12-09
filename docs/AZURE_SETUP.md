@@ -4,7 +4,7 @@
 
 ## Overview
 
-Install SocialNetwork on a dedicated Azure Kubernetes Service (AKS) cluster so an agent can investigate a failed post. Run the installer and its local `check` and `plan` commands on the ARM64 operator host. Step 6 provisions AKS. Step 7 deploys the containers on its two Linux AMD64 workers and verifies rollout. Continue to the incident tutorial while the cluster is running, then return here to remove it.
+Install SocialNetwork on a dedicated Azure Kubernetes Service (AKS) cluster so an agent can investigate a failed post. Run the installer and its local `check` and `plan` commands on the ARM64 operator host. Step 6 provisions AKS. Step 7 deploys the containers on its two Linux AMD64 workers and verifies rollout. Follow a request through the installed application, then run the incident tutorial and return here to remove the cluster.
 
 The fixture pins an nginx-thrift image available only for Linux AMD64. The other eight locked images include ARM64. Running the operator tools or Python tests on ARM64 does not demonstrate that the application runs on ARM64 workers. [Application image and chart pins](../infra/socialnetwork/README.md)
 
@@ -262,7 +262,7 @@ test -s "$INSTALL_ROOT/installation-evidence.json"
 
 The readiness check requires two schedulable Ready workers at the exact patch and ready system Deployments and DaemonSets. After installation the journal binds the namespace and 81 application objects to their UIDs. `export` writes an allowlisted summary locally. Keep the detailed record, journal, kubeconfig, acquired application and evidence private. Installation proves rollout. Incident grades come from separate observations.
 
-**Continue now to [run and inspect one acceptance](LIVE_RUN.md)**. Leave the cluster and application running and keep the Azure CLI session signed in. Carry forward the same `$REPO`, both Python environments, byte-identical `$CONFIG`, `$AZURE_CONFIG_DIR` and the entire `$INSTALL_ROOT` (including its kubeconfig and journals). The run chapter restores those paths in Bash. Complete its baseline, reset, paid incident and closeout within the installation window, then return here. **Stopping after setup?** Skip the run chapter and [remove the installation now](#remove-the-installation) while the original account and ownership records are available.
+**Continue to [explore the installed environment](workshop/05-explore-the-environment.md) before running the incident.** Leave the cluster and application running and keep the Azure CLI session signed in. Carry forward the same `$REPO`, both Python environments, byte-identical `$CONFIG`, `$AZURE_CONFIG_DIR` and the entire `$INSTALL_ROOT` (including its kubeconfig and journals). The tour reads the existing installation. The [run chapter](LIVE_RUN.md) restores those paths in Bash. Complete its baseline, reset, paid incident and closeout within the installation window, then return here. **Stopping after setup?** Skip the run chapter and [remove the installation now](#remove-the-installation) while the original account and ownership records are available.
 
 <a id="remove-the-installation"></a>
 

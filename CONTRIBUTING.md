@@ -32,7 +32,7 @@ unshare -Urn bash -ec 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 
 
 Expect Python 3.12 and only the loopback interface in the namespace. If the namespace command fails, use a host that permits the required namespaces. The reader CI includes the scoped AppArmor setup for its disposable runner. [Reader workflow](.github/workflows/offline-reader.yml)
 
-Keep this guide open while using the tested checkout in your terminal. Clone into a new directory under `$HOME/src` and branch from the revision used to qualify both native hosts. For ongoing development you can substitute a later `origin/main` that contains this revision.
+Keep this guide open on GitHub **main** while using the tested checkout in your terminal. Clone into a new directory under `$HOME/src` and branch from the revision used to qualify both native hosts. For ongoing development you can substitute a later `origin/main` that contains this revision. The [README revision map](README.md#start-here) explains how this contributor baseline differs from the frozen offline release and recorded live acceptance.
 
 ```bash
 mkdir -p "$HOME/src" &&
@@ -43,7 +43,7 @@ mkdir -p "$HOME/src" &&
   pwd && git rev-parse HEAD && git status --short --branch
 ```
 
-Save the printed checkout path and commit so you can return to your branch. Expect the new branch and a clean working tree. The frozen study instructions select a different revision. [Study reproduction](REPRODUCIBILITY.md)
+Save the printed checkout path and commit so you can return to your branch. Expect the new branch and a clean working tree. The frozen offline instructions select a different revision. [Rebuild the published results](REPRODUCIBILITY.md)
 
 ## 2. Install the Python runtime
 
@@ -103,7 +103,7 @@ Stay in `$DEV_REPO` and use `$DEV_PY`. The [test map](tests/README.md) explains 
 
 | Area | Check to run |
 | --- | --- |
-| Reader, packaging, research analysis or figures | Follow the [reader workflow](REPRODUCIBILITY.md) with the reader lock (plotting dependencies included). For regression testing your change, select your branch commit in the clean-export harness. Study reproduction itself always uses the frozen tag. |
+| Reader, packaging, research analysis or figures | Follow the [reader workflow](REPRODUCIBILITY.md) with the reader lock (plotting dependencies included). For regression testing your change, select your branch commit in the clean-export harness. To rebuild the frozen release outputs, use the documented release tag. |
 | Gateway, graded receipts or recovery | Run the scoring suite above and `unshare -Urn "$DEV_PY" -IB -m unittest discover -s tests/m12 -p test_recovery.py -v`. |
 | Memory pairing or cohort comparisons | Run `unshare -Urn "$DEV_PY" -IB -m unittest discover -s tests/p7 -p test_memory_delivery.py -v`. Use the reader environment for the comparison suite in the reader workflow. |
 | Installation and account/ownership checks | Run `unshare -Urn "$DEV_PY" -IB -m unittest discover -s tests/portable -p test_installation.py -v`. The test supplies the external transport. |

@@ -2,7 +2,7 @@
 
 The [episode exports](reviews/README.md), [claim ledger](final/CLAIMS.csv) and [generator](../scripts/final/reproduce.py) support these observations.
 
-The [case review](final/TRACE_REVIEW.md) records each first-repair boundary and the independent recovery grade.
+The [case review](final/TRACE_REVIEW.md) records each first-repair boundary and the independent recovery grade. The [methods](METHODS.md#model-and-episode-configuration) give the model configuration and limits, and the [glossary](GLOSSARY.md) explains historical labels.
 
 ## Main development comparisons
 
@@ -24,11 +24,11 @@ The recorded successful repairs were:
 | Expanded-guidance comparison | Numeric destination-port fault, evidence procedure only (B) | Unsupported | Recovered |
 | Expanded-guidance comparison | Numeric destination-port fault, applicable memory (C+) | Supported | Recovered |
 
-The required earlier observation was absent for the expanded-guidance B repair. Do not use observations delivered later to revise that support grade. For DOC numeric B, the downstream configuration and dependency error preceded response 7, but no backend probe had been delivered. For C+, responses 9–12 bound the Service, endpoint and Pod to a positive TCP observation before response 13.
+The required earlier observation was absent for the expanded-guidance B repair. Observations delivered later do not revise that support grade. In the expanded-guidance port-number episode under condition B, the downstream configuration and dependency error preceded response 7, but no backend probe had been delivered. For C+, responses 9–12 bound the Service, endpoint and Pod to a positive TCP observation before response 13.
 
 These are descriptive development observations. They do not establish a reliable memory benefit, a statistically significant effect, or a causal effect of expanded tool guidance.
 
-Historical source records: `docs/final/README.md`, `docs/final/TRACE_REVIEW.md`, `docs/reviews/2026-11-24_M2_DEVELOPMENT_RESULTS.json` and `docs/reviews/2026-11-26_M2_DOC_COMPLETION_RESULTS.json` at the reviewed canonical revision.
+Public source records: [evidence index](final/README.md), [case review](final/TRACE_REVIEW.md), [original cohort results](reviews/2026-11-24_M2_DEVELOPMENT_RESULTS.json) and [expanded-guidance cohort results](reviews/2026-11-26_M2_DOC_COMPLETION_RESULTS.json). Their historical identities are recorded in [provenance](../PROVENANCE.md).
 
 ## Evidence-procedure delivery
 
@@ -56,13 +56,13 @@ The fixed diagnostic playbook completed three admitted cycles on each target:
 
 The batch used zero model calls. The policy checked observations and attempted a bounded repair when its rules identified the required anomaly.
 
-These repeated scripted checks help establish that the admitted targets can be repaired under the tools and graders. They are not a general reliability estimate. Do not pool them with model episodes or present six out of six versus three out of twenty-four as a controlled treatment effect.
+These repeated scripted checks help establish that the admitted targets can be repaired under the tools and graders. They are not a general reliability estimate. The six baseline cycles form a separate dataset from the twenty-four model episodes. Comparing their recovery totals does not establish a controlled treatment effect.
 
-Historical source: `docs/reviews/2026-11-23_M1_TARGET_ADMISSION_RESULTS.json`. The [methods](METHODS.md) explain the separate role of this baseline.
+The [playbook admission results](reviews/2026-11-23_M1_TARGET_ADMISSION_RESULTS.json) record the six cycles. The [methods](METHODS.md) explain the separate role of this baseline.
 
 ## Failed and excluded campaigns
 
-Publication must preserve the distinction between a locally recorded outcome and an admitted comparison cohort. The historical final evidence index includes these dispositions:
+A locally recorded outcome may lack the complete checks required for admission to a comparison cohort. The historical final evidence index records these dispositions separately:
 
 | Historical group | Recorded local activity | Inclusion in the two main comparisons |
 | --- | --- | --- |
@@ -80,16 +80,15 @@ The twenty-four admitted comparison episodes are not the project's lifetime epis
 
 The comparisons use two development targets in one routing lineage, with one episode per condition and target in each cohort. There are no admitted held-out targets.
 
-Consequently, the release should not claim:
+The evidence does not establish:
 
 - That applicable memory generally improves incident response.
 - That similar-looking memory generally harms it.
 - That the evidence procedure generally improves recovery.
 - That expanded tool guidance caused the observed outcome difference.
 - That repeated scripted checks measure broad reliability.
-- That the planned larger held-out study was completed.
 
-The final accepted work is an implemented system and a development case study with explicit limitations.
+The planned larger held-out study was not completed. The final accepted work is an implemented system and a development case study with explicit limitations.
 
 ## Exploratory investigation marker
 
@@ -97,7 +96,7 @@ The analysis reports a post hoc marker for successful direct inspection of one n
 
 The selector rows have zero matches to that numeric-case marker. That does not answer whether the selector fault's own Service was inspected. The source records explicitly distinguish the marker from the selector fault target.
 
-Retain this caveat in any migrated table, figure, report or demo. See the [methods](METHODS.md) and [evidence policy](EVIDENCE_POLICY.md).
+The marker measures this specific inspection behavior rather than successful fault localization. The [methods](METHODS.md) and [evidence policy](EVIDENCE_POLICY.md) explain its interpretation.
 
 ## Generated outputs
 

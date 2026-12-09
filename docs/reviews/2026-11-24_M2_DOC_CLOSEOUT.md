@@ -62,7 +62,7 @@ improved or worsened model competence. The historical baseline remains:
 Two accepted historical TCP probes occurred in one episode. Fewer calls or
 denials alone would not demonstrate improved competence. The historical first
 repair was unsupported despite independently verified recovery. Evidence-format
-completeness does not establish semantic support. The [historical analysis (private)](https://github.com/amulyaparthasarathy/reliops/blob/fd5d5de3b7dcc5c79779821a53e650448c4bfbe0/docs/reviews/2026-11-24_POST_M2_ANALYSIS.md) retains detailed denial categories, citations and visible stopping behavior. Readers can inspect the [public response rows](m2-analysis-20261124/responses.csv).
+completeness does not establish semantic support. The historical analysis (private source: `amulyaparthasarathy/reliops`, commit `fd5d5de3b7dcc5c79779821a53e650448c4bfbe0`, `docs/reviews/2026-11-24_POST_M2_ANALYSIS.md`) retains detailed denial categories, citations and visible stopping behavior. Readers can inspect the [public response rows](m2-analysis-20261124/responses.csv).
 
 New comparison utilities are provided, but no M2-DOC comparative performance
 figure is fabricated. They require two distinct, complete, independently admitted

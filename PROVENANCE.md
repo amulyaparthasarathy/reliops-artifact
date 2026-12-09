@@ -1,6 +1,6 @@
 # Provenance
 
-The canonical research source is `amulyaparthasarathy/reliops` at `fd5d5de3b7dcc5c79779821a53e650448c4bfbe0`. This repository begins with a file export of private staging main `0f2f95f82f07ffa04905a5485739c39862a8cd64`, tree `8548378e5c67624a0a8ee2f9fccaabad0a3aba09`, after [private staging PR #1](https://github.com/amulyaparthasarathy/reliops-public/pull/1). Its independent root contains only the publication files. Historical execution and admission identities belong to the original experiments.
+The canonical research source is `amulyaparthasarathy/reliops` at `fd5d5de3b7dcc5c79779821a53e650448c4bfbe0`. This repository begins with a file export of private staging main `0f2f95f82f07ffa04905a5485739c39862a8cd64`, tree `8548378e5c67624a0a8ee2f9fccaabad0a3aba09`, after PR #1 in `amulyaparthasarathy/reliops-public` (private historical record). Its independent root contains only the publication files. Historical execution and admission identities belong to the original experiments.
 
 | Canonical commit | Role |
 | --- | --- |

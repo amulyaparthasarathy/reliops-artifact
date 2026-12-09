@@ -1,5 +1,9 @@
 # Accepted study scope
 
+This page preserves the historical decision that set the final delivery scope. The completed work is an implemented evaluation system and a development case study with two separate twelve-episode model cohorts and a six-cycle deterministic baseline. The larger held-out study remains deferred. The [methods](METHODS.md#targets-cohorts-and-scope) and [results](RESULTS.md) describe that scope for readers.
+
+The decision below retains its original wording and identifiers, including instructions addressed to the project owner at that time. Its exact text is checked during analysis reproduction. The [glossary](GLOSSARY.md) explains D1, M1 and FD-3.
+
 ## DELIVERY-003: accept D1 and complete the development case study
 
 **November 27, 2026, Pacific. Owner decision.** After reviewing the existing-data recommendation, playbook baseline, descriptive investigation analysis and course requirements, the owner instructed: "Let's document this and move forward with the plan as accepted." The owner also requested a solid, complete report whose scientific claims and course coverage remain defensible.

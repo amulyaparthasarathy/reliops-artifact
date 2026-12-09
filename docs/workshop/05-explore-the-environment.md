@@ -1,8 +1,18 @@
 # Follow a post through the installed application
 
-> **Mode** Live AKS, read-only operator inspection before an incident. **Revision** Read this page on main. Run the commands at `7580dc8761e3ef41676266227df665b09c610b60`. **Terminal** The same Bash session and repository root used in [AKS setup, step 7](../AZURE_SETUP.md#7-verify-the-workers-and-install-the-pinned-application). **Requires** The installed application, authorized operator access and time remaining in the installation window.
+> **Goal:** Follow a create-post request to its backend, explain why a ready Pod can be unreachable through its Service, and locate the later independent create/read result.
+>
+> **Mode:** Live AKS, read-only operator inspection before an incident. Commands contact the installed cluster.
+>
+> **Before you start:** Complete [AKS setup, step 7](../AZURE_SETUP.md#7-verify-the-workers-and-install-the-pinned-application). You need the installed application, authorized operator access and time remaining in the installation window. The recorded configuration uses an ARM64 operator and two AMD64 workers.
+>
+> **Revision:** Read this page on current public `main`. Run the commands at `7580dc8761e3ef41676266227df665b09c610b60`, the recorded live-acceptance revision.
+>
+> **Where to run:** The same Bash session and repository root used in AKS setup.
+>
+> **Next:** [Run and inspect one engineering acceptance](../LIVE_RUN.md), or [remove the installation](../AZURE_SETUP.md#remove-the-installation) if you finish here.
 
-Find the backend that receives a create-post request. By the end you should be able to explain how a ready Pod can still be unreachable through its Service, and where to find the independent create/read result later. Without an AKS installation, read the expected observations and continue with the [historical exercises](README.md).
+Without an AKS installation, read the expected observations and continue with the [historical exercises](README.md). The subsequent live run uses the port-number fault and condition B, with evidence instructions on, zero memory bytes and expanded tool guidance. It is separate from the historical 24-episode study.
 
 ## Trace the application path
 
@@ -22,7 +32,7 @@ flowchart LR
 
 Use the ARM64 operator host from setup. SocialNetwork runs on the two AMD64 workers. Keep the setup terminal open throughout these blocks. If you opened a new one, restore the original paths using the first block of [AKS setup, step 8](../AZURE_SETUP.md#remove-the-installation), then return here before removal.
 
-First read the private installation record locally. Get the Service name from the fixed engineering scenario in your checkout. The array binds every subsequent read to the installer’s saved kubeconfig, context and application namespace.
+**Run.** First read the private installation record locally. Get the Service name from the fixed engineering scenario in your checkout. The array binds every subsequent read to the installer’s saved kubeconfig, context and application namespace.
 
 ```bash
 set -euo pipefail
@@ -37,7 +47,9 @@ target=$("$RUNTIME_PY" -B -c 'from scripts.portable.run_contract import scenario
 printf 'Target Service: %s\n' "$target"
 ```
 
-Expect `true` and `Target Service: compose-post-service`. The 27 ready Deployments describe rollout at installation. Now read the current routing objects. These commands contact the cluster and only request existing objects.
+**Expected result.** Expect `true` and `Target Service: compose-post-service`. The 27 ready Deployments describe rollout at installation.
+
+**Run.** Now read the current routing objects. These commands contact the cluster and only request existing objects.
 
 ```bash
 service=$("${k[@]}" get service "$target" -o json)
@@ -50,6 +62,8 @@ selector=$(jq -er '.spec.selector | to_entries | map("\(.key)=\(.value)") |
 "${k[@]}" get pods -l "$selector" -o json |
   jq -r '.items[] | [.metadata.name, ([.spec.containers[].ports[]?.containerPort] | join(","))] | @tsv'
 ```
+
+**Inspect the expected result.** Read the three kinds of objects together.
 
 | Read the rows in order | Expected for this healthy chart |
 | --- | --- |

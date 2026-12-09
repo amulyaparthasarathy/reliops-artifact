@@ -1,8 +1,16 @@
 # Follow an assigned memory into a request
 
-> **Mode** Historical inspection, expanded tool guidance. **Revision** Workshop on public main, reading the published study CSVs. **Where** A terminal at the root of your `reliops-workshop` checkout. **Requires** Python 3 and [lesson 1](01-understand-the-experiment.md).
-
-By the end, you can tell which requests carried a prior incident narrative and which observations came from the current episode.
+> **Goal:** Identify which requests carried a prior incident narrative and distinguish that memory from current-episode observations.
+>
+> **Mode:** Historical inspection of released records from the expanded tool guidance cohort. The command reads files and prints results.
+>
+> **Before you start:** Complete [lesson 1](01-understand-the-experiment.md). You need Bash and Python 3.7 or newer.
+>
+> **Revision:** Current public `main`, reading the study exports carried forward from `v1.0.0`. Keep the commit printed during setup.
+>
+> **Where to run:** The root of your `reliops-workshop` checkout.
+>
+> **Next:** [Read the evidence records](03-evidence.md).
 
 ## Predict what the agent receives
 
@@ -12,11 +20,13 @@ For a given target the assignment reader returns empty bytes in A and B, identic
 
 ## Compare one target in all six conditions
 
-From the workshop checkout root, run this read-only command. It writes the comparison to your terminal in **condition order**. The episode numbers retain their historical identities.
+**Run.** From the workshop checkout root, run this read-only command. It writes the comparison to your terminal in **condition order**. The episode numbers retain their historical identities.
 
 ```bash
 python3 docs/workshop/inspect_records.py numeric
 ```
+
+**Expected result.** Match the printed rows to this table.
 
 | Condition | Episode | Memory | Complete | Issues | Repairs | First repair | Recovery | Termination |
 | --- | ---: | ---: | --- | --- | ---: | --- | --- | --- |
@@ -27,7 +37,7 @@ python3 docs/workshop/inspect_records.py numeric
 | D+ | 12 | 5/5 | 4/5 | 0 | 0 | no_request | False | completed |
 | D- | 2 | 7/7 | 7/7 | 5 | 0 | no_request | False | completed |
 
-Each row describes one episode.
+**Inspect.** Each row describes one episode.
 
 - **Memory** counts native requests carrying the verified narrative out of all requests. Fourteen requests in C+ means the same assignment reached that episode fourteen times.
 - **Complete** counts format-complete evidence records out of all evidence-on responses. **Issues** totals recorded citation problems on assessable responses. Missing records have no citation assessment.

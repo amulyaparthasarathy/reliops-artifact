@@ -20,7 +20,7 @@ To study the memory assignments, read down the **Evidence instruction off** colu
 
 ## Locate the decision
 
-The [homepage exercise](../../README.md#inspect-two-repairs) finds two recoveries in the expanded-guidance cohort. Stay in the main workshop clone. Print the last four action rows through each first repair and the stored episode grades. Response numbers are local to each episode. Earlier actions are omitted from this display.
+The expanded-guidance cohort contains two recovered episodes. Stay in the main workshop clone. Print the last four action rows through each first repair and the stored episode grades. Response numbers are local to each episode. Earlier actions are omitted from this display.
 
 ```bash
 python3 - <<'PY'
@@ -67,7 +67,7 @@ In episode 4 the agent inspected endpoints, but they belonged to a different Ser
 
 If you are following the Git and Python historical path, read the receipt table below and [continue to memory](02-memory.md).
 
-To generate those receipts yourself with **scripted responses** on supported Ubuntu, keep this workshop terminal open. In a second Bash terminal, start in an empty directory, follow the [homepage clone and two-repair command](../../README.md#inspect-two-repairs), then the [offline lab](../../REPRODUCIBILITY.md) through **Inspect the first repair**. If you already completed the lab, use its existing terminal and results. The installed command writes one `result.json` per case under `$READER_WORK/example/`. Each step pairs the tool request with its delivered result. The numbers below are **receipt sequence numbers** from those files.
+To generate those receipts yourself with **scripted responses** on supported Ubuntu, keep this workshop terminal open. In a second Bash terminal, follow the [offline lab](../../REPRODUCIBILITY.md) from its prerequisites and frozen-release checkout through **Inspect the first repair**. If you already completed the lab, use its existing terminal and results. The installed command writes one `result.json` per case under `$READER_WORK/example/`. Each step pairs the tool request with its delivered result. The numbers below are **receipt sequence numbers** from those files.
 
 | Scripted case | Ordered receipts at the decision | First repair | Independent fixture recovery |
 | --- | --- | --- | --- |

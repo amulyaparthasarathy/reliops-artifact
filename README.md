@@ -1,48 +1,83 @@
 # ReliOps
 
-People cannot create a post and read it back. An agent changes the destination port on a Kubernetes Service and people can post again. **What evidence did the agent have when it chose that port?**
+*Studying memory and evidence in AI incident response*
 
-A past incident might tell the agent where to look. If the same symptom once came from a Service selecting the wrong Pods, reusing that fix could send today's traffic to the wrong backend. ReliOps gives the agent tools to inspect the current system. One grader checks which observations reached the agent before its first repair request. Another checks that people can create and read posts again and that existing data survived.
+**ReliOps is a research system for studying how AI agents use memories of past incidents and evidence from the current system to diagnose and repair Kubernetes application failures.**
 
-**[Start the ReliOps workshop](docs/workshop/README.md)** to compare all six memory and evidence conditions, trace what an agent received and connect its first repair to the application result. The historical lessons need only Git and Python.
+A past incident can suggest where to investigate, but similar symptoms can have different causes. ReliOps investigates **when prior-incident memory helps or misleads an agent**, and **whether explicit evidence tracking improves the support for its repair decisions**.
 
-## Choose your lab
+The system introduces controlled faults into a microservices application, gives an agent diagnostic tools and bounded repair actions, and evaluates two outcomes independently: **whether the application recovered** and **whether the required observations reached the agent before its first repair request**.
 
-Only the AKS lab deploys SocialNetwork. Its application containers run on two Linux AMD64 workers. The project has not validated a complete SocialNetwork deployment on a local Kubernetes cluster.
+This repository contains the implementation, a guided workshop, and reproducible artifacts from a **24-episode development case study**. Start with the workshop to explore the experiments and results without a cloud account.
 
-| Goal | Where to start | What runs |
+**[Start the guided workshop](docs/workshop/README.md)** · [Explore the architecture](docs/ARCHITECTURE.md) · [Reproduce the study](REPRODUCIBILITY.md)
+
+## How ReliOps works
+
+The experiment controller prepares a healthy SocialNetwork microservices application, activates a controlled Kubernetes routing fault, and lets an AI agent investigate through restricted tools. It records the observations delivered to the agent and any repair requests. Independent graders evaluate the decision and application behavior, then the controller verifies reset and retirement of the episode's access.
+
+```mermaid
+flowchart TD
+    Inputs["Assigned memory and evidence instructions"] --> Agent["AI agent"]
+    Agent <-->|"Requests and observations"| Tools["Bounded tools and delivery records"]
+    Tools <-->|"Inspect and repair"| App["Kubernetes application"]
+    Tools -->|"Delivered observations and repair requests"| Support["First-repair support"]
+    App -->|"Independent functional checks"| Recovery["Application recovery"]
+```
+
+| Outcome | What the grader checks |
+| --- | --- |
+| **Application recovery** | Whether the required application behavior was restored while preserving protected state and constraints. |
+| **First-repair support** | Whether the required relevant observations reached the agent before its first repair request. Later observations cannot retroactively support that request. |
+
+The agent's final explanation and evidence-record format are separate from these grades. The [architecture](docs/ARCHITECTURE.md) describes the controller, agent, tool gateway and isolation boundaries. The [methods](docs/METHODS.md#two-independent-outcome-measurements) define both outcomes.
+
+<a id="inspect-two-repairs"></a>
+
+### Two repairs, different support
+
+In two recorded episodes, changing a Service destination port restored posting. One agent first verified the Service configuration, a ready endpoint, the selected Pod's port and a successful TCP connection. The other requested its repair without all the required checks. Both recovered, but only one first repair was supported.
+
+The episodes differ in both memory and evidence instructions. This example illustrates grading and does not isolate a memory effect. [Inspect the actions and grades in the workshop](docs/workshop/01-understand-the-experiment.md#locate-the-decision).
+
+## What the study compares
+
+**Memory** is a short narrative of an earlier incident supplied to the agent. A matching memory describes an applicable earlier failure. A look-alike memory describes similar symptoms with a different cause. Each episode receives one assignment, and a fresh episode has its own investigation history and reset boundary.
+
+| Assigned prior-incident memory | Evidence instructions off | Evidence instructions on |
 | --- | --- | --- |
-| Reproduce the study offline | [Inspect two repairs](#inspect-two-repairs) below, then follow the [offline lab](REPRODUCIBILITY.md) at `v1.0.0`. Use Ubuntu 24.04 on x86_64 or ARM64 with Python 3.12 and working namespaces. | The example uses a scripted provider and an in-memory environment. The analysis rebuilds 89 claims, 24 inspection rows and the figures from published study records. |
-| Deploy SocialNetwork on AMD64 AKS | [AKS lab](docs/AZURE_SETUP.md) at engineering revision `7580dc8`. Use an ARM64 operator host and authorized Azure resources. | Preview the plan locally, then provision AKS and verify the application rollout. The incident walkthrough adds a deterministic baseline and a separately authorized paid model run before cluster removal. |
-| Run local Python development tests | [Contributor lab](CONTRIBUTING.md) on native Ubuntu 24.04 x86_64 or ARM64 with Python 3.12. | Install the Python package, test the graders and preview the operator plan locally. On both hosts the integration suite renders the chart and simulates Azure, Kubernetes/application and provider responses. |
+| None | A | B |
+| Matching incident | C+ | D+ |
+| Look-alike incident | C− | D− |
 
-## Inspect two repairs
+Memory off still preserves the current episode's conversation and observations. The paired C+/D+ and C−/D− conditions use identical assigned memory text. Original memory narratives remain private; the workshop explains their roles and lets readers inspect the released delivery records.
 
-Start in an empty directory in Bash with Git, Python 3 and access to GitHub. This reads the published grades using Python's standard library. Keep this workshop open on GitHub main. Your terminal will use the frozen study release.
+**Evidence instructions** ask the agent to record supporting observations, conflicting observations and unresolved questions. Logging and independent grading remain active in every condition. A complete evidence record does not by itself establish that a repair is supported.
 
-```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/amulyaparthasarathy/reliops-artifact.git reliops-study &&
-cd reliops-study &&
-python3 - <<'PY'
-import csv
+**Tool guidance** was studied in two separately admitted groups of 12 episodes. Both groups covered the six conditions on two related faults: a Service selector mismatch and a Service destination-port mismatch. The original guidance included tool names, schemas and common instructions. Expanded guidance added descriptions and calling conventions for the same tools, permissions and budgets.
 
-with open("docs/reviews/completion-matrix/data/episodes.csv", newline="") as source:
-    for row in csv.DictReader(source):
-        if int(row["repair_requests"]) > 0:
-            print(f"Episode {row['episode']} | recovered={row['recovery']} | first repair={row['support']}")
-PY
-```
+[Research methods](docs/METHODS.md) · [Compare memories](docs/workshop/02-memory.md) · [Inspect evidence](docs/workshop/03-evidence.md) · [Compare tool guidance](docs/workshop/04-tool-guidance.md)
 
-```text
-Episode 4 | recovered=True | first repair=unsupported
-Episode 6 | recovered=True | first repair=supported
-```
+<a id="choose-your-lab"></a>
 
-Both repairs restored posting. In **episode 4**, the agent had instructions to record evidence and no incident memory. It inspected the affected Service, but the first missing check was an inspection of that Service’s endpoints. It also lacked a TCP check for the selected backend.
+## Start here
 
-In **episode 6**, the agent had a matching prior incident and no instruction to record evidence. Before requesting the repair, it verified the Service configuration, a ready endpoint, the selected Pod’s declared port and a successful TCP connection to that Pod. B and C+ differ in both memory and evidence instructions. This contrast illustrates the support grade. The [condition matrix](docs/workshop/01-understand-the-experiment.md#read-the-six-conditions) shows how to hold one factor fixed. [Inspect the observations at each repair request](docs/final/TRACE_REVIEW.md#three-repair-packets).
+| Your goal | What you will do | Where to start |
+| --- | --- | --- |
+| **Understand the experiment** | Compare all six conditions, follow evidence delivery and inspect repair decisions in released records. Git and Python are sufficient. | **[Guided workshop](docs/workshop/README.md)**. Recommended first visit. |
+| **Install and reproduce offline** | Run three scripted examples through the installed agent components in an in-memory environment, then rebuild the published analysis. | [Offline lab](REPRODUCIBILITY.md). Follow its Ubuntu prerequisites and frozen-release checkout. |
+| **Deploy and run a live incident** | Install SocialNetwork on AKS, inspect the application and run the supported engineering acceptance with Azure and model access. | [AKS setup](docs/AZURE_SETUP.md) → [environment tour](docs/workshop/05-explore-the-environment.md) → [live run](docs/LIVE_RUN.md) → [removal](docs/AZURE_SETUP.md#remove-the-installation). |
+| **Explore or extend the implementation** | Install the Python components, test the graders and exercise role integration with simulated services. | [Contributor guide](CONTRIBUTING.md). |
 
-## Put the two repairs in context
+All six conditions are available for **historical inspection**. The public live workflow is fixed to condition B: evidence instructions on, zero memory bytes and expanded tool guidance. It is separate from the 24 study episodes.
+
+The offline and contributor paths support native Ubuntu 24.04 on x86_64 and ARM64. The recorded live configuration uses an ARM64 operator and AMD64 AKS workers. Only the AKS path deploys the SocialNetwork containers; a complete local Kubernetes deployment and live acceptance from an x86_64 operator remain unvalidated. Each guide specifies its tested revision and prerequisites. [Validation scope](docs/VALIDATION.md#what-each-workflow-validates).
+
+<a id="put-the-two-repairs-in-context"></a>
+
+## Study and findings
+
+The development case study illustrates why application recovery and support for a repair decision should be examined separately. Across **24 model episodes**, the agent requested **three repairs**. All three restored the application, but **two lacked the required observations before the first repair request**. The other 21 episodes ended without a repair request or recovery.
 
 | Population | Recovered | Supported first repair | Unsupported first repair | No repair request |
 | --- | ---: | ---: | ---: | ---: |
@@ -50,6 +85,28 @@ In **episode 6**, the agent had a matching prior incident and no instruction to 
 | Expanded tool guidance, 12 model episodes | 2 | 1 | 1 | 10 |
 | Deterministic diagnostic playbook, 6 cycles | 6 | 6 | 0 | 0 |
 
-Each model comparison used two development targets in the same routing family and six conditions, with one episode per cell. These observations leave the effect of memory open. Earlier failed campaigns have separate records. The December 6 engineering acceptance also stands alone. Its baseline recovered with a supported first repair. Its evaluated incident recovered with an unsupported first repair. [Study methods](docs/METHODS.md) · [Results and exclusions](docs/RESULTS.md) · [Engineering record](docs/VALIDATION.md#corrected-gateway-on-dedicated-aks).
+The playbook used no model calls and provides a separate scripted baseline. Its cycles are not part of the 24 model episodes.
 
-Cite the frozen study at `39be37d`. The release includes the claim ledger, figures, source identities and component notices. [Release v1.0.0](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0) · [Evidence and figures](docs/final/README.md) · [System architecture](docs/ARCHITECTURE.md) · [Provenance](PROVENANCE.md) · [Contributions](docs/CONTRIBUTIONS.md) · [AI assistance](AI_USAGE.md) · [License scope](docs/LICENSING.md).
+The study covers two related development faults, with one episode per condition in each cohort. It provides an implemented system and inspectable case evidence, while leaving the broader effect of memory unresolved. The observed differences do not establish a causal effect of memory, evidence instructions or expanded tool guidance. The proposed larger held-out study remains deferred.
+
+[Results and exclusions](docs/RESULTS.md) · [Evidence and figures](docs/final/README.md) · [Reviewed cases](docs/final/TRACE_REVIEW.md). Earlier failed campaigns and the later live engineering acceptance have their own records and are excluded from the table above. [Live engineering record](docs/VALIDATION.md#corrected-gateway-on-dedicated-aks).
+
+## Repository guide
+
+| Location | What you will find |
+| --- | --- |
+| [src/reliops/](src/reliops/) | Agent runtime, tool gateway, environment control, memory handling and independent graders. |
+| [docs/workshop/](docs/workshop/README.md) | Guided lessons and historical inspection exercises. |
+| [docs/final/](docs/final/README.md) | Released evidence index, case reviews, claims, tables and figures. |
+| [infra/](infra/) | Application preparation and infrastructure assets. |
+| [scripts/](scripts/README.md) | Operator workflows and analysis entry points. |
+| [tests/](tests/README.md) | Component and integration tests. |
+| [reproducibility/](reproducibility/README.md) | Verification scripts, manifests and historical source mappings. |
+
+## Reproducibility, citation and attribution
+
+The frozen study release is **[v1.0.0](https://github.com/amulyaparthasarathy/reliops-artifact/releases/tag/v1.0.0)** at `39be37d539518aefbcd0030358dedb59fe278550`. Cite that release for the study. Current workshop documentation and subsequent engineering have their own revisions; each lab identifies the source to use.
+
+- **Verify and reproduce:** [offline lab](REPRODUCIBILITY.md), [validation record](docs/VALIDATION.md) and [source provenance](PROVENANCE.md).
+- **Understand the research:** [methods](docs/METHODS.md), [results](docs/RESULTS.md) and [evidence index](docs/final/README.md).
+- **Credit and licensing:** [project contributions](docs/CONTRIBUTIONS.md), [AI assistance](AI_USAGE.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [license scope](docs/LICENSING.md).

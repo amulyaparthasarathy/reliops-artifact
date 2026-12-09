@@ -2,7 +2,7 @@
 
 The frozen reader installs a Python package. Its actor, relay, gateway and graders run locally with a scripted provider and an in-memory environment. Compare two repairs to see how the timing of a connection check changes the support grade, then rebuild the tables and figures from the published study records. Only the [AKS lab](docs/AZURE_SETUP.md) deploys SocialNetwork.
 
-Start with [Inspect two repairs](README.md#inspect-two-repairs). Keep this page open on GitHub main. In the same Bash terminal, you should now be in the root of the `reliops-study` clone at `v1.0.0`. The tag contains the older documentation. Use one Bash session throughout so the paths you set carry forward.
+Keep this page open on GitHub main. The commands below create a separate `reliops-study` checkout at the frozen `v1.0.0` release, which contains the older documentation. Use one Bash session throughout so the paths you set carry forward.
 
 ## Prepare Ubuntu and check the release
 
@@ -12,6 +12,13 @@ Use Ubuntu 24.04 on x86_64 or ARM64 with CPython 3.12. The example starts a chil
 sudo apt-get update
 sudo apt-get install -y git bash ca-certificates python3.12 python3.12-venv \
   util-linux coreutils diffutils tar bubblewrap fontconfig
+```
+
+From a directory where you can create a new checkout, clone the frozen study as your ordinary user. If you already have this tagged clone, open its root and continue with the checks below.
+
+```bash
+git clone --depth 1 --branch v1.0.0 https://github.com/amulyaparthasarathy/reliops-artifact.git reliops-study &&
+  cd reliops-study
 ```
 
 Run the following as your ordinary user in the release checkout.
@@ -33,7 +40,7 @@ loopback only
 1db3da232dae8701e931d8c55a5c4925a14f3dfc
 ```
 
-If the hashes differ, return to the fresh tagged clone from the homepage. For a missing `ensurepip`, install `python3.12-venv`. If `unshare` reports “Operation not permitted”, use a host that allows unprivileged user and network namespaces. Both architectures passed the [release reader workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144).
+If the hashes differ, repeat the tagged clone step above in a fresh directory. For a missing `ensurepip`, install `python3.12-venv`. If `unshare` reports “Operation not permitted”, use a host that allows unprivileged user and network namespaces. Both architectures passed the [release reader workflow](https://github.com/amulyaparthasarathy/reliops-artifact/actions/runs/47615951144).
 
 ## Install the reader
 
@@ -100,7 +107,7 @@ unsupported True
 
 In each step, `delivered` contains the observation that reached the actor. The declared Pod port suggested a destination. Confirmation that the backend accepted a connection arrived after the request. The independent fixture checks nevertheless found a working application and preserved state. The `final` field contains the actor's closing text.
 
-Open the neighboring `probe-before-repair/result.json` to see the probe arrive before the change. The third case ends without a repair. These are synthetic examples. The homepage exercise read historical episode grades.
+Open the neighboring `probe-before-repair/result.json` to see the probe arrive before the change. The third case ends without a repair. These are synthetic examples. The [historical workshop](docs/workshop/01-understand-the-experiment.md#locate-the-decision) inspects recorded episode actions and grades.
 
 ## Regenerate the claims and figures
 
@@ -127,7 +134,7 @@ inspection.csv 24
 documented.svg original.svg system.svg
 ```
 
-Open `$READER_WORK/analysis/TABLES.md` for denominators and `$READER_WORK/analysis/panels/documented.svg` for the expanded-guidance comparison. Each cell shows one target and condition. The two recovered cells in the numeric row are the two repairs you inspected on the homepage. The other ten cells ended without a repair request.
+Open `$READER_WORK/analysis/TABLES.md` for denominators and `$READER_WORK/analysis/panels/documented.svg` for the expanded-guidance comparison. Each cell shows one target and condition. The two recovered cells in the numeric row are the two repairs examined in the [historical workshop](docs/workshop/01-understand-the-experiment.md#locate-the-decision). The other ten cells ended without a repair request.
 
 ![Expanded-guidance outcomes by target and condition. Numeric B recovered with an unsupported repair, and numeric C+ recovered with a supported repair.](docs/final/panels/documented.svg)
 

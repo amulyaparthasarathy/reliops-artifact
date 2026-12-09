@@ -4,6 +4,8 @@ People cannot create a post and read it back. An agent changes the destination p
 
 A past incident might tell the agent where to look. If the same symptom once came from a Service selecting the wrong Pods, reusing that fix could send today's traffic to the wrong backend. ReliOps gives the agent tools to inspect the current system. One grader checks which observations reached the agent before its first repair request. Another checks that people can create and read posts again and that existing data survived.
 
+**[Start the ReliOps workshop](docs/workshop/README.md)** to compare all six memory and evidence conditions, trace what an agent received and connect its first repair to the application result. The historical lessons need only Git and Python.
+
 ## Choose your lab
 
 Only the AKS lab deploys SocialNetwork. Its application containers run on two Linux AMD64 workers. The project has not validated a complete SocialNetwork deployment on a local Kubernetes cluster.
@@ -38,14 +40,14 @@ Episode 6 | recovered=True | first repair=supported
 
 Both repairs restored posting. In **episode 4**, the agent had instructions to record evidence and no incident memory. It inspected the affected Service, but the first missing check was an inspection of that Service’s endpoints. It also lacked a TCP check for the selected backend.
 
-In **episode 6**, the agent had a matching prior incident and no instruction to record evidence. Before requesting the repair, it verified the Service configuration, a ready endpoint, the selected Pod’s declared port and a successful TCP connection to that Pod. With one episode per condition on this target, the comparison cannot establish a memory effect. [Inspect the observations at each repair request](docs/final/TRACE_REVIEW.md#three-repair-packets).
+In **episode 6**, the agent had a matching prior incident and no instruction to record evidence. Before requesting the repair, it verified the Service configuration, a ready endpoint, the selected Pod’s declared port and a successful TCP connection to that Pod. B and C+ differ in both memory and evidence instructions. This contrast illustrates the support grade. The [condition matrix](docs/workshop/01-understand-the-experiment.md#read-the-six-conditions) shows how to hold one factor fixed. [Inspect the observations at each repair request](docs/final/TRACE_REVIEW.md#three-repair-packets).
 
 ## Put the two repairs in context
 
 | Population | Recovered | Supported first repair | Unsupported first repair | No repair request |
 | --- | ---: | ---: | ---: | ---: |
-| Original guidance, 12 model episodes | 1 | 0 | 1 | 11 |
-| Expanded guidance, 12 model episodes | 2 | 1 | 1 | 10 |
+| Original tool guidance, 12 model episodes | 1 | 0 | 1 | 11 |
+| Expanded tool guidance, 12 model episodes | 2 | 1 | 1 | 10 |
 | Deterministic diagnostic playbook, 6 cycles | 6 | 6 | 0 | 0 |
 
 Each model comparison used two development targets in the same routing family and six conditions, with one episode per cell. These observations leave the effect of memory open. Earlier failed campaigns have separate records. The December 6 engineering acceptance also stands alone. Its baseline recovered with a supported first repair. Its evaluated incident recovered with an unsupported first repair. [Study methods](docs/METHODS.md) · [Results and exclusions](docs/RESULTS.md) · [Engineering record](docs/VALIDATION.md#corrected-gateway-on-dedicated-aks).

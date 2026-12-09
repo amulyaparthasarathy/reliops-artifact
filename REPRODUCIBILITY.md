@@ -163,3 +163,5 @@ Your clone stays in place. To reclaim the temporary space after saving any resul
 printf '%s\n' "$READER_WORK"
 [[ "$READER_WORK" == /tmp/reliops-reader.???????? ]] && test -f "$READER_WORK/venv/pyvenv.cfg" && rm -rI -- "$READER_WORK"
 ```
+
+Return to the [workshop](docs/workshop/README.md#start-the-historical-lessons) on main to compare all six historical conditions. Use the main workshop clone for the inspection helper.

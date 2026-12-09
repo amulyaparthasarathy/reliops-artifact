@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use this workshop after installing the locked social-network application on dedicated AKS. You will run a deterministic client to check the fixture, send one separate provider-readiness request, and run at most one evaluated incident. The incident changes a numeric Service target port. Condition B asks the actor to record structured evidence for its actions and supplies no incident memory. The selection, common tool descriptions, direct Responses model (`gpt-6-luna`), default tier and limits are fixed.
+Start here after [following a post through the installed application](workshop/05-explore-the-environment.md). You will run a deterministic client to check the fixture, send one separate provider-readiness request, and run at most one evaluated incident. The incident changes a numeric Service target port. Condition B asks the actor to record structured evidence for its actions and supplies no incident memory. The selection, expanded tool guidance, direct Responses model (`gpt-6-luna`), default tier and limits are fixed.
 
 You will finish with private grades for application recovery and support for the first repair, a reset record for each incident, and an installation ready for removal. The December 6 engineering acceptance executed `7580dc8761e3ef41676266227df665b09c610b60`. It is separate from both historical twelve-episode cohorts, the six deterministic cycles and the earlier incomplete attempts. [Published validation](VALIDATION.md#live-engineering-validation)
 
@@ -226,7 +226,7 @@ An illustrative projection of a completed `run.py status` shows how the disposit
 }
 ```
 
-In the evaluated incident, a reachable TCP probe and a successful repair did not supply the missing endpoint and backend Pod observations before the first request. All six provider requests closed (one readiness and five episode requests). Your evaluated outcome can differ. [Acceptance record](VALIDATION.md#corrected-gateway-on-dedicated-aks)
+In the evaluated incident, a reachable TCP probe and a successful repair did not supply the missing endpoint and backend Pod observations before the first request. All six provider requests closed (one readiness and five episode requests). A fresh evaluated agent run can finish without any repair (`no_request`), make a supported or unsupported first request, or receive the grader’s `ambiguous` classification. With complete measurements, recovery can be `recovered` or `measured_failure`. The `valid` lane disposition also requires the controller’s acceptance and verified reset. It describes the quality of the measurement, so a valid episode may include a failed repair or no recovery. [Acceptance record](VALIDATION.md#corrected-gateway-on-dedicated-aks)
 
 | Relative to `$RUN_DIR` | What to inspect privately |
 | --- | --- |

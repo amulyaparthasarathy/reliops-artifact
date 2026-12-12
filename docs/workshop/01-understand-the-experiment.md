@@ -6,7 +6,7 @@
 >
 > **Before you start:** Complete the [workshop setup](README.md#start-the-historical-lessons). You need Bash and Python 3.7 or newer.
 >
-> **Revision:** Current public `main`, reading the study exports carried forward from `v1.0.0`. Keep the commit printed during setup.
+> **Revision:** Use the public `main` checkout created during workshop setup. These exercises read the published `v1.0.0` study records. Keep the commit printed during setup.
 >
 > **Where to run:** The root of your `reliops-workshop` checkout.
 >
@@ -22,15 +22,15 @@ A user cannot create a post and read it back. A past incident can suggest a repa
 | Matching | C+ | D+ |
 | Look-alike | C- | D- |
 
-An assigned memory is a narrative of a prior incident. A matching narrative concerns a repair that can transfer. A look-alike has similar symptoms with a different cause. The signs describe assignments. The trusted controller keeps the assignment labels and grader answers outside the actor’s inputs. Each pair C+/D+ and C-/D- received identical assigned memory bytes for the same target.
+An assigned memory is a narrative of a prior incident. A matching narrative describes a repair relevant to the current fault. A look-alike has similar symptoms with a different cause. The + and - labels describe the assigned memory. The trusted controller keeps the condition labels and grader answers outside the agent's inputs. For the same fault, C+ and D+ received the same matching narrative, while C- and D- received the same look-alike narrative.
 
-Each cohort ran the six conditions once on a port-number fault and once on a Service selector fault. The first cohort had original tool guidance, the second had expanded tool guidance. Each was admitted separately, with twelve episodes. The scripted baseline completed six separate cycles with zero model calls. Earlier failed engineering campaigns have their own dispositions. The accepted study covers development cases in one routing family. The proposed twenty held-out targets, retrieval study and external-agent comparison remain deferred. [Study methods](../METHODS.md) · [Population and exclusions](../RESULTS.md#failed-and-excluded-campaigns)
+The study contains two groups of twelve episodes: one with the original tool guidance and one with expanded guidance. Each group ran the six conditions once on a destination-port fault and once on a Service selector fault, and was checked separately against the study's inclusion requirements. A separate scripted baseline completed six cycles with no model calls. Earlier failed development attempts are documented separately and excluded from these results. The study covers two related Kubernetes routing faults. The planned evaluation on twenty held-out incidents, retrieval study and external-agent comparison were not completed. [Study methods](../METHODS.md) · [Population and exclusions](../RESULTS.md#failed-and-excluded-campaigns)
 
-To study the memory assignments, read down the **Evidence instruction off** column (A, C+, C-). To study evidence instructions, compare across one row. These are comparisons between reset episodes. The order on this page is a teaching choice. One episode per cell cannot establish a causal effect of memory, evidence instructions or tool guidance.
+To compare memory assignments, read down the **Evidence instruction off** column (A, C+, C-). To compare evidence instructions, read across one row. Each comparison uses separate episodes with a reset between them. The order on this page is a teaching choice. With one episode for each fault and condition in each group, these comparisons cannot establish a causal effect of memory, evidence instructions or tool guidance.
 
 ## Locate the decision
 
-**Run.** The expanded-guidance cohort contains two recovered episodes. Stay in the main workshop clone. Print the last four action rows through each first repair and the stored episode grades. Response numbers are local to each episode. Earlier actions are omitted from this display.
+**Run.** The group with expanded guidance contains two recovered episodes. Stay in the main workshop clone. Print the last four action rows through each first repair and the stored episode grades. Response numbers are local to each episode. Earlier actions are omitted from this display.
 
 ```bash
 python3 - <<'PY'
@@ -85,7 +85,7 @@ To generate those receipts yourself with **scripted responses** on supported Ubu
 | --- | --- | --- | --- |
 | `probe-before-repair` | 18 Pod declaration → 24 positive TCP probe → 32 first repair result | supported | True |
 | `probe-after-repair` | 18 Pod declaration → 26 first repair result → 32 positive TCP probe | unsupported | True |
-| `finish-without-repair` | 24 positive TCP probe → actor finishes without a repair | no_request | False |
+| `finish-without-repair` | 24 positive TCP probe → agent finishes without a repair | no_request | False |
 
 **Check your understanding.** If a probe confirms the proposed port just after the repair, which grade can it change retroactively? Neither. The support grader stops before the first well-formed repair request, including applicable blocked or no-op requests. Recovery comes from independent application and state checks. A completed interaction can end without a repair, even when a diagnostic succeeds. [Offline example source](../../src/reliops/example/cli.py)
 

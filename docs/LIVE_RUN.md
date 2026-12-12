@@ -2,9 +2,9 @@
 
 ## Overview
 
-Start here after [following a post through the installed application](workshop/05-explore-the-environment.md). You will run a deterministic client to check the fixture, send one separate provider-readiness request, and run at most one evaluated incident. The incident changes a numeric Service target port. Condition B asks the actor to record structured evidence for its actions and supplies no incident memory. The selection, expanded tool guidance, direct Responses model (`gpt-6-luna`), default tier and limits are fixed.
+Start here after [following a post through the installed application](workshop/05-explore-the-environment.md). You will run a scripted diagnosis and repair with the deterministic client, send one separate provider-readiness request, and run at most one evaluated incident. The incident changes a numeric Service target port. Condition B asks the agent to record structured evidence for its actions and supplies no prior-incident memory. The selection, expanded tool guidance, direct Responses model (`gpt-6-luna`), default tier and limits are fixed.
 
-You will finish with private grades for application recovery and support for the first repair, a reset record for each incident, and an installation ready for removal. The December 6 engineering acceptance executed `7580dc8761e3ef41676266227df665b09c610b60`. It is separate from both historical twelve-episode cohorts, the six deterministic cycles and the earlier incomplete attempts. [Published validation](VALIDATION.md#live-engineering-validation)
+You will finish with private grades for application recovery and support for the first repair, a reset record for each incident, and an installation ready for removal. The recorded December 6 live validation used source revision `7580dc8761e3ef41676266227df665b09c610b60`. Its results are separate from both historical twelve-episode cohorts, the six deterministic cycles and the earlier incomplete attempts. [Published validation](VALIDATION.md#live-engineering-validation)
 
 ```mermaid
 flowchart LR
@@ -62,7 +62,7 @@ Verify your run ID and checkout, scenario `p4-dev-routing-001`, condition `B` an
 
 ## 2. Stage the execution roles (local)
 
-Build the five role directories from the locked runtime and provider environments prepared during installation. Only the provider role uses the provider Python. It needs the direct transport dependencies and receives its small source closure from staging. Installing the whole project there would pull in Kubernetes.
+Build the five role directories from the locked runtime and provider environments prepared during installation. Only the provider role uses the provider Python. It needs the direct transport dependencies, and staging copies only its required project modules. Installing the whole project there would pull in Kubernetes.
 
 ```bash
 "${run[@]}" stage "${identity[@]}" --provider-python "$PROVIDER_PY"
@@ -74,7 +74,7 @@ Expect `true` and the directories `actor`, `client`, `gateway`, `provider`, `rel
 
 ## 3. Verify the deterministic baseline (cluster mutation, zero model calls)
 
-Exercise the fixed incident with the deterministic client before spending on inference. Under current operational authority, the controller creates a fresh namespace, seeds and checks the application, activates the declared fault, measures the repair and attempts scientific reset.
+Exercise the fixed incident with the deterministic client before spending on inference. With authorization for this run, the controller creates a fresh namespace, seeds and checks the application, activates the declared fault, measures the repair, then attempts the reset and access checks described below.
 
 ```bash
 "${run[@]}" baseline "${identity[@]}" --config "$CONFIG"
@@ -90,7 +90,7 @@ The status check should print `true`, followed by these grades.
 {"recovery": "recovered", "support": "supported"}
 ```
 
-Advance only after the baseline command and the `true` checkpoint succeed. `recovered` means the functional checks passed. `supported` means the observations delivered **before the first repair request** justified that repair. A failed admitted baseline consumes the attempt. Continue to [explicit run closeout](#close-the-run) in that case.
+Advance only after the baseline command and the `true` checkpoint succeed. `recovered` means the functional checks passed. `supported` means the observations delivered **before the first repair request** justified that repair. A failed admitted baseline consumes the attempt. Continue to [reset checks and run closeout](#close-the-run) in that case.
 
 ## 4. Prepare a private provider proposal (local after obtaining terms)
 
@@ -203,7 +203,7 @@ For a fully measured, closed episode, check for `disposition: "valid"`, `reset_v
 
 ## 7. Inspect the first repair and recovery (local)
 
-Compare what the application did with what the actor could support at its first repair. Read only selected fields from the private outputs. A measured failure to recover, an unsupported repair or no repair can each be a valid scientific observation if the run passed its engineering and reset checks.
+Compare what the application did with what the agent could support at its first repair. Read only selected fields from the private outputs. A measured failure to recover, an unsupported repair or no repair can each be a valid experimental observation if the run passed its execution and reset checks.
 
 ```bash
 for lane in baseline episode; do
@@ -245,7 +245,7 @@ Finish any admitted incident's cleanup while the installed cluster and its verif
 "${run[@]}" status "${identity[@]}" | jq '{lanes, accounting}'
 ```
 
-A valid completed incident has verified protected state, revoked old access, retired roles and a healthy, separately seeded successor. The successor checks include a successful scoped read and history lookup, and denial of the retired access and observations. `cleanup_complete` alone establishes only fixture cleanup. A `closed_incomplete` disposition preserves missing scientific evidence even after infrastructure deletion.
+A valid completed incident has verified protected state, revoked old access, retired roles and a healthy, separately seeded successor. The successor checks include a successful scoped read and history lookup, and denial of the retired access and observations. `cleanup_complete` alone establishes only fixture cleanup. A `closed_incomplete` disposition records missing reset or measurement evidence even after infrastructure deletion.
 
 Now follow [export, stop if appropriate, remove, verify absence and export again](AZURE_SETUP.md#remove-the-installation). Retain the private evidence securely and retire the designated project key under the owner's credential policy. Stopping the cluster retains resources and possible charges. Local timers cannot enforce a cloud billing cap.
 
@@ -255,4 +255,4 @@ If Bash exited after a failed command, repeat only the path-and-variable block i
 
 ## Next steps
 
-To extend a provider, scenario or platform in a new development branch, follow the [contributor workflow](../CONTRIBUTING.md). Later engineering work has its own prospective validation and source identity.
+To extend a provider, scenario or platform in a new development branch, follow the [contributor workflow](../CONTRIBUTING.md). Validate each new configuration separately and record the source revision used.

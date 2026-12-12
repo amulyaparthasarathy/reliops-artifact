@@ -6,13 +6,13 @@
 >
 > **Before you start:** Complete [AKS setup, step 7](../AZURE_SETUP.md#7-verify-the-workers-and-install-the-pinned-application). You need the installed application, authorized operator access and time remaining in the installation window. The recorded configuration uses an ARM64 operator and two AMD64 workers.
 >
-> **Revision:** Read this page on current public `main`. Run the commands at `7580dc8761e3ef41676266227df665b09c610b60`, the recorded live-acceptance revision.
+> **Revision:** Read this page on public `main`. Run the commands at `7580dc8761e3ef41676266227df665b09c610b60`, the version used for the recorded live validation.
 >
 > **Where to run:** The same Bash session and repository root used in AKS setup.
 >
-> **Next:** [Run and inspect one engineering acceptance](../LIVE_RUN.md), or [remove the installation](../AZURE_SETUP.md#remove-the-installation) if you finish here.
+> **Next:** [Run an incident and inspect the results](../LIVE_RUN.md), or [remove the installation](../AZURE_SETUP.md#remove-the-installation) if you finish here.
 
-Without an AKS installation, read the expected observations and continue with the [historical exercises](README.md). The subsequent live run uses the port-number fault and condition B, with evidence instructions on, zero memory bytes and expanded tool guidance. It is separate from the historical 24-episode study.
+Without an AKS installation, read the expected observations and continue with the [historical exercises](README.md). The subsequent live run uses the destination-port fault with evidence instructions, no prior-incident memory and expanded tool guidance (condition B). It is separate from the recorded 24-episode study.
 
 ## Trace the application path
 
@@ -32,7 +32,7 @@ flowchart LR
 
 Use the ARM64 operator host from setup. SocialNetwork runs on the two AMD64 workers. Keep the setup terminal open throughout these blocks. If you opened a new one, restore the original paths using the first block of [AKS setup, step 8](../AZURE_SETUP.md#remove-the-installation), then return here before removal.
 
-**Run.** First read the private installation record locally. Get the Service name from the fixed engineering scenario in your checkout. The array binds every subsequent read to the installer’s saved kubeconfig, context and application namespace.
+**Run.** First read your local installation record. Get the Service name from the live lab's fixed scenario in your checkout. The array binds every subsequent read to the installer's saved kubeconfig, context and application namespace.
 
 ```bash
 set -euo pipefail
@@ -71,15 +71,15 @@ selector=$(jq -er '.spec.selector | to_entries | map("\(.key)=\(.value)") |
 | EndpointSlice | A backend Pod name, ready flag `true` and destination 9090. Kubernetes derives endpoints from the Service's matching Pods. |
 | Pod | The same Pod name and declared container port 9090. The Pod name varies by installation. A declaration describes the configuration. A successful TCP connection checks that a process actually accepts connections there. |
 
-In a **selector fault**, the selector can match no Pods, leaving no ready destination. In a **port-number fault**, selection can still identify the intended Pod while traffic goes to a port with no listener. Both can break posting. The fresh engineering run exercises only the second mechanism. [Fixed engineering scenario](../../scripts/portable/run_contract.py) · [Healthy endpoint and listener checks](../../scripts/portable/fixture_cycle.py)
+In a **selector fault**, the selector can match no Pods, leaving no ready destination. In a **destination-port fault**, selection can still identify the intended Pod while traffic goes to a port with no listener. Both can break posting. The live lab exercises only the second mechanism. [Live lab scenario](../../scripts/portable/run_contract.py) · [Healthy endpoint and listener checks](../../scripts/portable/fixture_cycle.py)
 
-An empty endpoint row or `ready=false` can occur while Pods converge. Recheck the read-only block against the same installation. If the installation check fails, access is denied or readiness stays incomplete, use the [setup reconciliation guide](../AZURE_SETUP.md#reconciliation) before admitting a run.
+An empty endpoint row or `ready=false` can occur while Pods converge. Recheck the read-only block against the same installation. If the installation check fails, access is denied or readiness stays incomplete, use the [setup reconciliation guide](../AZURE_SETUP.md#reconciliation) before proceeding with an evaluated run.
 
 ## Locate the run evidence
 
 The namespace you just inspected holds the installed reference application. The trusted controller deploys separate, freshly seeded namespaces for the scripted baseline and evaluated agent run. Each starts with three users and three posts, then the controller checks a new post, timeline readback, protected state and the healthy listener before activating the incident. A provider-readiness call checks compatibility between the two runs.
 
-The controller, graders, actor, relay, gateway and provider worker execute on the operator host. Only the trusted controller manages the fixture lifecycle. The actor can request the catalog's reads, diagnostics and bounded repairs through its gateway. Keep the operator inspection above outside an evaluated episode. The provider worker handles the model credential. [Role boundaries](../ARCHITECTURE.md) · [Fixture checks and reset](../../scripts/portable/fixture_adapter.py)
+The controller, graders, agent, relay, gateway and provider worker execute on the operator host. Only the trusted controller manages the fixture lifecycle. The agent can request the catalog's reads, diagnostics and bounded repairs through its gateway. Keep the operator inspection above outside an evaluated episode. The provider worker handles the model credential. [Role boundaries](../ARCHITECTURE.md) · [Fixture checks and reset](../../scripts/portable/fixture_adapter.py)
 
 | Under `$INSTALL_ROOT/runs/<run-id>/` after the next lesson | What it tells you |
 | --- | --- |
@@ -87,8 +87,8 @@ The controller, graders, actor, relay, gateway and provider worker execute on th
 | `episode/healthy.json`, `fixture-episode/lifecycle.jsonl` | Healthy checkpoint and ordered evidence, including `healthy_destination_verified`. |
 | `episode/trace.jsonl`, `episode/gateway-events.json` | Model turns, tool requests and delivery receipts. |
 | `episode/grades.json` | Separate `support.classification` and `recovery.disposition`. |
-| `episode/closeout.json` | Scientific reset, protected state and denial of old access. Infrastructure removal is a subsequent operation. |
+| `episode/closeout.json` | Verified reset, protection of existing application state and confirmation that old episode access no longer works. Infrastructure removal follows separately. |
 
 **Check your understanding.** If the slice names a ready Pod and the Pod declares port 9090, which check confirms the listener? Which check proves users can post again? The targeted TCP connection answers the first question. The independent application create/read and preservation checks answer the second.
 
-**Previous** [Tool guidance](04-tool-guidance.md) · **Next** [Run and inspect one engineering acceptance](../LIVE_RUN.md). If you finish here, [remove the installation and verify absence](../AZURE_SETUP.md#remove-the-installation).
+**Previous** [Tool guidance](04-tool-guidance.md) · **Next** [Run an incident and inspect the results](../LIVE_RUN.md). If you finish here, [remove the installation and verify absence](../AZURE_SETUP.md#remove-the-installation).

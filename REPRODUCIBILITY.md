@@ -4,11 +4,11 @@
 
 This lab has two parts. First, install the Python package and run three scripted examples through its actor, relay, gateway and graders in an in-memory environment. Compare two repairs to see how the timing of a connection check changes the support grade. Then rebuild the published tables and figures from the released study records and check their output hashes.
 
-The examples use a scripted provider and require no model credentials. Rebuilding the analysis regenerates 89 claims and 24 inspection rows from public inputs; it does not independently regrade the original episodes. Historical regrading requires sealed evidence, and repeating the original 24-episode experiment also requires private memory texts and historical campaign inputs that this release does not supply. See the [public export boundary](docs/MIGRATION.md#public-transformations).
+The examples use a scripted provider and require no model credentials. Rebuilding the analysis regenerates 89 claims and 24 inspection rows from public inputs; it does not independently regrade the original episodes. Regrading requires the private original evidence, and repeating the original 24-episode experiment also requires private memory texts and historical campaign inputs that this release does not supply. See [what the public release includes](docs/MIGRATION.md#public-transformations).
 
-For guided inspection of all six historical conditions, use the [workshop](docs/workshop/README.md). The separate [AKS lab](docs/AZURE_SETUP.md) deploys SocialNetwork and supports one fixed live incident: condition B, a port-number fault, zero memory bytes and expanded tool guidance.
+For guided inspection of all six historical conditions, use the [workshop](docs/workshop/README.md). The separate [AKS lab](docs/AZURE_SETUP.md) deploys SocialNetwork and supports one fixed live incident: condition B, a port-number fault, no prior-incident memory and expanded tool guidance.
 
-Keep this page open on GitHub main. The commands below create a separate `reliops-study` checkout at the frozen `v1.0.0` release, which contains the older documentation. Use one Bash session throughout so the paths you set carry forward.
+Follow this guide on GitHub main while running the commands in a separate `reliops-study` checkout. The commands select `v1.0.0`, the fixed study release used to reproduce the published results. Its bundled documentation is older than this guide. Keep one Bash session open so the paths you set remain available.
 
 ## Prepare Ubuntu and check the release
 
@@ -22,7 +22,7 @@ sudo apt-get install -y git bash ca-certificates python3.12 python3.12-venv \
 
 `bubblewrap` is needed only for the final [clean-export harness](#verify-a-clean-export). The earlier example and analysis commands use `unshare` from `util-linux` and need unprivileged user and network namespaces.
 
-From a directory where you can create a new checkout, clone the frozen study as your ordinary user. If you already have this tagged clone, open its root and continue with the checks below.
+From a directory where you can create a new checkout, clone the study release as your ordinary user. If you already have this tagged clone, open its root and continue with the checks below.
 
 ```bash
 git clone --depth 1 --branch v1.0.0 https://github.com/amulyaparthasarathy/reliops-artifact.git reliops-study &&
@@ -132,7 +132,7 @@ Open the neighboring `probe-before-repair/result.json` to see the probe arrive b
 
 ## Regenerate the claims and figures
 
-From the clone root, run the analysis on the released inputs. The generator checks their identities, joins the two comparisons separately and writes to a new directory. Regrading the original traces requires sealed evidence.
+From the clone root, run the analysis on the released inputs. The generator verifies the input hashes, processes the two comparisons separately and writes to a new directory. Regrading the original episodes requires the private original evidence.
 
 ```bash
 cd "$REPO"
@@ -165,7 +165,7 @@ The original 12-episode comparison has its own panel, `original.svg`. The six de
 
 ## Check the output bytes
 
-There are two related checks. The eight portable outputs are the claim ledger, tables, inspection rows, figure-input JSON and four SVGs. The historical manifest contains those same eight files plus four PDFs and one PNG. These checks establish agreement with the released analysis outputs; they do not replay the sealed episode evidence.
+There are two related checks. The eight portable outputs are the list of claims and their sources, tables, inspection rows, figure-input JSON and four SVGs. The historical manifest contains those same eight files plus four PDFs and one PNG. These checks establish agreement with the released analysis outputs. They do not replay the private original episode evidence.
 
 ### Portable reader-output check
 

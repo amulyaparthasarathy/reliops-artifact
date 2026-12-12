@@ -1,6 +1,6 @@
 # Install the application on a fresh AKS cluster
 
-**Choose your source before setup.** The commands below reproduce the operator setup at `7580dc8761e3ef41676266227df665b09c610b60`. That live acceptance used an ARM64 operator, two AMD64 workers and one fixed incident. For local Python installation, role staging with simulated services, or a local installer preview on **x86_64 or ARM64**, use the newer revision and commands in the [contributor guide](../CONTRIBUTING.md). A live AKS acceptance from an x86_64 operator remains unvalidated.
+**This walkthrough follows the recorded AKS setup.** The commands below select source revision `7580dc8761e3ef41676266227df665b09c610b60`, used in live validation with an ARM64 operator, two AMD64 workers and one fixed incident. For local Python installation, role staging with simulated services, or a local installer preview on **x86_64 or ARM64**, use the newer revision and commands in the [contributor guide](../CONTRIBUTING.md). Live AKS execution from an x86_64 operator remains unvalidated.
 
 ## Overview
 
@@ -23,7 +23,7 @@ flowchart LR
 | --- | --- |
 | Operator host | Ubuntu 24.04 on **Linux aarch64**, Bash, CPython 3.12 with venv and working user, mount, PID, IPC, UTS and network namespaces. The provider wheel hashes are specific to this platform. This pinned checkout predates the x86_64 operator lock. Use an operator-owned local Linux filesystem supporting `flock`, atomic rename and `fsync`. |
 | Account | An enabled Azure public-cloud subscription, an interactive Entra user and an existing Entra administrator group that includes that user. Obtain the subscription ID and tenant ID from **Subscriptions → Overview** and the group object ID from **Microsoft Entra ID → Groups**. Keep them private. |
-| Permissions | The account owner must authorize reads for preflight and ownership checks, creation and deletion of the dedicated resource group, VNet/subnet, managed identity and AKS, cluster-user credential retrieval, stopping AKS, and creating, listing and deleting a subnet-scoped Network Contributor assignment. The group's Kubernetes RBAC access must permit application deployment and the full acceptance/cleanup. Check policy, deny assignments and locks with the owner. Use an exclusive scope with one writer throughout. |
+| Permissions | The account owner must authorize reads for preflight and ownership checks, creation and deletion of the dedicated resource group, VNet/subnet, managed identity and AKS, cluster-user credential retrieval, stopping AKS, and creating, listing and deleting a subnet-scoped Network Contributor assignment. The group's Kubernetes RBAC access must permit application deployment, the complete live run and cleanup. Check policy, deny assignments and locks with the owner. Use an exclusive scope with one writer throughout. |
 | Network and capacity | Obtain a stable public egress IPv4 `/32` and unused RFC 1918 private CIDRs from your network administrator (within `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`). Require reachable package repositories, GitHub, Helm downloads, Azure/Entra APIs, the AKS API and locked image registries. Confirm current, non-preview **1.36.5** availability, two regular **Standard_D4ads_v6** AMD64 workers with ephemeral disks, plus surge quota. East US was exercised. Other locations and future availability require their own validation. |
 | Per installation | Agree on the account, region, operation window, cleanup owner and cost limit. Estimate both workers for the entire window plus load balancer, IP, storage and transfer. Local deadlines and estimates cannot cap a bill. The later model run requires separate, current provider terms, key and spending authority. Neither resource creation nor inference is part of local planning. [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/) · [AKS quotas and regional limits](https://learn.microsoft.com/en-us/azure/aks/quotas-skus-regions) |
 
@@ -33,7 +33,7 @@ The installer creates its own Azure resources. Account selection, group membersh
 
 ## 1. Prepare the host and pin the source
 
-Use a fresh Bash shell in your home directory to install the Ubuntu tools and clone the exact public engineering source. No Python environment is active yet. Use new sibling paths on the local filesystem. The first holds the checkout and the second holds private files. Keep this guide open on GitHub **main** while running the pinned checkout. The older checkout contains earlier instructions.
+Use a fresh Bash shell in your home directory to install the Ubuntu tools and clone the source used for the recorded live validation. No Python environment is active yet. Use new sibling paths on the local filesystem. The first holds the checkout and the second holds private files. Keep this guide open on GitHub **main** while running the pinned checkout. The older checkout contains earlier instructions.
 
 ```bash
 cd "$HOME"
@@ -66,7 +66,7 @@ The two identity checks select the source executed on December 6. PR #3 subseque
 
 ## 2. Verify local isolation
 
-Check that this host can start the isolated child processes used during acceptance. From `$REPO`, use the system tools before creating either Python environment.
+Check that this host can start the isolated child processes used by the live workflow. From `$REPO`, use the system tools before creating either Python environment.
 
 ```bash
 cd "$REPO"
@@ -268,7 +268,7 @@ The readiness check requires two schedulable Ready workers at the exact patch an
 
 ## 8. Remove the installation and verify absence
 
-Finish any admitted run's [scientific closeout](LIVE_RUN.md#close-the-run) while the cluster still runs. Preserve its recorded outcome even if reset was incomplete. If you kept the setup shell open, its paths are ready. If you closed it, open Bash on the same operator and restore the paths below. Use the original values if you chose different directories during setup.
+Complete any admitted run's [reset checks and closeout](LIVE_RUN.md#close-the-run) while the cluster still runs. Preserve its recorded outcome even if reset was incomplete. If you kept the setup shell open, its paths are ready. If you closed it, open Bash on the same operator and restore the paths below. Use the original values if you chose different directories during setup.
 
 ```bash
 export REPO="$HOME/reliops-engineering" OPERATOR_ROOT="$HOME/reliops-operator"
@@ -348,7 +348,7 @@ test "$AZURE_CONFIG_DIR" = "$OPERATOR_ROOT/azure-cli"
 az logout
 ```
 
-The pre-existing Entra group and registrations belong to the account. Store the private records securely and review the actual Azure bill. A removed cluster says nothing about a lane's scientific reset or grades. Continue with [local development](../CONTRIBUTING.md) for future work.
+The pre-existing Entra group and registrations belong to the account. Store the private records securely and review the actual Azure bill. Infrastructure removal does not establish that an incident's reset checks passed or change its grades. Continue with [local development](../CONTRIBUTING.md) for future work.
 
 <a id="reconciliation"></a>
 

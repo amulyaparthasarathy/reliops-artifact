@@ -1,8 +1,8 @@
 # Develop and test the ReliOps Python components locally
 
-This guide installs Python components on your computer. The offline example runs the actor, relay, gateway and graders with a scripted provider and an in-memory environment. The integration suite stages five roles and simulates Azure, Kubernetes/application and provider responses. Neither exercise starts SocialNetwork containers.
+Use this guide to install ReliOps, inspect a repair trace and test changes to its Python components on your computer. The offline example runs the actor, relay, gateway and graders with a scripted provider and an in-memory environment. The integration suite stages five roles and simulates responses from Azure, Kubernetes, the application and the model provider. Neither exercise starts SocialNetwork containers.
 
-Use native Linux x86_64 or ARM64 for local development and operator preparation. Earlier releases supplied provider wheel hashes and integration evidence only for ARM64. The [AKS walkthrough](docs/AZURE_SETUP.md) retains the ARM64 operator and two AMD64 application workers used for the December 6 live acceptance. A live acceptance from an x86_64 operator and a complete local Kubernetes/SocialNetwork deployment both remain unvalidated. [Workflow evidence](docs/VALIDATION.md#what-each-workflow-validates)
+Use native Linux x86_64 or ARM64 for local development and operator preparation. Earlier releases supplied provider wheel hashes and integration evidence only for ARM64. The [AKS walkthrough](docs/AZURE_SETUP.md) uses the ARM64 operator and two AMD64 application workers from the recorded December 6 live validation. Live execution from an x86_64 operator and a complete local Kubernetes/SocialNetwork deployment both remain unvalidated. [Validation by workflow](docs/VALIDATION.md#what-each-workflow-validates)
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ unshare -Urn bash -ec 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 
 
 Expect Python 3.12 and only the loopback interface in the namespace. If the namespace command fails, use a host that permits the required namespaces. The reader CI includes the scoped AppArmor setup for its disposable runner. [Reader workflow](.github/workflows/offline-reader.yml)
 
-Keep this guide open on GitHub **main** while using the tested checkout in your terminal. Clone into a new directory under `$HOME/src` and branch from the revision used to qualify both native hosts. For ongoing development you can substitute a later `origin/main` that contains this revision. The [README revision map](README.md#start-here) explains how this contributor baseline differs from the frozen offline release and recorded live acceptance.
+Keep this guide open on GitHub **main** while using the tested checkout in your terminal. Clone into a new directory under `$HOME/src` and branch from the revision tested on both host architectures. For ongoing development you can substitute a later `origin/main` that contains this revision. The [README's activity guide](README.md#start-here) links to the separate instructions for the study release, live lab and contributor workflow.
 
 ```bash
 mkdir -p "$HOME/src" &&
@@ -47,7 +47,7 @@ Save the printed checkout path and commit so you can return to your branch. Expe
 
 ## 2. Install the Python runtime
 
-From the checkout root, create an external workspace, acquire the runtime and build dependencies, and install the project from your branch. Keep this shell open for the following steps.
+From the checkout root, create an external workspace, download the runtime and build dependencies, and install the project from your branch. Keep this shell open for the following steps.
 
 ```bash
 umask 077
@@ -177,12 +177,12 @@ test ! -e "$DEV_ROOT"
 
 | Proposed work | Where to start and what needs validation |
 | --- | --- |
-| Another scenario | Model the fault, healthy witness and protected state in a new prospective contract. Follow the [current contract](scripts/portable/run_contract.py), [fixture adapter](scripts/portable/fixture_adapter.py) and [reset proof](scripts/portable/fixture_proof.py). Exercise healthy, adverse and interrupted paths, independent grading and access retirement. |
-| Another model or provider | Review the [request protocol](src/reliops/agent/m2_doc_protocol.py), [worker](scripts/portable/run_worker.py), [allowance](scripts/portable/run_account.py) and [role staging](scripts/portable/run_stage.py). A new route needs its own protocol, lock, credential boundary, pricing, allowance and bounded validation. |
+| Another scenario | Specify the fault, healthy-state checks and protected data in a new scenario contract before testing it. Follow the [current contract](scripts/portable/run_contract.py), [fixture adapter](scripts/portable/fixture_adapter.py) and [reset checks](scripts/portable/fixture_proof.py). Exercise healthy, adverse and interrupted paths, independent grading and access retirement. |
+| Another model or provider | Review the [request protocol](src/reliops/agent/m2_doc_protocol.py), [worker](scripts/portable/run_worker.py), [request accounting](scripts/portable/run_account.py) and [role staging](scripts/portable/run_stage.py). A new route needs its own protocol, lock, credential boundary, pricing, allowance and bounded validation. |
 | Another operator or cluster profile | Begin with the [installer config checks](scripts/portable/install_config.py), [ownership controller](scripts/portable/installation.py) and [application pins](infra/socialnetwork/README.md). Verify dependencies, isolation, resource identity, readiness, reset and removal on the proposed platform. |
 
-These are prospective engineering changes. The current acceptance fixes its scenario, condition, provider and worker profile in code. A new Git branch enables development. A new run ID does not replenish an enrolled installation's single acceptance.
+Treat each extension as new development with its own validation. The current live workflow fixes its scenario, condition, provider and worker profile in code. Use a new Git branch for changes. Changing the run ID does not grant another attempt on an installation that has already used its single allowed run.
 
 For a PR, explain the need and scope, give the exact tested revision, platform, commands and results, and identify which boundaries were simulated or exercised live. Review the outgoing diff for private configuration, traces, keys and acquired dependencies. Use a topic branch (or fork if you lack push access), open a PR into public main, and review checks on its actual head. [CI behavior](docs/CI_PLAN.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [Licensing](docs/LICENSING.md)
 
-Keep the original research source and frozen tag, input manifests, expected digests, cohort membership, paired memory bytes, prompts, tool limits, graders and reset contracts attributable to their executed revisions. Preserve the original and expanded-guidance 12-episode cohorts, six deterministic cycles, failed attempts and later engineering acceptance as separate populations. Develop new contracts with new identities and evidence. [Methods](docs/METHODS.md) · [Provenance](PROVENANCE.md) · [Engineering validation](docs/VALIDATION.md)
+Keep the original research source and frozen tag, input manifests, expected digests, cohort membership, paired memory bytes, prompts, tool limits, graders and reset contracts attributable to their executed revisions. Preserve the original and expanded-guidance 12-episode cohorts, six deterministic cycles, failed attempts and later live validation as separate populations. Record new configurations, source revisions and validation evidence for future work. [Methods](docs/METHODS.md) · [Provenance](PROVENANCE.md) · [Live validation](docs/VALIDATION.md)
